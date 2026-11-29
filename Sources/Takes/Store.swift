@@ -667,6 +667,15 @@ final class Store: ObservableObject {
 
     func index(of id: String) -> Int? { presets.firstIndex { $0.id == id } }
 
+    /// Moves a preset to where `target` is, as when it is dragged onto that row in Settings › Presets: the presets
+    /// between them shift by one. One assignment, so the new order is saved once. ⌘1–9 follow it.
+    func movePreset(_ id: String, to target: String) {
+        guard id != target, let from = index(of: id), let to = index(of: target) else { return }
+        var reordered = presets
+        reordered.insert(reordered.remove(at: from), at: to)
+        presets = reordered
+    }
+
     /// The preset auto-picked for an app, if any preset lists it.
     func preset(forApp bundleID: String?) -> Preset? {
         guard let bundleID else { return nil }
