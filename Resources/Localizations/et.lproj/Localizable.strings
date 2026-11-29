@@ -1142,3 +1142,6 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "See on ka kiirklahv Ava Takes; käivituda saab neist vaid üks.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "See Claude Code'i versioon on Takesi jaoks liiga vana. Uuendage seda (käivitage Terminalis `claude update`) või valige teine mootor: Seaded › Mudel.";
 "Too old (%@)" = "Liiga vana (%@)";
+
+/* Key hint: ⌥⌘1–5 sets the number of takes */
+"takes" = "variandid";

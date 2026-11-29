@@ -222,8 +222,9 @@ struct ComposeView: View {
         HStack {
             // The preset's own hotkey goes first to make room when the footer is tight.
             ViewThatFits(in: .horizontal) {
-                footerHints(withPresetHotKey: true)
-                footerHints(withPresetHotKey: false)
+                footerHints(withPresetHotKey: true, withTakeCount: true)
+                footerHints(withPresetHotKey: false, withTakeCount: true)
+                footerHints(withPresetHotKey: false, withTakeCount: false)
             }
             Spacer(minLength: Spacing.item)
             Button(action: model.generate) {
@@ -239,12 +240,17 @@ struct ComposeView: View {
         .padding(.vertical, Spacing.bar)
     }
 
-    private func footerHints(withPresetHotKey: Bool) -> some View {
+    private func footerHints(withPresetHotKey: Bool, withTakeCount: Bool) -> some View {
         HStack(spacing: Spacing.section) {
             KeyHint(keys: ["⇥"], label: String(localized: "presets", comment: "Key hint: Tab opens the preset list"))
             Button { toggleOptions() } label: { KeyHint(keys: ["⌘", "K"], label: String(localized: "options", comment: "Key hint: ⌘K opens the run options")) }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Run options")
+            if withTakeCount {
+                KeyHint(keys: ["⌥", "⌘", "1–5"], label: String(localized: "takes", comment: "Key hint: ⌥⌘1–5 sets the number of takes"))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Option Command 1 to 5: number of takes")
+            }
             ToneReadHint(model: model)
             if withPresetHotKey { PresetHotKeyHint(model: model) }
         }
@@ -345,7 +351,7 @@ private struct RunOptionsChip: View {
         .buttonStyle(.plain)
         .fixedSize()
         .onHover { hovering = $0 }
-        .help(changed ? "Changed for this run. ⌘K, or ⌥⌘1–5 for the number of takes" : "Takes, model and effort, from the preset. ⌘K, or ⌥⌘1–5 for the number of takes")
+        .help(changed ? "Changed for this run. ⌘K" : "Takes, model and effort, from the preset. ⌘K")
         .accessibilityLabel(changed ? Text("Run options: \(model.runLabel), changed for this run") : Text("Run options: \(model.runLabel)"))
         .accessibilityHint("Command K")
     }

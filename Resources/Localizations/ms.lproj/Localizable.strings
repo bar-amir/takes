@@ -1142,3 +1142,6 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Ini juga kekunci pintas Buka Takes; hanya satu daripadanya boleh berfungsi.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Versi Claude Code ini terlalu lama untuk Takes. Kemas kininya (jalankan `claude update` dalam Terminal), atau pilih enjin lain dalam Seting › Model.";
 "Too old (%@)" = "Terlalu lama (%@)";
+
+/* Key hint: ⌥⌘1–5 sets the number of takes */
+"takes" = "versi";
