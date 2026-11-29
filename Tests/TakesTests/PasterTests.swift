@@ -360,6 +360,19 @@ final class PasterTests: XCTestCase {
         XCTAssertEqual(notes, ["paste sent\twhat the check found"])
     }
 
+    func testATakeInMarkdownIsPastedFormattedWithItsPlainTextBesideIt() async throws {
+        var draft = FocusSnapshot(app: nil, text: "one\ntwo", source: .field, caretRect: nil)
+        draft.formatted = "- one\n- two"
+        var env = environment()
+        env.keepsFormatting = { _ in false }
+        let outcome = await paste(env, text: "- **One**\n- Two", into: draft)
+        XCTAssertEqual(outcome, .pasted)
+        XCTAssertEqual(keys, [kVK_ANSI_A, kVK_ANSI_V])
+        XCTAssertEqual(pasteboard.string(forType: .string), "• One\n• Two")
+        let html = try XCTUnwrap(pasteboard.string(forType: .html))
+        XCTAssertTrue(html.contains("<ul><li><b>One</b></li><li>Two</li></ul>"))
+    }
+
     // MARK: The user's clipboard
 
     func testClipboardComesBackAfterAPaste() async {

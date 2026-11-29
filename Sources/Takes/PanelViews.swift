@@ -962,7 +962,11 @@ private struct TakeCard: View {
                     Text(shown.attributed)
                         .accessibilityLabel(shown.spoken)
                 } else if hasText {
-                    Text(model.takes[index])
+                    if model.takesAreMarkdown {
+                        Text(Markdown.attributed(model.takes[index]))
+                    } else {
+                        Text(model.takes[index])
+                    }
                 } else {
                     VStack(alignment: .leading, spacing: 10) {
                         RoundedRectangle(cornerRadius: 6).fill(Theme.border).frame(height: 12)

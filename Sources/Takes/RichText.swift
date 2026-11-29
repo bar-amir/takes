@@ -59,6 +59,16 @@ enum RichText {
 
     // MARK: Reading the copy
 
+    /// The marked stretches of the app's copy on `pasteboard`, from its HTML or else its RTF.
+    static func copiedRuns(_ pasteboard: NSPasteboard) -> [Run] {
+        if let html = pasteboard.string(forType: .html) { return runs(in: segments(html: html)) }
+        if let rtf = pasteboard.data(forType: .rtf), let text = NSAttributedString(rtf: rtf, documentAttributes: nil) {
+            return runs(in: segments(text))
+        }
+        return []
+    }
+
+
     /// The marked stretches of a copy, from its pieces in order. A style the whole copy has is the box's own look
     /// (a code editor's font, a bold heading), not a mark, and is left out. A line break ends a run: a rewrite
     /// doesn't keep the draft's lines.
@@ -171,6 +181,147 @@ enum RichText {
             rest = rest[next...]
         }
         return pieces
+    }
+
+    /// Copied HTML as lines, with each line's list, quote or code block and each phrase's style, for the model to
+    /// read as Markdown. Read the same way as `segments(html:)`: nothing in it is loaded or fetched.
+    static func lines(html: String) -> [Markdown.Line] {
+        var lines: [Markdown.Line] = []
+        var current = Markdown.Line()
+        var stack: [(name: String, apply: (inout Style) -> Void)] = []
+        var lists: [String] = []
+        var quotes = 0
+        var preformatted = 0
+        var hidden = 0
+        var style: Style {
+            var style = Style()
+            for element in stack { element.apply(&style) }
+            return style
+        }
+        /// What a line started here is, outside any list item.
+        var plainBlock: Markdown.Block { preformatted > 0 ? .code : quotes > 0 ? .quote : .paragraph }
+        /// Ends the line being written. An empty one is kept only for `<br>` (a blank line), and otherwise keeps its
+        /// look, so the `<p>` Google Docs puts inside a list item doesn't undo the item.
+        func endLine(keepEmpty: Bool = false, resetLook: Bool = false) {
+            if let last = current.spans.indices.last, current.block != .code {
+                let trimmed = String(current.spans[last].text.reversed().drop(while: \.isWhitespace).reversed())
+                if trimmed.isEmpty { current.spans.removeLast() } else { current.spans[last].text = trimmed }
+            }
+            if !current.spans.isEmpty || keepEmpty {
+                lines.append(current)
+                current = Markdown.Line(plainBlock)
+            } else if resetLook {
+                current.block = plainBlock
+            }
+        }
+        func add(_ piece: String) {
+            // Spaces between tags at the start of a line are layout, not text.
+            let text = current.spans.isEmpty && preformatted == 0 ? String(piece.drop(while: \.isWhitespace)) : piece
+            if text.isEmpty { return }
+            if current.spans.isEmpty && current.block == .paragraph { current.block = plainBlock }
+            current.spans.append(Markdown.Span(text: text, style: style))
+        }
+
+        var rest = Substring(html)
+        while !rest.isEmpty {
+            if rest.hasPrefix("<!--") {
+                rest = rest.range(of: "-->").map { rest[$0.upperBound...] } ?? ""
+                continue
+            }
+            if rest.hasPrefix("<!") || rest.hasPrefix("<?") {
+                rest = rest.firstIndex(of: ">").map { rest[rest.index(after: $0)...] } ?? ""
+                continue
+            }
+            if rest.hasPrefix("<"), let tag = Tag(rest) {
+                rest = rest[tag.end...]
+                if Tag.hidden.contains(tag.name) {
+                    if tag.closes { hidden = max(0, hidden - 1) } else if !tag.selfCloses { hidden += 1 }
+                    continue
+                }
+                switch (tag.name, tag.closes) {
+                case ("br", _):
+                    endLine(keepEmpty: true)
+                case ("ul", false), ("ol", false):
+                    endLine(resetLook: true)
+                    lists.append(tag.name)
+                case ("ul", true), ("ol", true):
+                    endLine(resetLook: true)
+                    if let index = lists.lastIndex(of: tag.name) { lists.removeSubrange(index...) }
+                    current.block = plainBlock
+                case ("li", false):
+                    endLine()
+                    let level = max(lists.count - 1, 0)
+                    current.block = lists.last == "ol" ? .ordered(level: level) : .bullet(level: level)
+                case ("li", true):
+                    endLine(resetLook: true)
+                case ("blockquote", let closes):
+                    endLine(resetLook: true)
+                    quotes = max(0, quotes + (closes ? -1 : 1))
+                    current.block = plainBlock
+                case ("pre", let closes):
+                    endLine(resetLook: true)
+                    preformatted = max(0, preformatted + (closes ? -1 : 1))
+                    current.block = plainBlock
+                default:
+                    if Tag.blocks.contains(tag.name) { endLine() }
+                }
+                if tag.closes {
+                    if let index = stack.lastIndex(where: { $0.name == tag.name }) { stack.removeSubrange(index...) }
+                } else if !tag.selfCloses && !Tag.void.contains(tag.name) {
+                    stack.append((tag.name, tag.apply))
+                }
+                continue
+            }
+            let next = rest.dropFirst().firstIndex(of: "<") ?? rest.endIndex
+            if hidden == 0 {
+                let decoded = decode(rest[..<next])
+                if preformatted > 0 {
+                    // Inside <pre> every space and line break is the text's own.
+                    for (index, part) in decoded.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
+                        if index > 0 { endLine(keepEmpty: true) }
+                        if !part.isEmpty { add(String(part)) }
+                    }
+                } else {
+                    var text = ""
+                    for character in decoded {
+                        if !character.isWhitespace {
+                            text.append(character)
+                        } else if text.last != " " && !(text.isEmpty && current.spans.last?.text.last == " ") {
+                            text.append(" ")
+                        }
+                    }
+                    if !text.isEmpty { add(text) }
+                }
+            }
+            rest = rest[next...]
+        }
+        endLine()
+        return lines
+    }
+
+    /// Copied RTF (Mail, Notes, Pages) as lines: a paragraph in a list is a list item.
+    static func lines(_ text: NSAttributedString) -> [Markdown.Line] {
+        var lines: [Markdown.Line] = []
+        let string = text.string as NSString
+        string.enumerateSubstrings(in: NSRange(location: 0, length: string.length), options: [.byParagraphs, .substringNotRequired]) {
+            _, range, _, _ in
+            var line = Markdown.Line()
+            if range.length > 0, let paragraph = text.attribute(.paragraphStyle, at: range.location, effectiveRange: nil) as? NSParagraphStyle,
+                let list = paragraph.textLists.last
+            {
+                let level = paragraph.textLists.count - 1
+                line.block = list.markerFormat.rawValue.contains("decimal") ? .ordered(level: level) : .bullet(level: level)
+            }
+            line.spans = segments(text.attributedSubstring(from: range)).map { Markdown.Span(text: $0.text, style: $0.style) }
+            // A list item's text starts with its marker between tabs ("\t•\t"): the block says that already.
+            if line.block != .paragraph, let first = line.spans.first?.text, first.hasPrefix("\t"),
+                let end = first.dropFirst().firstIndex(of: "\t")
+            {
+                line.spans[0].text = String(first[first.index(after: end)...])
+            }
+            lines.append(line)
+        }
+        return lines
     }
 
     /// One tag of copied HTML, read just far enough to know what it does to the look of the text in it.
@@ -357,6 +508,71 @@ enum RichText {
         return "<meta charset=\"utf-8\">" + lines.map { $0.isEmpty ? "<div><br></div>" : "<div>\($0)</div>" }.joined()
     }
 
+    /// A take written in Markdown as HTML: its own styles, lists, quotes and code blocks, and every link or styled
+    /// phrase of the draft it still has word for word. Nil when it has none of these.
+    static func html(for lines: [Markdown.Line], keeping runs: [Run]) -> String? {
+        let plain = Markdown.plainText(lines)
+        let kept = KeptRuns.place(runs.map { (text: $0.text, repeats: false) }, in: plain)
+        guard Markdown.isFormatted(lines) || !kept.isEmpty else { return nil }
+        let pieced = KeptRuns.overlay(lines, kept: kept, in: plain)
+
+        var body = ""
+        // The lists open around the current line, outermost first.
+        var open: [String] = []
+        var inQuote = false
+        var inCode = false
+        func closeLists(to depth: Int) {
+            while open.count > depth { body += "</\(open.removeLast())>" }
+        }
+        for (number, line) in lines.enumerated() {
+            var afterSpace = true
+            var content = ""
+            for piece in pieced[number] {
+                var style = piece.span.style
+                if let run = piece.run.map({ runs[$0] }) { style = combined(style, run.style) }
+                content += marked(escape(Substring(piece.span.text), afterSpace: &afterSpace), style)
+            }
+            if line.block != .code && inCode { body += "</pre>"; inCode = false }
+            if line.block != .quote && inQuote { body += "</blockquote>"; inQuote = false }
+            switch line.block {
+            case .bullet(let level), .ordered(let level):
+                let tag = line.block == .ordered(level: level) ? "ol" : "ul"
+                closeLists(to: level + 1)
+                if open.count == level + 1, open.last != tag { closeLists(to: level) }
+                while open.count < level + 1 { body += "<\(tag)>"; open.append(tag) }
+                body += "<li>\(content)</li>"
+            case .quote:
+                closeLists(to: 0)
+                if !inQuote { body += "<blockquote>"; inQuote = true }
+                body += content.isEmpty ? "<div><br></div>" : "<div>\(content)</div>"
+            case .code:
+                closeLists(to: 0)
+                if !inCode { body += "<pre>" } else { body += "\n" }
+                inCode = true
+                body += escape(Substring(line.text), afterSpace: &afterSpace)
+            case .paragraph:
+                closeLists(to: 0)
+                body += content.isEmpty ? "<div><br></div>" : "<div>\(content)</div>"
+            }
+        }
+        closeLists(to: 0)
+        if inQuote { body += "</blockquote>" }
+        if inCode { body += "</pre>" }
+        return "<meta charset=\"utf-8\">" + body
+    }
+
+    /// The take's own look, with what the draft's copy had there added to it.
+    private static func combined(_ own: Style, _ copied: Style) -> Style {
+        var style = own
+        style.link = own.link ?? copied.link
+        style.bold = own.bold || copied.bold
+        style.italic = own.italic || copied.italic
+        style.underline = own.underline || copied.underline
+        style.strikethrough = own.strikethrough || copied.strikethrough
+        style.code = own.code || copied.code
+        return style
+    }
+
     private static func marked(_ text: String, _ style: Style) -> String {
         var html = text
         if style.code { html = "<code>\(html)</code>" }
@@ -408,11 +624,64 @@ enum KeptFormatting {
         return [ChromiumCustomData.type, .html, .rtf]
     }
 
-    /// The take with what it kept marked, given the clipboard as the app's ⌘C left it. Slack gets only its own
-    /// format. Nil when the take kept nothing.
-    static func formatted(_ take: String, copied pasteboard: NSPasteboard, target: FocusSnapshot?) -> Formatted? {
+    /// The take with what it kept marked, given the clipboard as the app's ⌘C left it (nil when nothing was
+    /// copied). A take written in Markdown (`FocusSnapshot.formatted`) also brings its own styles and lines. Slack
+    /// gets only its own format. Nil when the take has nothing to mark.
+    static func formatted(_ take: String, copied pasteboard: NSPasteboard?, target: FocusSnapshot?) -> Formatted? {
+        if target?.formatted != nil {
+            let lines = Markdown.parse(take)
+            let slackCopy = pasteboard?.data(forType: ChromiumCustomData.type).flatMap { ChromiumCustomData.decode($0)[SlackText.format] }
+            if SlackText.applies(to: target) || slackCopy != nil {
+                let runs = slackCopy.map { SlackText.runs(in: $0) } ?? []
+                return SlackText.delta(for: lines, keeping: runs).map { Formatted.slack(ChromiumCustomData.encode([SlackText.format: $0])) }
+            }
+            return RichText.html(for: lines, keeping: pasteboard.map(RichText.copiedRuns) ?? []).map(Formatted.html)
+        }
+        guard let pasteboard else { return nil }
         if let slack = SlackText.clipboardData(for: take, copied: pasteboard) { return .slack(slack) }
         guard !SlackText.applies(to: target) else { return nil }
         return RichText.clipboardHTML(for: take, copied: pasteboard).map(Formatted.html)
+    }
+}
+
+/// The formatting of the draft in the text box, read from the app's own copy of it, as Markdown for the model.
+enum FormattedDraft {
+    /// The copy on `pasteboard` as lines: Slack's own format, else HTML, else RTF. Nil when it has none of them.
+    static func lines(copied pasteboard: NSPasteboard) -> [Markdown.Line]? {
+        if let data = pasteboard.data(forType: ChromiumCustomData.type), let delta = ChromiumCustomData.decode(data)[SlackText.format] {
+            return SlackText.lines(in: delta)
+        }
+        if let html = pasteboard.string(forType: .html) { return RichText.lines(html: html) }
+        if let rtf = pasteboard.data(forType: .rtf), let text = NSAttributedString(rtf: rtf, documentAttributes: nil) {
+            return RichText.lines(text)
+        }
+        return nil
+    }
+
+    /// The draft as Markdown. Nil when it has no formatting, or when the copy doesn't hold the same words as `plain`,
+    /// the text read from the box: then the model gets the plain text, as before.
+    static func markdown(_ lines: [Markdown.Line]?, matching plain: String) -> String? {
+        guard let lines, Markdown.isFormatted(lines), squeezed(Markdown.plainText(lines)) == squeezed(plain) else { return nil }
+        return Markdown.write(lines)
+    }
+
+    /// The words alone, for comparing a copy with what accessibility read: no spaces or line breaks, and no list
+    /// markers, which some apps report as text and others don't.
+    static func squeezed(_ text: String) -> String {
+        text.split(separator: "\n").map { line -> String in
+            var rest = line.drop(while: \.isWhitespace)
+            if let first = rest.first, "•◦▪‣·-*".contains(first) {
+                rest = rest.dropFirst()
+            } else {
+                let digits = rest.prefix { $0.isASCII && $0.isNumber }
+                let after = rest.dropFirst(digits.count)
+                if !digits.isEmpty, digits.count <= 3, let mark = after.first, mark == "." || mark == ")",
+                    after.dropFirst().first?.isWhitespace == true
+                {
+                    rest = after.dropFirst()
+                }
+            }
+            return String(rest.filter { !$0.isWhitespace && $0 != "\u{200B}" && $0 != "\u{FEFF}" })
+        }.joined()
     }
 }

@@ -64,11 +64,15 @@ enum Paster {
         // and never the last take.
         settleOwedRestore()
         let saved = snapshot(pasteboard)
+        // A take written from a formatted draft is Markdown (`FocusSnapshot.formatted`): its plain text has no
+        // markers, and the app's own format carries its styles and lines, even before anything is copied.
+        let plain = target?.formatted != nil ? Markdown.plain(text) : text
+        let own = target?.formatted != nil ? KeptFormatting.formatted(text, copied: nil, target: target) : nil
 
         /// Puts the take on the clipboard, with `formatted` next to it: the same take in the app's own format.
         func write(formatted: KeptFormatting.Formatted?) {
             pasteboard.clearContents()
-            pasteboard.setString(text, forType: .string)
+            pasteboard.setString(plain, forType: .string)
             switch formatted {
             case .slack(let data): pasteboard.setData(data, forType: ChromiumCustomData.type)
             case .html(let html): pasteboard.setString(html, forType: .html)
@@ -82,7 +86,7 @@ enum Paster {
             }
         }
         env.clipboardWillChange()
-        write(formatted: nil)
+        write(formatted: own)
         // The clipboard as Takes left it. The old one goes back only while this is still what's there: anything
         // copied since then is the user's.
         var ours = pasteboard.changeCount
@@ -130,7 +134,7 @@ enum Paster {
                 if count != before { ours = count }
                 if keepTakeIfFieldChanged {
                     // Only over the late copy, never over something the user copied since: that would be theirs.
-                    if count != before { write(formatted: nil); ours = pasteboard.changeCount; env.clipboardChanged(.takeAgain) }
+                    if count != before { write(formatted: own); ours = pasteboard.changeCount; env.clipboardChanged(.takeAgain) }
                 } else {
                     putBack()
                 }
