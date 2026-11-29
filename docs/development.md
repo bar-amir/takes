@@ -91,6 +91,12 @@ Mail, docs and notes apps and web pages in a browser (Gmail, Google Docs, Outloo
 
 Each link or styled phrase the take still has, word for word and as whole words, is marked again (no more often than the draft had it), and the take goes on the clipboard as plain text plus minimal HTML: a `<div>` per line and only `<a>`, `<b>`, `<i>`, `<u>`, `<s>` and `<code>`, with no fonts or colors, so it takes the box's look. A take that kept nothing, or a copy with no HTML or RTF (a browser's plain text area), is pasted as plain text, so a plain box never gets HTML. Slack is never sent HTML: only its own format. Adding an app is a line in `RichText.bundleIDs`.
 
+### Lists and styles through the rewrite
+
+Accessibility gives a draft's text without its lists or styles, so the model never saw them. In the same apps, after a box (not a one-line field) is read through accessibility, `FocusReader` copies it too: ⌘A ⌘C, or ⌘C for a selection, with the selection and the clipboard put back as in the copy fallback. `FormattedDraft` turns the copy (Slack's format, else HTML, else RTF) into `Markdown.Line`s and, when they hold the same words as what was read and have any formatting, writes them as Markdown into `FocusSnapshot.formatted`. Its log method ends in "+ formatting".
+
+The model then gets the Markdown draft and `PromptBuilder.keepFormatting`, and its takes are Markdown: the panel shows them styled (`Markdown.attributed`), and `Paster` writes their plain text (`Markdown.plain`, list items as "•") next to Slack's format or HTML built from their lines, with lists, quotes, code blocks, bold, italic, strikethrough, code and links, and the draft's mentions and links marked again. A draft edited in the panel, or a copy that doesn't match, goes to the model as plain text, as before. The Markdown dialect is small and lives in `Markdown.swift`.
+
 Tools for debugging an app where reading or pasting fails:
 
 - `build/Takes.app/Contents/MacOS/Takes --focus-test` reads the frontmost app's focused box without sending any keys and prints how it was read.
