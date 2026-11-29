@@ -237,29 +237,25 @@ final class PanelController {
         })
     }
 
-    /// The pasted take's card lifts 4% (70 ms), then flies to the caret, shrinking to a third and fading (170 ms).
-    /// With no caret it shrinks where it is. Nil under Reduce Motion, or when the card isn't fully in view.
+    /// The pasted take's card lifts 8% (90 ms), then flies to the caret, shrinking to a fifth and fading (260 ms),
+    /// and a ring ripples out where it lands. With no caret it shrinks where it is. Nil under Reduce Motion, or when
+    /// the card isn't fully in view.
     private func cardFlight(from card: CGRect, in view: NSView, picture rep: NSBitmapImageRep, panel: NSPanel) -> (() -> Void)? {
-        guard !Motion.reduceMotion, card.width > 0, card.height > 0, view.bounds.contains(card),
-              let full = rep.cgImage else { return nil }
+        guard !Motion.reduceMotion, card.width > 0, card.height > 0, let full = rep.cgImage else { return nil }
+        let visible = card.intersection(view.bounds)
+        guard visible.width > 40, visible.height > 30 else { return nil }
         // The picture's pixels run from the top left, as SwiftUI's global space does; the screen's from the bottom.
         let scale = CGFloat(rep.pixelsWide) / view.bounds.width
-        let pixels = CGRect(x: card.minX * scale, y: card.minY * scale, width: card.width * scale, height: card.height * scale)
+        let pixels = CGRect(x: visible.minX * scale, y: visible.minY * scale, width: visible.width * scale, height: visible.height * scale)
         guard let cropped = full.cropping(to: pixels.integral) else { return nil }
-        let start = CGRect(x: panel.frame.minX + card.minX, y: panel.frame.minY + view.bounds.height - card.maxY,
-                           width: card.width, height: card.height)
-        let lifted = start.insetBy(dx: -start.width * 0.02, dy: -start.height * 0.02)
-        let size = CGSize(width: start.width / 3, height: start.height / 3)
+        let start = CGRect(x: panel.frame.minX + visible.minX, y: panel.frame.minY + view.bounds.height - visible.maxY,
+                           width: visible.width, height: visible.height)
+        let lifted = start.insetBy(dx: -start.width * 0.04, dy: -start.height * 0.04).offsetBy(dx: 0, dy: 6)
+        let size = CGSize(width: start.width / 5, height: start.height / 5)
         let centre = caretRect.map { CGPoint(x: $0.midX, y: $0.midY) } ?? CGPoint(x: start.midX, y: start.midY)
         let end = CGRect(x: centre.x - size.width / 2, y: centre.y - size.height / 2, width: size.width, height: size.height)
 
-        let ghost = NSPanel(contentRect: start, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        ghost.isOpaque = false
-        ghost.backgroundColor = .clear
-        ghost.hasShadow = true
-        ghost.level = panel.level
-        ghost.ignoresMouseEvents = true
-        ghost.collectionBehavior = panel.collectionBehavior
+        let ghost = Self.overlayPanel(frame: start, like: panel)
         let imageView = NSImageView(frame: NSRect(origin: .zero, size: start.size))
         imageView.image = NSImage(cgImage: cropped, size: start.size)
         imageView.imageScaling = .scaleAxesIndependently
@@ -268,23 +264,66 @@ final class PanelController {
         imageView.layer?.cornerRadius = 12
         imageView.layer?.masksToBounds = true
         ghost.contentView = imageView
-        return {
+        let landing = caretRect.map { _ in centre }
+        return { [weak self] in
             ghost.orderFrontRegardless()
             NSAnimationContext.runAnimationGroup({ context in
-                context.duration = 0.07
+                context.duration = 0.09
                 context.timingFunction = CAMediaTimingFunction(name: .easeOut)
                 ghost.animator().setFrame(lifted, display: true)
             }, completionHandler: {
                 NSAnimationContext.runAnimationGroup({ context in
-                    context.duration = 0.17
-                    context.timingFunction = CAMediaTimingFunction(name: .easeIn)
+                    context.duration = 0.26
+                    context.timingFunction = CAMediaTimingFunction(controlPoints: 0.5, 0, 0.75, 0.4)
                     ghost.animator().setFrame(end, display: true)
-                    ghost.animator().alphaValue = 0
+                    ghost.animator().alphaValue = 0.15
                 }, completionHandler: {
                     ghost.orderOut(nil)
+                    if let landing, let self { self.ripple(at: landing, like: panel) }
                 })
             })
         }
+    }
+
+    /// A green ring that grows from the caret and fades (300 ms), where a pasted take lands.
+    private func ripple(at point: CGPoint, like panel: NSPanel) {
+        let side: CGFloat = 72
+        let window = Self.overlayPanel(frame: CGRect(x: point.x - side / 2, y: point.y - side / 2, width: side, height: side), like: panel)
+        window.hasShadow = false
+        let view = NSView(frame: NSRect(x: 0, y: 0, width: side, height: side))
+        view.wantsLayer = true
+        let ring = CAShapeLayer()
+        ring.frame = view.bounds
+        ring.path = CGPath(ellipseIn: view.bounds.insetBy(dx: 4, dy: 4), transform: nil)
+        ring.fillColor = NSColor(red: 0.5, green: 0.83, blue: 0.66, alpha: 0.18).cgColor
+        ring.strokeColor = NSColor(red: 0.5, green: 0.83, blue: 0.66, alpha: 1).cgColor
+        ring.lineWidth = 3
+        view.layer?.addSublayer(ring)
+        window.contentView = view
+        window.orderFrontRegardless()
+        let grow = Self.scale(from: 0.15, to: 1, about: CGPoint(x: side / 2, y: side / 2), duration: 0.3)
+        let fade = CABasicAnimation(keyPath: "opacity")
+        fade.fromValue = 1
+        fade.toValue = 0
+        fade.duration = 0.3
+        fade.timingFunction = CAMediaTimingFunction(name: .easeIn)
+        ring.opacity = 0
+        ring.add(grow, forKey: "grow")
+        ring.add(fade, forKey: "fade")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { window.orderOut(nil) }
+    }
+
+    /// A borderless, click-through window above the panel for a moment of motion.
+    private static func overlayPanel(frame: CGRect, like panel: NSPanel) -> NSPanel {
+        let window = NSPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        window.isOpaque = false
+        window.backgroundColor = .clear
+        window.hasShadow = true
+        window.level = panel.level
+        window.ignoresMouseEvents = true
+        window.collectionBehavior = panel.collectionBehavior
+        window.isReleasedWhenClosed = false
+        return window
     }
 
     private func makePanel() -> KeyPanel {

@@ -72,9 +72,11 @@ enum Motion {
     static let standard: Double = 0.18
     static let slow: Double = 0.24
     /// Stagger between takes appearing.
-    static let stagger: Double = 0.04
+    static let stagger: Double = 0.06
     /// A pressed button sinks a little and springs back.
     static let press = Animation.spring(response: 0.2, dampingFraction: 0.6)
+    /// Takes landing: a spring with a little overshoot, so the cards bounce into place.
+    static let bouncy = Animation.spring(response: 0.42, dampingFraction: 0.68)
 
     static var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 

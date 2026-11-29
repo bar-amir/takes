@@ -137,6 +137,8 @@ struct ToastView: View {
     @State private var saved = false
     /// Bumped once the toast is up, so the check gives one small bounce.
     @State private var pulse = 0
+    /// False until the toast is up: the check then pops in.
+    @State private var popped = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -172,11 +174,21 @@ struct ToastView: View {
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(notDone ? InstantToast.failure : Color(hex: "#7FD4A8"))
                 .symbolEffect(.bounce, value: pulse)
+                // The check pops in from small with a green halo that spreads and fades.
+                .scaleEffect(notDone || popped ? 1 : 0.3)
+                .background {
+                    if !notDone {
+                        Circle().fill(Color(hex: "#7FD4A8").opacity(popped ? 0 : 0.45))
+                            .frame(width: 26, height: 26)
+                            .scaleEffect(popped ? 1.6 : 0.4)
+                    }
+                }
                 .overlay { if celebrate && !notDone { ConfettiBurst() } }
                 .task {
                     // The check lands as the toast finishes rising. Not for a warning, nor under Reduce Motion.
-                    guard !notDone, !Motion.reduceMotion else { return }
-                    try? await Task.sleep(for: .milliseconds(120))
+                    guard !notDone, !Motion.reduceMotion else { popped = true; return }
+                    withAnimation(Motion.bouncy) { popped = true }
+                    try? await Task.sleep(for: .milliseconds(160))
                     pulse += 1
                 }
             Text(message).font(.system(size: 13))

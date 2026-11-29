@@ -174,13 +174,18 @@ struct CoachStrip: View {
 
 /// The coach's "checking" state: a soft highlight sweeping across a bar. Still under Reduce Motion.
 struct CoachShimmer: View {
+    var base = Theme.border
+    var highlight = Theme.surface.opacity(0.9)
+    var duration = 1.1
+    /// Lets lines start apart, so the sweep runs down a card rather than across all its lines at once.
+    var delay = 0.0
     @State private var phase: CGFloat = -1
 
     var body: some View {
         GeometryReader { geo in
-            Capsule().fill(Theme.border)
+            Capsule().fill(base)
                 .overlay {
-                    LinearGradient(colors: [.clear, Theme.surface.opacity(0.9), .clear], startPoint: .leading, endPoint: .trailing)
+                    LinearGradient(colors: [.clear, highlight, .clear], startPoint: .leading, endPoint: .trailing)
                         .frame(width: geo.size.width * 0.5)
                         .offset(x: phase * geo.size.width)
                 }
@@ -188,7 +193,7 @@ struct CoachShimmer: View {
         }
         .onAppear {
             guard !Motion.reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: false)) { phase = 1.2 }
+            withAnimation(.easeInOut(duration: duration).repeatForever(autoreverses: false).delay(delay)) { phase = 1.2 }
         }
         .accessibilityHidden(true)
     }
