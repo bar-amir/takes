@@ -188,7 +188,7 @@ final class PanelModel: ObservableObject {
         refreshModels(store.settings.engine)
         resetReplyContext(draft: focus.text)
         takes = []
-        takeInstructions = mode.isFresh ? preset.instructions(forTakes: takeCount) : []
+        takeInstructions = []
         cutShort = false
         historyID = nil
         lastPaste = nil
@@ -397,6 +397,7 @@ final class PanelModel: ObservableObject {
         error = nil
         limit = nil
         takes = []
+        takeInstructions = mode.isFresh ? preset.instructions(forTakes: takeCount) : []
         cutShort = false
         // The entry on file belongs to the takes this run replaces.
         historyID = nil
