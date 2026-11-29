@@ -801,6 +801,9 @@
 /* ChatGPTEngineViews.swift:39, OnboardingModel.swift:381 */
 "Continue with ChatGPT" = "Continue with ChatGPT";
 
+/* PanelViews.swift:252 */
+"Control 1 to 5: number of takes" = "Control 1 to 5: number of takes";
+
 /* LocalEngineViews.swift:186 */
 "Copied" = "Copied";
 
@@ -1929,9 +1932,6 @@
 /* EngineTab.swift:77 */
 "Open…" = "Open…";
 
-/* PanelViews.swift:252 */
-"Option Command 1 to 5: number of takes" = "Option Command 1 to 5: number of takes";
-
 /* Key hint: ⌘K opens the run options · PanelViews.swift:246 */
 "options" = "options";
 
@@ -2670,7 +2670,7 @@
 /* Run options: number of takes · EngineTab.swift:56, PanelViews.swift:366, PanelViews.swift:406 */
 "Takes" = "Takes";
 
-/* Key hint: ⌥⌘1–5 sets the number of takes · PanelViews.swift:250 */
+/* Key hint: ⌃1–5 sets the number of takes · PanelViews.swift:250 */
 "takes" = "takes";
 
 /* OnboardingView.swift:290 */

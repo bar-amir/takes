@@ -1143,5 +1143,5 @@
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Den här versionen av Claude Code är för gammal för Takes. Uppdatera den (kör `claude update` i Terminal), eller välj en annan motor i Inställningar › Modell.";
 "Too old (%@)" = "För gammal (%@)";
 
-/* Key hint: ⌥⌘1–5 sets the number of takes */
+/* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "versioner";

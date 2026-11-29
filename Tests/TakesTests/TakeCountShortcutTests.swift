@@ -2,7 +2,7 @@ import XCTest
 
 @testable import Takes
 
-/// ⌥⌘1–5 on compose sets the number of takes for this run only.
+/// ⌃1–5 on compose sets the number of takes for this run only.
 @MainActor
 final class TakeCountShortcutTests: XCTestCase {
     private func model() -> PanelModel {

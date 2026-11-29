@@ -247,9 +247,9 @@ struct ComposeView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Run options")
             if withTakeCount {
-                KeyHint(keys: ["⌥", "⌘", "1–5"], label: String(localized: "takes", comment: "Key hint: ⌥⌘1–5 sets the number of takes"))
+                KeyHint(keys: ["⌃", "1–5"], label: String(localized: "takes", comment: "Key hint: ⌃1–5 sets the number of takes"))
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Option Command 1 to 5: number of takes")
+                    .accessibilityLabel("Control 1 to 5: number of takes")
             }
             ToneReadHint(model: model)
             if withPresetHotKey { PresetHotKeyHint(model: model) }
@@ -266,9 +266,9 @@ struct ComposeView: View {
             ForEach(1...9, id: \.self) { number in
                 ShortcutButton(key: KeyEquivalent(Character("\(number)"))) { model.choose(number: number) }
             }
-            // ⌥⌘, since ⌘ + digit picks a preset and ⌃⌥ / ⌃⌥⌘ + digit are offered as preset hotkeys.
+            // ⌃, since ⌘ + digit picks a preset. With "Switch to Desktop N" turned on, macOS takes ⌃1–5 first.
             ForEach(1...5, id: \.self) { number in
-                ShortcutButton(key: KeyEquivalent(Character("\(number)")), modifiers: [.command, .option]) { model.chooseTakeCount(number) }
+                ShortcutButton(key: KeyEquivalent(Character("\(number)")), modifiers: .control) { model.chooseTakeCount(number) }
             }
             ShortcutButton(key: "k") { toggleOptions() }
             ShortcutButton(key: ",") { model.onOpenSettings(.presets, false) }
@@ -365,7 +365,7 @@ private struct RunOptionsPopover: View {
         VStack(alignment: .leading, spacing: Spacing.item) {
             row(String(localized: "Takes", comment: "Run options: number of takes")) {
                 NumberSegments(selection: $model.takeCount)
-                    .help("⌥⌘1–5")
+                    .help("⌃1–5")
                 Spacer(minLength: Spacing.item)
                 // Changed values show on the chip in Ink; this puts them back.
                 if model.isOverridden {

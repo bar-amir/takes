@@ -1143,5 +1143,5 @@
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Claude Code యొక్క ఈ వెర్షన్ Takesకు మరీ పాతది. అప్‌డేట్ చేయండి (Terminalలో `claude update` నడపండి), లేదా సెట్టింగ్‌లు › మోడల్‌లో మరో ఇంజిన్ ఎంచుకోండి.";
 "Too old (%@)" = "మరీ పాతది (%@)";
 
-/* Key hint: ⌥⌘1–5 sets the number of takes */
+/* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "రూపాలు";
