@@ -3,8 +3,8 @@ import SwiftUI
 
 /// The small dark confirmation shown after pasting or copying. It never takes focus. It slides up 8 pt as it
 /// appears, waits while the pointer is on it, and goes away on its own. It can sit over what the user wants to
-/// click next, so a click anywhere dismisses it: on the toast (its ×, or anywhere but its buttons) or outside it.
-/// Esc dismisses it too while a Takes window has the keyboard.
+/// click next, so a click on it dismisses it (its ×, or anywhere but its buttons), as does a click in a Takes
+/// window. Esc dismisses it too while a Takes window has the keyboard.
 @MainActor
 final class ToastController {
     private var panel: NSPanel?
@@ -132,14 +132,11 @@ final class ToastController {
         }) { monitors.append(local) }
     }
 
-    /// A click outside the toast, in any app, dismisses it: the user has moved on, and may be clicking what it
-    /// covered. Only that a click happened is seen, never where or what it hit; the click itself goes through as
-    /// usual. Watching clicks in other apps needs no permission. Clicks on the toast are its own (`ToastHover`).
+    /// A click in a Takes window other than the toast dismisses it; the click still reaches that window. Clicks in
+    /// other apps are never watched (Takes reads nothing in the background), so there the toast's own click or its
+    /// short countdown closes it. Clicks on the toast are its own (`ToastHover`).
     private func watchClicks() {
         let clicks: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
-        if let global = NSEvent.addGlobalMonitorForEvents(matching: clicks, handler: { [weak self] _ in
-            self?.userDismiss()
-        }) { monitors.append(global) }
         if let local = NSEvent.addLocalMonitorForEvents(matching: clicks, handler: { [weak self] event in
             if let panel = self?.panel, event.window !== panel { self?.userDismiss() }
             return event
