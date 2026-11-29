@@ -10,6 +10,8 @@ final class PanelModel: ObservableObject {
     @Published var presetID = ""
     @Published var autoPicked = false
     @Published var takeCount = 3
+    /// Each take's own instruction in this run, shown on its card; empty unless the preset has per-take instructions.
+    @Published var takeInstructions: [String] = []
     @Published var modelID = Models.sonnet
     @Published var effort = "low"
 
@@ -186,6 +188,7 @@ final class PanelModel: ObservableObject {
         refreshModels(store.settings.engine)
         resetReplyContext(draft: focus.text)
         takes = []
+        takeInstructions = mode.isFresh ? preset.instructions(forTakes: takeCount) : []
         cutShort = false
         historyID = nil
         lastPaste = nil
@@ -376,7 +379,7 @@ final class PanelModel: ObservableObject {
         guard !draft.isEmpty else { return }
         var request = EngineRequest(
             system: PromptBuilder.system(preset: preset, takes: takeCount, rules: store.settings.voiceRules,
-                                         hasContext: promptContext != nil),
+                                         hasContext: promptContext != nil, fresh: mode.isFresh),
             user: PromptBuilder.user(draft: draft, mode: mode, takes: takeCount, context: promptContext),
             takes: takeCount, model: modelID, effort: effort)
         let engine = makeEngine(store.settings)

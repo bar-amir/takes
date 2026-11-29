@@ -70,6 +70,9 @@ extension Snapshot {
         expanded.coachExpanded = true
         let checking = takesModel()
         checking.coach.preview(.checking)
+        // A preset with its own instruction for each take shows it under the take's number.
+        let perTake = takesModel()
+        perTake.takeInstructions = ["Short and to the point", "Warm and friendly", "Formal"]
         let changes = takesModel()
         changes.optionHeld = true
         changes.selected = 1
@@ -142,7 +145,7 @@ extension Snapshot {
             for (name, model) in unreadBoxes { write(PanelRootView(model: model), compose720, name) }
             for (name, model) in [("4-takes-coach-collapsed", collapsed), ("5-takes-coach-expanded", expanded),
                                   ("6-takes-coach-checking", checking), ("7-takes-changes-option-held", changes),
-                                  ("8-takes-coach-invitation", invited)] + limits + ends {
+                                  ("8-takes-coach-invitation", invited), ("8b-takes-per-take-instructions", perTake)] + limits + ends {
                 write(PanelRootView(model: model), CGSize(width: 1060, height: fittedHeight(model)), name)
             }
             write(toast.padding(20).frame(width: 820, height: 140).background(Color(hex: dark ? "#3A3A3F" : "#E9E7E1")),

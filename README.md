@@ -42,7 +42,7 @@ brew install --cask bar-amir/tap/takes
 ## Features
 
 - **Works where you type.** Slack, Mail, Messages, Notes, browsers, the Claude app. Takes reads only the focused text box, never a password field, and only when you press the hotkey.
-- **Presets that sound like you.** Instructions, Do and Avoid rules, up to five examples of your writing, a reply language, and the apps where each preset is picked automatically. Start from a gallery of ready-made ones.
+- **Presets that sound like you.** Instructions (one per take if you like), Do and Avoid rules, up to five examples of your writing, a reply language, and the apps where each preset is picked automatically. Start from a gallery of ready-made ones.
 - **Compare, don't gamble.** 1 to 5 takes at once, with a word-level view of what changed (hold ⌥), a refine box ("warmer", "drop the second ask") and "More like take 2".
 - **Proofread.** Fixes spelling, grammar and punctuation, keeps your words, and marks every fix. When nothing needs fixing, it says so.
 - **Write and paste right away.** Give a preset its own hotkey and it writes and pastes one take with no panel. ⌘Z undoes it.
