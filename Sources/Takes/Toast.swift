@@ -23,7 +23,9 @@ final class ToastController {
                              celebrate: celebrate, onCheckFrame: { spot.rect = $0 }, onSaveExample: onSaveExample) { [weak self] in
             self?.dismiss()
         }
-        spot.frame = present(view, near: caret, hideAfter: coachNote == nil ? 5 : 8)
+        let frame = present(view, near: caret, hideAfter: coachNote == nil ? 5 : 8)
+        // A turn of the run loop later, once the toast in its window has been laid out and the check's frame is final.
+        DispatchQueue.main.async { spot.frame = frame }
     }
 
     /// Shows any toast content near the caret. `hideAfter: nil` keeps it up until it's dismissed or replaced.
@@ -142,7 +144,10 @@ private final class CheckSpot {
     private func fire() {
         guard let rect, let frame, let onCheck else { return }
         self.onCheck = nil
-        onCheck(CGPoint(x: frame.minX + rect.midX, y: frame.minY + frame.height - rect.midY))
+        let centre = CGPoint(x: frame.minX + rect.midX, y: frame.minY + frame.height - rect.midY)
+        FocusLog.note("landing ring: check \(Int(rect.midX)),\(Int(rect.midY)) in toast \(Int(frame.minX)),\(Int(frame.minY)) "
+            + "\(Int(frame.width))x\(Int(frame.height)) → \(Int(centre.x)),\(Int(centre.y))")
+        onCheck(centre)
     }
 }
 

@@ -538,7 +538,7 @@ final class MenuTarget: NSObject {
 
 /// The green ring a pasted take leaves where it lands: it grows at the caret (200 ms), then travels to the paste
 /// toast's check and closes around it (280 ms), pulses and fades. Called off (no paste), it just fades. It waits at
-/// the caret for at most a second and a half.
+/// the caret for at most four seconds.
 @MainActor
 final class LandingRing {
     private static let side: CGFloat = 72
@@ -580,13 +580,16 @@ final class LandingRing {
     func appear(at point: CGPoint) {
         guard !finished else { return }
         shown = true
+        FocusLog.note("landing ring: up at \(Int(point.x)),\(Int(point.y))")
         window.setFrameOrigin(CGPoint(x: point.x - Self.side / 2, y: point.y - Self.side / 2))
         window.orderFrontRegardless()
         ring.add(Self.scale(from: 0.15, to: 1, duration: 0.2), forKey: "grow")
         if let target {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [self] in fly(to: target) }
         } else {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [self] in if !finished { fade() } }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [self] in
+                if !finished { FocusLog.note("landing ring: no toast check in time"); fade() }
+            }
         }
     }
 
@@ -618,15 +621,15 @@ final class LandingRing {
         NSAnimationContext.runAnimationGroup({ context in
             context.duration = 0.28
             context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-            window.animator().setFrameOrigin(CGPoint(x: point.x - side / 2, y: point.y - side / 2))
+            window.animator().setFrame(CGRect(x: point.x - side / 2, y: point.y - side / 2, width: side, height: side), display: true)
         }, completionHandler: { [window, ring] in
             // Settled around the check: one pulse out, then gone.
-            let pulse = Self.scale(from: Self.around, to: Self.around * 1.5, duration: 0.25)
+            let pulse = Self.scale(from: Self.around, to: Self.around * 1.2, duration: 0.3)
             pulse.fillMode = .forwards
             pulse.isRemovedOnCompletion = false
             ring.add(pulse, forKey: "pulse")
             NSAnimationContext.runAnimationGroup({ context in
-                context.duration = 0.25
+                context.duration = 0.3
                 context.timingFunction = CAMediaTimingFunction(name: .easeIn)
                 window.animator().alphaValue = 0
             }, completionHandler: { window.orderOut(nil) })
