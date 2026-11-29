@@ -14,10 +14,11 @@ final class ToastController {
     private var escMonitors: [Any] = []
 
     /// `coachNote` is the English coach's nudge, shown as a second line with a way to its lesson.
+    /// `celebrate` marks a coach milestone (a lesson just got ready) with a small burst around the check.
     func show(message: String, showUndo: Bool, near caret: CGRect?, coachNote: String? = nil, notDone: Bool = false,
-              onSaveExample: (() -> Void)?) {
+              celebrate: Bool = false, onSaveExample: (() -> Void)?) {
         let view = ToastView(message: message, showUndo: showUndo, coachNote: coachNote, notDone: notDone,
-                             onSaveExample: onSaveExample) { [weak self] in
+                             celebrate: celebrate, onSaveExample: onSaveExample) { [weak self] in
             self?.dismiss()
         }
         present(view, near: caret, hideAfter: coachNote == nil ? 5 : 8)
@@ -129,9 +130,13 @@ struct ToastView: View {
     var coachNote: String?
     /// What the toast reports didn't happen (the take wasn't pasted): a warning mark, not the check of a paste.
     var notDone = false
+    /// A coach milestone: a burst of confetti around the check.
+    var celebrate = false
     let onSaveExample: (() -> Void)?
     let onDone: () -> Void
     @State private var saved = false
+    /// Bumped once the toast is up, so the check gives one small bounce.
+    @State private var pulse = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -166,6 +171,14 @@ struct ToastView: View {
             Image(systemName: notDone ? "exclamationmark.circle.fill" : "checkmark")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(notDone ? InstantToast.failure : Color(hex: "#7FD4A8"))
+                .symbolEffect(.bounce, value: pulse)
+                .overlay { if celebrate && !notDone { ConfettiBurst() } }
+                .task {
+                    // The check lands as the toast finishes rising. Not for a warning, nor under Reduce Motion.
+                    guard !notDone, !Motion.reduceMotion else { return }
+                    try? await Task.sleep(for: .milliseconds(120))
+                    pulse += 1
+                }
             Text(message).font(.system(size: 13))
             if showUndo {
                 HStack(spacing: 4) {
@@ -191,6 +204,37 @@ struct ToastView: View {
                 .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color.white.opacity(0.3)))
                 .disabled(saved)
             }
+        }
+    }
+}
+
+/// A small burst of confetti from the toast's check: a dozen bits fly out about 22 pt and fade, in half a second.
+/// Nothing under Reduce Motion.
+struct ConfettiBurst: View {
+    @State private var out = false
+
+    private static let colors = [Color(hex: "#7FD4A8"), Color(hex: "#F3EBDD"), Color(hex: "#F2B36B"), Color(hex: "#8FB8F5")]
+    private static let count = 12
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<Self.count, id: \.self) { i in
+                let angle = Double(i) / Double(Self.count) * 2 * .pi + (i.isMultiple(of: 2) ? 0 : 0.2)
+                let distance: CGFloat = i.isMultiple(of: 3) ? 16 : 22
+                RoundedRectangle(cornerRadius: 1)
+                    .fill(Self.colors[i % Self.colors.count])
+                    .frame(width: 3, height: i.isMultiple(of: 2) ? 6 : 4)
+                    .rotationEffect(.radians(angle + (out ? 1.2 : 0)))
+                    .offset(x: out ? cos(angle) * distance : 0, y: out ? sin(angle) * distance : 0)
+                    .opacity(out ? 0 : 1)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .opacity(Motion.reduceMotion ? 0 : 1)
+        .onAppear {
+            guard !Motion.reduceMotion else { return }
+            withAnimation(.easeOut(duration: 0.5)) { out = true }
         }
     }
 }

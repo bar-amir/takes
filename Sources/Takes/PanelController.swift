@@ -193,13 +193,16 @@ final class PanelController {
 
     /// Dismissing is faster than summoning (120 ms). The panel itself leaves at once, so focus and the paste go back
     /// to the app straight away; a still picture of it fades and shrinks a little in its place.
-    private func dismissAnimated(_ panel: NSPanel) {
+    private func dismissAnimated(_ panel: NSPanel, flyingFrom card: CGRect? = nil) {
         guard panel.isVisible else { return }
         guard let view = panel.contentView, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else {
             panel.orderOut(nil)
             return
         }
         view.cacheDisplay(in: view.bounds, to: rep)
+        // Taken from the picture before the panel goes, then flown once the panel's own ghost is up, so it's on top.
+        let flight = card.flatMap { cardFlight(from: $0, in: view, picture: rep, panel: panel) }
+        defer { flight?() }
         let image = NSImage(size: view.bounds.size)
         image.addRepresentation(rep)
         let ghost = NSPanel(contentRect: panel.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
@@ -232,6 +235,56 @@ final class PanelController {
         }, completionHandler: {
             ghost.orderOut(nil)
         })
+    }
+
+    /// The pasted take's card lifts 4% (70 ms), then flies to the caret, shrinking to a third and fading (170 ms).
+    /// With no caret it shrinks where it is. Nil under Reduce Motion, or when the card isn't fully in view.
+    private func cardFlight(from card: CGRect, in view: NSView, picture rep: NSBitmapImageRep, panel: NSPanel) -> (() -> Void)? {
+        guard !Motion.reduceMotion, card.width > 0, card.height > 0, view.bounds.contains(card),
+              let full = rep.cgImage else { return nil }
+        // The picture's pixels run from the top left, as SwiftUI's global space does; the screen's from the bottom.
+        let scale = CGFloat(rep.pixelsWide) / view.bounds.width
+        let pixels = CGRect(x: card.minX * scale, y: card.minY * scale, width: card.width * scale, height: card.height * scale)
+        guard let cropped = full.cropping(to: pixels.integral) else { return nil }
+        let start = CGRect(x: panel.frame.minX + card.minX, y: panel.frame.minY + view.bounds.height - card.maxY,
+                           width: card.width, height: card.height)
+        let lifted = start.insetBy(dx: -start.width * 0.02, dy: -start.height * 0.02)
+        let size = CGSize(width: start.width / 3, height: start.height / 3)
+        let centre = caretRect.map { CGPoint(x: $0.midX, y: $0.midY) } ?? CGPoint(x: start.midX, y: start.midY)
+        let end = CGRect(x: centre.x - size.width / 2, y: centre.y - size.height / 2, width: size.width, height: size.height)
+
+        let ghost = NSPanel(contentRect: start, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        ghost.isOpaque = false
+        ghost.backgroundColor = .clear
+        ghost.hasShadow = true
+        ghost.level = panel.level
+        ghost.ignoresMouseEvents = true
+        ghost.collectionBehavior = panel.collectionBehavior
+        let imageView = NSImageView(frame: NSRect(origin: .zero, size: start.size))
+        imageView.image = NSImage(cgImage: cropped, size: start.size)
+        imageView.imageScaling = .scaleAxesIndependently
+        imageView.autoresizingMask = [.width, .height]
+        imageView.wantsLayer = true
+        imageView.layer?.cornerRadius = 12
+        imageView.layer?.masksToBounds = true
+        ghost.contentView = imageView
+        return {
+            ghost.orderFrontRegardless()
+            NSAnimationContext.runAnimationGroup({ context in
+                context.duration = 0.07
+                context.timingFunction = CAMediaTimingFunction(name: .easeOut)
+                ghost.animator().setFrame(lifted, display: true)
+            }, completionHandler: {
+                NSAnimationContext.runAnimationGroup({ context in
+                    context.duration = 0.17
+                    context.timingFunction = CAMediaTimingFunction(name: .easeIn)
+                    ghost.animator().setFrame(end, display: true)
+                    ghost.animator().alphaValue = 0
+                }, completionHandler: {
+                    ghost.orderOut(nil)
+                })
+            })
+        }
     }
 
     private func makePanel() -> KeyPanel {
@@ -325,9 +378,13 @@ final class PanelController {
         let app = focus?.app?.localizedName ?? String(localized: "the app")
         let restore = Store.shared.settings.restoreClipboard
         let nudge = model.coachNudge
+        let celebrate = model.coachLessonReached
         model.coachNudge = nil
-        close()
-        guard case .paste(let replaceAll) = Self.pasteAction(for: focus) else {
+        model.coachLessonReached = false
+        let action = Self.pasteAction(for: focus)
+        // The take flies from its card to the caret as the panel goes, unless it's only going on the clipboard.
+        if case .paste = action { close(flyingFrom: model.cardFrames[index]) } else { close() }
+        guard case .paste(let replaceAll) = action else {
             // ⌘V would change nothing there, so no keys are sent and the toast doesn't claim a paste.
             putOnClipboard(text)
             toast.show(message: Self.notPastedMessage(.readOnly, app: app, number: number), showUndo: false, near: caretRect,
@@ -351,7 +408,7 @@ final class PanelController {
             }
             self.toast.show(message: restore ? String(localized: "Pasted take \(number) · your clipboard is back")
                                              : String(localized: "Pasted take \(number)"),
-                            showUndo: true, near: self.caretRect, coachNote: nudge) { [presetID] in
+                            showUndo: true, near: self.caretRect, coachNote: nudge, celebrate: celebrate) { [presetID] in
                 guard let presetID else { return }
                 Store.shared.addExample(text, toPreset: presetID)
             }
@@ -421,10 +478,11 @@ final class PanelController {
         menu.popUp(positioning: nil, at: NSPoint(x: 16, y: 56), in: view)
     }
 
-    func close() {
+    /// `flyingFrom` is the pasted take's card, in the panel's SwiftUI global space (`PanelModel.cardFrames`).
+    func close(flyingFrom card: CGRect? = nil) {
         model.dictation.dismiss()
         model.panelClosed()
-        if let panel { dismissAnimated(panel) }
+        if let panel { dismissAnimated(panel, flyingFrom: card) }
         endPractice()
     }
 }

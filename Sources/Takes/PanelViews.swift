@@ -932,6 +932,8 @@ private struct TakeCard: View {
     @ObservedObject var cache: ChangesCache
     let index: Int
     let ring: Namespace.ID
+    /// False until the card is on screen, so the cards come in one after another as the takes screen opens.
+    @State private var arrived = false
 
     var body: some View {
         let isSelected = model.selected == index
@@ -964,11 +966,14 @@ private struct TakeCard: View {
                 } else if hasText {
                     Text(model.takes[index])
                 } else {
+                    // Lines in the shape of a take, with a highlight sweeping across them while it's being written.
                     VStack(alignment: .leading, spacing: 10) {
-                        RoundedRectangle(cornerRadius: 6).fill(Theme.border).frame(height: 12)
-                        RoundedRectangle(cornerRadius: 6).fill(Theme.border).frame(width: 120, height: 12)
+                        placeholderLine.frame(height: 12)
+                        placeholderLine.frame(height: 12)
+                        placeholderLine.frame(width: 120, height: 12)
                     }
                     .padding(.top, 4)
+                    .accessibilityHidden(true)
                 }
             }
             .font(.system(size: 15))
@@ -1001,13 +1006,30 @@ private struct TakeCard: View {
             }
         }
         .contentShape(Rectangle())
-        // Each card rises 6 pt and fades in as its first words land, 120 ms after the one before it.
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.cardFrames[index] = $0 }
+        // Each card rises 6 pt and fades in as its first words land, 40 ms after the one before it.
         .opacity(hasText || !model.running ? 1 : 0.55)
         .offset(y: hasText || !model.running ? 0 : 6)
         .animation(Motion.animation().delay(Double(index) * Motion.stagger), value: hasText)
+        // As the screen opens, the cards come in 40 ms apart: up 8 pt from 96%, with a spring. Reduce Motion: a fade.
+        .scaleEffect(arrived || Motion.reduceMotion ? 1 : 0.96)
+        .offset(y: arrived || Motion.reduceMotion ? 0 : 8)
+        .opacity(arrived ? 1 : 0)
+        .onAppear {
+            withAnimation(Motion.animation().delay(Double(index) * Motion.stagger)) { arrived = true }
+        }
         .help(tooltip(finished: finished, fixCount: changes?.fixCount))
         // Never diffs in `body`, and never while the take is being written, so streaming doesn't queue work.
         .task(id: wanted) { if let wanted { await cache.load(wanted) } }
+    }
+
+    /// A grey line, shimmering while the run is going. Still once it stopped (an error) or under Reduce Motion.
+    @ViewBuilder private var placeholderLine: some View {
+        if model.running {
+            CoachShimmer()
+        } else {
+            Capsule().fill(Theme.border)
+        }
     }
 
     private func label(finished: Bool, cutShort: Bool, showChanges: Bool) -> String {

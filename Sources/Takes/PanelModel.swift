@@ -22,6 +22,11 @@ final class PanelModel: ObservableObject {
     let coach = CoachRun()
     /// The coach's line for the paste toast, set just before `onPaste`.
     var coachNudge: String?
+    /// Whether that paste brought a pattern to its lesson, which the toast marks with a small burst.
+    var coachLessonReached = false
+    /// Where each take's card is in the panel (SwiftUI's global space: top left, in points), so a pasted take can
+    /// fly from its card to the caret. Not published: nothing on screen depends on it.
+    var cardFrames: [Int: CGRect] = [:]
     @Published var running = false
     @Published var error: String?
     /// Set with `error` when the engine's account is out of credit or at a limit: the panel offers a way to fix it.
@@ -409,6 +414,7 @@ final class PanelModel: ObservableObject {
         timing = ""
         sourceDraft = draft
         startedAt = Date()
+        Haptics.tap()
         show(.takes)
 
         runTask = Task {
@@ -592,6 +598,8 @@ final class PanelModel: ObservableObject {
         // History says "pasted" once the paste is known to have gone in (`pasteEnded`), not before.
         lastPaste = PasteReceipt(entryID: historyID, index: index)
         coachNudge = coach.commit()
+        coachLessonReached = coach.lessonReached
+        Haptics.tap()
         onPaste(index, takes[index], presetID)
     }
 
