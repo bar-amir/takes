@@ -240,7 +240,7 @@ final class PanelController {
     }
 
     /// The pasted take's card lifts 8% (90 ms), then flies to the caret, shrinking to a fifth and fading (260 ms),
-    /// and a green ring rises where it lands (`LandingRing`). With no caret it shrinks where it is. Nil under Reduce Motion, or when
+    /// then a green ring glides from there to the paste toast's check (`LandingRing`). With no caret it shrinks where it is. Nil under Reduce Motion, or when
     /// the card isn't fully in view.
     private func cardFlight(from card: CGRect, in view: NSView, picture rep: NSBitmapImageRep, panel: NSPanel) -> (() -> Void)? {
         guard !Motion.reduceMotion, card.width > 0, card.height > 0, let full = rep.cgImage else { return nil }
@@ -267,7 +267,7 @@ final class PanelController {
         imageView.layer?.masksToBounds = true
         ghost.contentView = imageView
         let landing = caretRect.map { _ in centre }
-        // The ring rises where the take lands and travels to the toast's check once the paste is confirmed.
+        // Once the take has landed and the paste is confirmed, a ring glides from there to the toast's check.
         let ring = landing.map { _ in LandingRing(like: panel) }
         landingRing = ring
         return {
@@ -536,9 +536,9 @@ final class MenuTarget: NSObject {
     }
 }
 
-/// The green ring a pasted take leaves where it lands: it grows at the caret (200 ms), then travels to the paste
-/// toast's check and closes around it (280 ms), pulses and fades. Called off (no paste), it just fades. It waits at
-/// the caret for at most four seconds.
+/// The green ring that marks a confirmed paste: once the take has landed at the caret and the toast's check is known,
+/// it leaves the landing point and glides to the check in one move, closing around it (320 ms), then pulses and
+/// fades. Called off (no paste), or with no toast within four seconds of landing, it never shows.
 @MainActor
 final class LandingRing {
     private static let side: CGFloat = 72
@@ -549,6 +549,8 @@ final class LandingRing {
     private let window: NSPanel
     private let ring = CAShapeLayer()
     private var shown = false
+    /// The card's flight has ended.
+    private var landed: CGPoint?
     private var target: CGPoint?
     private var finished = false
 
@@ -577,15 +579,13 @@ final class LandingRing {
         window.contentView = view
     }
 
+    /// The card's flight ended at `point`, where the ring sets off from.
     func appear(at point: CGPoint) {
         guard !finished else { return }
-        shown = true
-        FocusLog.note("landing ring: up at \(Int(point.x)),\(Int(point.y))")
-        window.setFrameOrigin(CGPoint(x: point.x - Self.side / 2, y: point.y - Self.side / 2))
-        window.orderFrontRegardless()
-        ring.add(Self.scale(from: 0.15, to: 1, duration: 0.2), forKey: "grow")
+        landed = point
+        FocusLog.note("landing ring: landed at \(Int(point.x)),\(Int(point.y))")
         if let target {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [self] in fly(to: target) }
+            close(around: target)
         } else {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [self] in
                 if !finished { FocusLog.note("landing ring: no toast check in time"); fade() }
@@ -596,7 +596,7 @@ final class LandingRing {
     /// `point` is the centre of the toast's check, on screen.
     func travel(to point: CGPoint) {
         guard !finished else { return }
-        if shown { fly(to: point) } else { target = point }
+        if landed != nil { close(around: point) } else { target = point }
     }
 
     func fade() {
@@ -609,21 +609,33 @@ final class LandingRing {
         }, completionHandler: { [window] in window.orderOut(nil) })
     }
 
-    private func fly(to point: CGPoint) {
+    private func close(around point: CGPoint) {
         guard !finished else { return }
         finished = true
+        shown = true
         let side = Self.side
-        let shrink = Self.scale(from: 1, to: Self.around, duration: 0.28)
+        let start = landed ?? point
+        let duration = 0.32
+        window.setFrameOrigin(CGPoint(x: start.x - side / 2, y: start.y - side / 2))
+        window.orderFrontRegardless()
+        // One move: the ring glides from the landing point to the check while it closes from wide to around it.
+        let shrink = Self.scale(from: 0.7, to: Self.around, duration: duration)
         shrink.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
         shrink.fillMode = .forwards
         shrink.isRemovedOnCompletion = false
         ring.add(shrink, forKey: "shrink")
-        NSAnimationContext.runAnimationGroup({ context in
-            context.duration = 0.28
+        let fadeIn = CABasicAnimation(keyPath: "opacity")
+        fadeIn.fromValue = 0
+        fadeIn.toValue = 1
+        fadeIn.duration = 0.08
+        ring.add(fadeIn, forKey: "fadeIn")
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = duration
             context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
             window.animator().setFrame(CGRect(x: point.x - side / 2, y: point.y - side / 2, width: side, height: side), display: true)
-        }, completionHandler: { [window, ring] in
-            // Settled around the check: one pulse out, then gone.
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [window, ring] in
+            // Settled around the check: one small pulse out, then gone.
             let pulse = Self.scale(from: Self.around, to: Self.around * 1.2, duration: 0.3)
             pulse.fillMode = .forwards
             pulse.isRemovedOnCompletion = false
@@ -633,7 +645,7 @@ final class LandingRing {
                 context.timingFunction = CAMediaTimingFunction(name: .easeIn)
                 window.animator().alphaValue = 0
             }, completionHandler: { window.orderOut(nil) })
-        })
+        }
     }
 
     private static func scale(from: CGFloat, to: CGFloat, duration: Double) -> CABasicAnimation {
