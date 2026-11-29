@@ -101,6 +101,12 @@ struct Provider: Equatable, Identifiable {
         return key
     }
 
+    /// Whether a key is saved, without reading it (`Keychain.contains`), so no keychain prompt.
+    var hasKey: Bool {
+        guard let keyAccount else { return false }
+        return Keychain.contains(account: keyAccount)
+    }
+
     /// Saves or removes the key. False when there's no host to save it under or the keychain refused.
     @discardableResult
     func setKey(_ key: String?) -> Bool {
@@ -799,7 +805,7 @@ final class ProviderModels: ObservableObject {
     func saveKey(_ key: String) -> Bool {
         let provider = Provider.current(Store.shared.settings)
         let saved = provider.setKey(key)
-        hasKey = provider.key != nil
+        hasKey = provider.hasKey
         Task {
             await refresh()
             await SetupMonitor.shared.refreshEngine()
@@ -827,7 +833,7 @@ final class ProviderModels: ObservableObject {
             state = .noAddress
             return
         }
-        hasKey = provider.key != nil
+        hasKey = provider.hasKey
         state = hasKey ? .idle : .noKey
     }
 

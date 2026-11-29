@@ -257,7 +257,23 @@ enum Keychain {
         return item as? Data
     }
 
+    /// Whether there's an item for `account`, without reading what's in it. Only the item's attributes are asked for,
+    /// which the login keychain gives without the "Takes wants to use your confidential information" prompt; reading
+    /// the secret itself (`data`) can show that prompt, which asks for the login keychain's password. So Settings and
+    /// onboarding use this to say "Key saved", and only a run (or a key check) reads the key.
+    static func contains(account: String) -> Bool {
+        guard !Store.readOnly else { return false }
+        if Store.runningTests { return memoryLock.withLock { memory[account] != nil } }
+        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+                                    kSecAttrAccount as String: account, kSecReturnAttributes as String: true]
+        var item: CFTypeRef?
+        return SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess
+    }
+
     static var apiKey: String? { string(account: anthropicAccount) }
+
+    /// Whether an Anthropic key is saved, without reading it (`contains`).
+    static var hasAPIKey: Bool { contains(account: anthropicAccount) }
 
     /// Saves the Anthropic key; nil or empty removes it. False when the keychain refused.
     @discardableResult
