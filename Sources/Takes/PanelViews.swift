@@ -260,6 +260,10 @@ struct ComposeView: View {
             ForEach(1...9, id: \.self) { number in
                 ShortcutButton(key: KeyEquivalent(Character("\(number)"))) { model.choose(number: number) }
             }
+            // ⌥⌘, since ⌘ + digit picks a preset and ⌃⌥ / ⌃⌥⌘ + digit are offered as preset hotkeys.
+            ForEach(1...5, id: \.self) { number in
+                ShortcutButton(key: KeyEquivalent(Character("\(number)")), modifiers: [.command, .option]) { model.chooseTakeCount(number) }
+            }
             ShortcutButton(key: "k") { toggleOptions() }
             ShortcutButton(key: ",") { model.onOpenSettings(.presets, false) }
             ReplyContextShortcuts(model: model)
@@ -341,7 +345,7 @@ private struct RunOptionsChip: View {
         .buttonStyle(.plain)
         .fixedSize()
         .onHover { hovering = $0 }
-        .help(changed ? "Changed for this run. ⌘K" : "Takes, model and effort, from the preset. ⌘K")
+        .help(changed ? "Changed for this run. ⌘K, or ⌥⌘1–5 for the number of takes" : "Takes, model and effort, from the preset. ⌘K, or ⌥⌘1–5 for the number of takes")
         .accessibilityLabel(changed ? Text("Run options: \(model.runLabel), changed for this run") : Text("Run options: \(model.runLabel)"))
         .accessibilityHint("Command K")
     }
@@ -355,6 +359,7 @@ private struct RunOptionsPopover: View {
         VStack(alignment: .leading, spacing: Spacing.item) {
             row(String(localized: "Takes", comment: "Run options: number of takes")) {
                 NumberSegments(selection: $model.takeCount)
+                    .help("⌥⌘1–5")
                 Spacer(minLength: Spacing.item)
                 // Changed values show on the chip in Ink; this puts them back.
                 if model.isOverridden {
