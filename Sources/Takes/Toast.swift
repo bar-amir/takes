@@ -15,17 +15,20 @@ final class ToastController {
 
     /// `coachNote` is the English coach's nudge, shown as a second line with a way to its lesson.
     /// `celebrate` marks a coach milestone (a lesson just got ready) with a small burst around the check.
+    /// `onCheck` gets the centre of the toast's check on screen, once it's laid out and placed.
     func show(message: String, showUndo: Bool, near caret: CGRect?, coachNote: String? = nil, notDone: Bool = false,
-              celebrate: Bool = false, onSaveExample: (() -> Void)?) {
+              celebrate: Bool = false, onCheck: ((CGPoint) -> Void)? = nil, onSaveExample: (() -> Void)?) {
+        let spot = CheckSpot(onCheck: onCheck)
         let view = ToastView(message: message, showUndo: showUndo, coachNote: coachNote, notDone: notDone,
-                             celebrate: celebrate, onSaveExample: onSaveExample) { [weak self] in
+                             celebrate: celebrate, onCheckFrame: { spot.rect = $0 }, onSaveExample: onSaveExample) { [weak self] in
             self?.dismiss()
         }
-        present(view, near: caret, hideAfter: coachNote == nil ? 5 : 8)
+        spot.frame = present(view, near: caret, hideAfter: coachNote == nil ? 5 : 8)
     }
 
     /// Shows any toast content near the caret. `hideAfter: nil` keeps it up until it's dismissed or replaced.
-    func present<V: View>(_ view: V, near caret: CGRect?, hideAfter: TimeInterval?) {
+    @discardableResult
+    func present<V: View>(_ view: V, near caret: CGRect?, hideAfter: TimeInterval?) -> CGRect {
         dismiss(animated: false)
         let hosting = NSHostingView(rootView: ToastHover(content: view) { [weak self] inside in self?.hover(inside) })
         // Toasts are always dark, so system controls in them (instant mode's spinner) draw for dark.
@@ -60,9 +63,11 @@ final class ToastController {
             panel.animator().setFrameOrigin(origin)
         }
 
-        guard let hideAfter else { return }
+        let frame = CGRect(origin: origin, size: size)
+        guard let hideAfter else { return frame }
         schedule(after: hideAfter)
         watchEscape()
+        return frame
     }
 
     func dismiss() { dismiss(animated: true) }
@@ -124,6 +129,23 @@ private struct ToastHover<Content: View>: View {
     var body: some View { content.onHover(perform: onHover) }
 }
 
+/// Where the toast's check is: its frame in the toast (top left, from SwiftUI) and the toast's frame on screen,
+/// whichever comes first. Once both are known the check's centre on screen goes to `onCheck`, once.
+@MainActor
+private final class CheckSpot {
+    var onCheck: ((CGPoint) -> Void)?
+    var rect: CGRect? { didSet { fire() } }
+    var frame: CGRect? { didSet { fire() } }
+
+    init(onCheck: ((CGPoint) -> Void)?) { self.onCheck = onCheck }
+
+    private func fire() {
+        guard let rect, let frame, let onCheck else { return }
+        self.onCheck = nil
+        onCheck(CGPoint(x: frame.minX + rect.midX, y: frame.minY + frame.height - rect.midY))
+    }
+}
+
 struct ToastView: View {
     let message: String
     let showUndo: Bool
@@ -132,6 +154,8 @@ struct ToastView: View {
     var notDone = false
     /// A coach milestone: a burst of confetti around the check.
     var celebrate = false
+    /// The check's frame in the toast, for the landing ring to close around.
+    var onCheckFrame: ((CGRect) -> Void)?
     let onSaveExample: (() -> Void)?
     let onDone: () -> Void
     @State private var saved = false
@@ -173,6 +197,7 @@ struct ToastView: View {
             Image(systemName: notDone ? "exclamationmark.circle.fill" : "checkmark")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(notDone ? InstantToast.failure : Color(hex: "#7FD4A8"))
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onCheckFrame?($0) }
                 .symbolEffect(.bounce, value: pulse)
                 // The check pops in from small with a green halo that spreads and fades.
                 .scaleEffect(notDone || popped ? 1 : 0.3)

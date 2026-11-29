@@ -29,6 +29,8 @@ final class PanelController {
     let model = PanelModel()
     private let toast = ToastController()
     private var caretRect: CGRect?
+    /// The ring left where the last pasted take landed, waiting to travel to the toast's check.
+    private var landingRing: LandingRing?
     /// The text box being written in, which the panel opens beside.
     private var fieldRect: CGRect?
     private var lastScreen: PanelModel.Screen?
@@ -238,7 +240,7 @@ final class PanelController {
     }
 
     /// The pasted take's card lifts 8% (90 ms), then flies to the caret, shrinking to a fifth and fading (260 ms),
-    /// and a ring ripples out where it lands. With no caret it shrinks where it is. Nil under Reduce Motion, or when
+    /// and a green ring rises where it lands (`LandingRing`). With no caret it shrinks where it is. Nil under Reduce Motion, or when
     /// the card isn't fully in view.
     private func cardFlight(from card: CGRect, in view: NSView, picture rep: NSBitmapImageRep, panel: NSPanel) -> (() -> Void)? {
         guard !Motion.reduceMotion, card.width > 0, card.height > 0, let full = rep.cgImage else { return nil }
@@ -265,7 +267,10 @@ final class PanelController {
         imageView.layer?.masksToBounds = true
         ghost.contentView = imageView
         let landing = caretRect.map { _ in centre }
-        return { [weak self] in
+        // The ring rises where the take lands and travels to the toast's check once the paste is confirmed.
+        let ring = landing.map { _ in LandingRing(like: panel) }
+        landingRing = ring
+        return {
             ghost.orderFrontRegardless()
             NSAnimationContext.runAnimationGroup({ context in
                 context.duration = 0.09
@@ -279,38 +284,10 @@ final class PanelController {
                     ghost.animator().alphaValue = 0.15
                 }, completionHandler: {
                     ghost.orderOut(nil)
-                    if let landing, let self { self.ripple(at: landing, like: panel) }
+                    if let landing { ring?.appear(at: landing) }
                 })
             })
         }
-    }
-
-    /// A green ring that grows from the caret and fades (300 ms), where a pasted take lands.
-    private func ripple(at point: CGPoint, like panel: NSPanel) {
-        let side: CGFloat = 72
-        let window = Self.overlayPanel(frame: CGRect(x: point.x - side / 2, y: point.y - side / 2, width: side, height: side), like: panel)
-        window.hasShadow = false
-        let view = NSView(frame: NSRect(x: 0, y: 0, width: side, height: side))
-        view.wantsLayer = true
-        let ring = CAShapeLayer()
-        ring.frame = view.bounds
-        ring.path = CGPath(ellipseIn: view.bounds.insetBy(dx: 4, dy: 4), transform: nil)
-        ring.fillColor = NSColor(red: 0.5, green: 0.83, blue: 0.66, alpha: 0.18).cgColor
-        ring.strokeColor = NSColor(red: 0.5, green: 0.83, blue: 0.66, alpha: 1).cgColor
-        ring.lineWidth = 3
-        view.layer?.addSublayer(ring)
-        window.contentView = view
-        window.orderFrontRegardless()
-        let grow = Self.scale(from: 0.15, to: 1, about: CGPoint(x: side / 2, y: side / 2), duration: 0.3)
-        let fade = CABasicAnimation(keyPath: "opacity")
-        fade.fromValue = 1
-        fade.toValue = 0
-        fade.duration = 0.3
-        fade.timingFunction = CAMediaTimingFunction(name: .easeIn)
-        ring.opacity = 0
-        ring.add(grow, forKey: "grow")
-        ring.add(fade, forKey: "fade")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { window.orderOut(nil) }
     }
 
     /// A borderless, click-through window above the panel for a moment of motion.
@@ -436,8 +413,11 @@ final class PanelController {
         Paster.paste(text, into: focus, replaceAll: replaceAll, restoreClipboard: restore, cancelled: cancelled) { [weak self] outcome in
             guard let self else { return }
             self.model.pasteEnded(outcome, receipt: receipt)
-            if outcome == .cancelled { return }
+            let ring = self.landingRing
+            self.landingRing = nil
+            if outcome == .cancelled { ring?.fade(); return }
             guard outcome == .pasted else {
+                ring?.fade()
                 // Nothing was typed anywhere: the field's app couldn't be brought back, or it came back without the
                 // text box the draft was read from (another chat, say) or without the text that was read.
                 let reason: NotPasted = outcome == .fieldChanged ? .fieldChanged : .couldNotReturn
@@ -447,7 +427,8 @@ final class PanelController {
             }
             self.toast.show(message: restore ? String(localized: "Pasted take \(number) · your clipboard is back")
                                              : String(localized: "Pasted take \(number)"),
-                            showUndo: true, near: self.caretRect, coachNote: nudge, celebrate: celebrate) { [presetID] in
+                            showUndo: true, near: self.caretRect, coachNote: nudge, celebrate: celebrate,
+                            onCheck: { ring?.travel(to: $0) }) { [presetID] in
                 guard let presetID else { return }
                 Store.shared.addExample(text, toPreset: presetID)
             }
@@ -552,5 +533,107 @@ final class MenuTarget: NSObject {
 
     @objc func open(_ sender: NSMenuItem) {
         if let raw = sender.representedObject as? String, let tab = SettingsTab(rawValue: raw) { handler(tab) }
+    }
+}
+
+/// The green ring a pasted take leaves where it lands: it grows at the caret (200 ms), then travels to the paste
+/// toast's check and closes around it (280 ms), pulses and fades. Called off (no paste), it just fades. It waits at
+/// the caret for at most a second and a half.
+@MainActor
+final class LandingRing {
+    private static let side: CGFloat = 72
+    /// The ring's size around the toast's check, as a share of `side`.
+    private static let around: CGFloat = 26 / 72
+    private static let green = NSColor(red: 0.5, green: 0.83, blue: 0.66, alpha: 1)
+
+    private let window: NSPanel
+    private let ring = CAShapeLayer()
+    private var shown = false
+    private var target: CGPoint?
+    private var finished = false
+
+    init(like panel: NSPanel) {
+        let side = Self.side
+        window = NSPanel(contentRect: NSRect(x: 0, y: 0, width: side, height: side), styleMask: [.borderless, .nonactivatingPanel],
+                         backing: .buffered, defer: false)
+        window.isOpaque = false
+        window.backgroundColor = .clear
+        window.hasShadow = false
+        // Above the toast, so it closes around the check rather than under it.
+        window.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue + 1)
+        window.ignoresMouseEvents = true
+        window.collectionBehavior = panel.collectionBehavior
+        window.isReleasedWhenClosed = false
+        let view = NSView(frame: NSRect(x: 0, y: 0, width: side, height: side))
+        view.wantsLayer = true
+        // Scaled about its centre by `PanelController.scale`, which expects the corner as the anchor.
+        ring.anchorPoint = .zero
+        ring.frame = view.bounds
+        ring.path = CGPath(ellipseIn: view.bounds.insetBy(dx: 4, dy: 4), transform: nil)
+        ring.fillColor = Self.green.withAlphaComponent(0.16).cgColor
+        ring.strokeColor = Self.green.cgColor
+        ring.lineWidth = 5
+        view.layer?.addSublayer(ring)
+        window.contentView = view
+    }
+
+    func appear(at point: CGPoint) {
+        guard !finished else { return }
+        shown = true
+        window.setFrameOrigin(CGPoint(x: point.x - Self.side / 2, y: point.y - Self.side / 2))
+        window.orderFrontRegardless()
+        ring.add(Self.scale(from: 0.15, to: 1, duration: 0.2), forKey: "grow")
+        if let target {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [self] in fly(to: target) }
+        } else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [self] in if !finished { fade() } }
+        }
+    }
+
+    /// `point` is the centre of the toast's check, on screen.
+    func travel(to point: CGPoint) {
+        guard !finished else { return }
+        if shown { fly(to: point) } else { target = point }
+    }
+
+    func fade() {
+        guard !finished else { return }
+        finished = true
+        guard shown else { return }
+        NSAnimationContext.runAnimationGroup({ context in
+            context.duration = Motion.standard
+            window.animator().alphaValue = 0
+        }, completionHandler: { [window] in window.orderOut(nil) })
+    }
+
+    private func fly(to point: CGPoint) {
+        guard !finished else { return }
+        finished = true
+        let side = Self.side
+        let shrink = Self.scale(from: 1, to: Self.around, duration: 0.28)
+        shrink.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        shrink.fillMode = .forwards
+        shrink.isRemovedOnCompletion = false
+        ring.add(shrink, forKey: "shrink")
+        NSAnimationContext.runAnimationGroup({ context in
+            context.duration = 0.28
+            context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            window.animator().setFrameOrigin(CGPoint(x: point.x - side / 2, y: point.y - side / 2))
+        }, completionHandler: { [window, ring] in
+            // Settled around the check: one pulse out, then gone.
+            let pulse = Self.scale(from: Self.around, to: Self.around * 1.5, duration: 0.25)
+            pulse.fillMode = .forwards
+            pulse.isRemovedOnCompletion = false
+            ring.add(pulse, forKey: "pulse")
+            NSAnimationContext.runAnimationGroup({ context in
+                context.duration = 0.25
+                context.timingFunction = CAMediaTimingFunction(name: .easeIn)
+                window.animator().alphaValue = 0
+            }, completionHandler: { window.orderOut(nil) })
+        })
+    }
+
+    private static func scale(from: CGFloat, to: CGFloat, duration: Double) -> CABasicAnimation {
+        PanelController.scale(from: from, to: to, about: CGPoint(x: side / 2, y: side / 2), duration: duration)
     }
 }
