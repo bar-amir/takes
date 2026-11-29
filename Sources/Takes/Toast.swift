@@ -2,8 +2,9 @@ import AppKit
 import SwiftUI
 
 /// The small dark confirmation shown after pasting or copying. It never takes focus. It slides up 8 pt as it
-/// appears, waits while the pointer is on it, and goes away on its own; Esc dismisses it sooner while a Takes
-/// window has the keyboard.
+/// appears, waits while the pointer is on it, and goes away on its own. It can sit over what the user wants to
+/// click next, so a click anywhere dismisses it: on the toast (its ×, or anywhere but its buttons) or outside it.
+/// Esc dismisses it too while a Takes window has the keyboard.
 @MainActor
 final class ToastController {
     private var panel: NSPanel?
@@ -11,7 +12,13 @@ final class ToastController {
     /// When the toast hides, while it's counting down; how long was left when the pointer paused it.
     private var hideAt: Date?
     private var pausedRemaining: TimeInterval?
-    private var escMonitors: [Any] = []
+    private var monitors: [Any] = []
+    /// Called when the user dismisses the toast (a click or Esc), not when it times out or is replaced.
+    var onUserDismiss: (() -> Void)?
+
+    /// How long the paste toast stays up: short, since it can cover the text box. Longer with the coach's line,
+    /// which has more to read. The countdown stops while the pointer is on the toast.
+    nonisolated static func pasteToastSeconds(hasCoachNote: Bool) -> TimeInterval { hasCoachNote ? 6 : 3 }
 
     /// `coachNote` is the English coach's nudge, shown as a second line with a way to its lesson.
     func show(message: String, showUndo: Bool, near caret: CGRect?, coachNote: String? = nil, notDone: Bool = false,
@@ -20,13 +27,16 @@ final class ToastController {
                              onSaveExample: onSaveExample) { [weak self] in
             self?.dismiss()
         }
-        present(view, near: caret, hideAfter: coachNote == nil ? 5 : 8)
+        present(view, near: caret, hideAfter: Self.pasteToastSeconds(hasCoachNote: coachNote != nil))
     }
 
-    /// Shows any toast content near the caret. `hideAfter: nil` keeps it up until it's dismissed or replaced.
+    /// Shows any toast content near the caret. `hideAfter: nil` keeps it up until it's dismissed or replaced; such a
+    /// toast (instant mode's "Writing…") isn't dismissed by a click either.
     func present<V: View>(_ view: V, near caret: CGRect?, hideAfter: TimeInterval?) {
         dismiss(animated: false)
-        let hosting = NSHostingView(rootView: ToastHover(content: view) { [weak self] inside in self?.hover(inside) })
+        let clickDismisses = hideAfter != nil
+        let hosting = NSHostingView(rootView: ToastHover(content: view, onHover: { [weak self] inside in self?.hover(inside) },
+                                                         onClick: clickDismisses ? { [weak self] in self?.userDismiss() } : nil))
         // Toasts are always dark, so system controls in them (instant mode's spinner) draw for dark.
         hosting.appearance = NSAppearance(named: .darkAqua)
         let size = hosting.fittingSize
@@ -62,17 +72,25 @@ final class ToastController {
         guard let hideAfter else { return }
         schedule(after: hideAfter)
         watchEscape()
+        watchClicks()
     }
 
     func dismiss() { dismiss(animated: true) }
+
+    /// The user closed the toast before it timed out.
+    private func userDismiss() {
+        guard panel != nil else { return }
+        dismiss()
+        onUserDismiss?()
+    }
 
     private func dismiss(animated: Bool) {
         hideWork?.cancel()
         hideWork = nil
         hideAt = nil
         pausedRemaining = nil
-        escMonitors.forEach(NSEvent.removeMonitor)
-        escMonitors = []
+        monitors.forEach(NSEvent.removeMonitor)
+        monitors = []
         guard let panel else { return }
         self.panel = nil
         guard animated else { panel.orderOut(nil); return }
@@ -109,18 +127,67 @@ final class ToastController {
     private func watchEscape() {
         let isEscape: (NSEvent) -> Bool = { $0.keyCode == 53 && $0.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty }
         if let local = NSEvent.addLocalMonitorForEvents(matching: .keyDown, handler: { [weak self] event in
-            if isEscape(event), self?.panel != nil { self?.dismiss() }
+            if isEscape(event), self?.panel != nil { self?.userDismiss() }
             return event
-        }) { escMonitors.append(local) }
+        }) { monitors.append(local) }
+    }
+
+    /// A click outside the toast, in any app, dismisses it: the user has moved on, and may be clicking what it
+    /// covered. Only that a click happened is seen, never where or what it hit; the click itself goes through as
+    /// usual. Watching clicks in other apps needs no permission. Clicks on the toast are its own (`ToastHover`).
+    private func watchClicks() {
+        let clicks: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        if let global = NSEvent.addGlobalMonitorForEvents(matching: clicks, handler: { [weak self] _ in
+            self?.userDismiss()
+        }) { monitors.append(global) }
+        if let local = NSEvent.addLocalMonitorForEvents(matching: clicks, handler: { [weak self] event in
+            if let panel = self?.panel, event.window !== panel { self?.userDismiss() }
+            return event
+        }) { monitors.append(local) }
     }
 }
 
-/// Reports the pointer entering and leaving the toast.
-private struct ToastHover<Content: View>: View {
+/// Reports the pointer entering and leaving the toast, and a click on it outside its buttons.
+struct ToastHover<Content: View>: View {
     let content: Content
     let onHover: (Bool) -> Void
+    /// Nil for a toast that stays up until it's done.
+    let onClick: (() -> Void)?
 
-    var body: some View { content.onHover(perform: onHover) }
+    var body: some View {
+        if let onClick {
+            // The × sits on the toast's corner; the padding keeps it inside the window.
+            content
+                .overlay(alignment: .topTrailing) { CloseButton(action: onClick).offset(x: 6, y: -6) }
+                .padding(6)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onClick)
+                .onHover(perform: onHover)
+        } else {
+            content.onHover(perform: onHover)
+        }
+    }
+}
+
+/// The toast's ×: a small mark on its corner, brighter under the pointer.
+private struct CloseButton: View {
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "xmark")
+                .font(.system(size: 8, weight: .bold))
+                .foregroundStyle(Color.white.opacity(hovering ? 0.95 : 0.7))
+                .frame(width: 18, height: 18)
+                .background(Circle().fill(Color(hex: hovering ? "#4A4A55" : "#3A3A44")))
+                .overlay(Circle().stroke(Color.white.opacity(0.18)))
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .accessibilityLabel(Text("Dismiss"))
+    }
 }
 
 struct ToastView: View {
