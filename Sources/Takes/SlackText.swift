@@ -60,13 +60,14 @@ enum SlackText {
     /// Runs with the same text are given out in the order they were in the draft, and no more of them than the
     /// draft had, except a mention: every place the take names that person is the mention.
     static func delta(for take: String, keeping runs: [Run]) -> String? {
-        let kept = KeptRuns.place(runs.map { (text: $0.text, repeats: $0.isMention) }, in: take)
+        let (texts, owners) = lookedFor(runs)
+        let kept = KeptRuns.place(texts, in: take)
         guard !kept.isEmpty else { return nil }
 
         var ops: [[String: Any]] = []
         var position = take.startIndex
         for (range, index) in kept {
-            let run = runs[index]
+            let run = runs[owners[index]]
             if position < range.lowerBound { ops.append(["insert": String(take[position..<range.lowerBound])]) }
             // A mention shows the person's name as Slack has it, whatever case the take wrote it in.
             ops.append(["insert": run.isMention ? run.text : String(take[range]), "attributes": run.attributes])
@@ -75,6 +76,34 @@ enum SlackText {
         if position < take.endIndex { ops.append(["insert": String(take[position...])]) }
         guard let data = try? JSONSerialization.data(withJSONObject: ["ops": ops]) else { return nil }
         return String(data: data, encoding: .utf8)
+    }
+
+    /// What to look for in the take, and which run each one stands for. A mention of a full name ("@Moshe Levi")
+    /// is also looked for by the first name alone ("@Moshe"), the way a rewrite often shortens it, as long as no
+    /// other person in the draft has that first name.
+    static func lookedFor(_ runs: [Run]) -> (texts: [(text: String, repeats: Bool)], owners: [Int]) {
+        var texts = runs.map { (text: $0.text, repeats: $0.isMention) }
+        var owners = Array(runs.indices)
+        func firstName(_ run: Run) -> String? {
+            guard run.isMention else { return nil }
+            let words = run.text.split(whereSeparator: \.isWhitespace)
+            guard words.count > 1, let first = words.first, first.count > 1 else { return nil }
+            return first.lowercased()
+        }
+        // Each person once, by full name: the same person mentioned twice is still one person.
+        var people: [String: Int] = [:]
+        for (index, run) in runs.enumerated() where run.isMention && people[run.text.lowercased()] == nil {
+            people[run.text.lowercased()] = index
+        }
+        for index in people.values.sorted() {
+            guard let first = firstName(runs[index]),
+                people.values.filter({ firstName(runs[$0]) == first }).count == 1,
+                people[first] == nil, !texts.contains(where: { $0.text.lowercased() == first })
+            else { continue }
+            texts.append((text: String(runs[index].text.split(whereSeparator: \.isWhitespace)[0]), repeats: true))
+            owners.append(index)
+        }
+        return (texts, owners)
     }
 }
 
