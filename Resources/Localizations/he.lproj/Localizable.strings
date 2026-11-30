@@ -1142,3 +1142,8 @@
 "Report…" = "דווח…";
 "Still looking for Claude Code; trying again" = "עדיין מחפש את Claude Code; מנסה שוב";
 "Still looking…" = "עדיין מחפש…";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "גרסאות";
+
+"Control 1 to 5: number of takes" = "‏Control 1 עד 5: מספר הגרסאות";

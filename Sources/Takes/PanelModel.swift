@@ -345,6 +345,12 @@ final class PanelModel: ObservableObject {
         choose(store.presets[number - 1].id)
     }
 
+    /// ⌃1–5 on compose: the number of takes for this run, like the Takes row in the run options.
+    func chooseTakeCount(_ count: Int) {
+        guard (1...5).contains(count) else { return }
+        takeCount = count
+    }
+
     /// Back to the preset's takes, model and effort.
     func resetRunOptions() { applyPresetSettings() }
 
