@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "키는 저장되었지만 확인하지 못했습니다. %@";
 "Key saved. Looking up %@'s models…" = "키가 저장되었습니다. %@의 모델을 찾는 중…";
 "Keyboard Settings" = "키보드 설정";
-"Language" = "언어";
+"App language" = "앱 언어";
+"Language you speak" = "말하는 언어";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "메뉴와 화면. 시스템 설정 › 일반 › 언어 및 지역에서도 설정할 수 있습니다.";
+"Restart now" = "지금 재시작";
+"Takes switches to %@ when it restarts." = "Takes를 재시작하면 %@(으)로 바뀝니다.";
 "Languages you write in" = "작성하는 언어";
 "Last run" = "마지막 실행";
 "Latest: “%@” → “%@” · %@, %@" = "최근: “%@” → “%@” · %@, %@";

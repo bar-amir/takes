@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Raktas išsaugotas, bet netikrintas. %@";
 "Key saved. Looking up %@'s models…" = "Raktas išsaugotas. Ieškoma %@ modelių…";
 "Keyboard Settings" = "Klaviatūros nustatymai";
-"Language" = "Kalba";
+"App language" = "Programos kalba";
+"Language you speak" = "Kalba, kuria kalbate";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Meniu ir ekranai. Taip pat nustatoma skiltyje Sistemos nustatymai › Bendra › Kalba ir regionas.";
+"Restart now" = "Paleisti iš naujo";
+"Takes switches to %@ when it restarts." = "Paleidus iš naujo, Takes persijungs į: %@.";
 "Languages you write in" = "Kalbos, kuriomis rašote";
 "Last run" = "Paskutinis paleidimas";
 "Latest: “%@” → “%@” · %@, %@" = "Naujausia: „%@“ → „%@“ · %@, %@";

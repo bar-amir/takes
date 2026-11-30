@@ -44,7 +44,7 @@ Copies you build yourself never check for updates.
 
 ## Translations
 
-The UI is translated into the languages in `Resources/Localizations`, one `<language>.lproj` folder each with `Localizable.strings` and `InfoPlist.strings` (the microphone and speech recognition prompts). `assemble-app.sh` copies them into the app, and macOS picks the language from System Settings › General › Language & Region, including per-app languages.
+The UI is translated into the languages in `Resources/Localizations`, one `<language>.lproj` folder each with `Localizable.strings` and `InfoPlist.strings` (the microphone and speech recognition prompts). `assemble-app.sh` copies them into the app, and macOS picks the language from System Settings › General › Language & Region, including per-app languages. Settings › General › App language writes that same per-app setting (`AppleLanguages` in Takes's own preferences, in `AppLanguage.swift`).
 
 - Text given to SwiftUI as a literal (`Text("…")`, `Button("…")`, `.help("…")`) is translated already. Any other text shown to people, such as a `String` passed to the app's own components, an error message or a menu item, goes through `String(localized: "…")`. Prompts, logs and anything saved or compared stay as they are.
 - After changing UI text, run `scripts/localization.py extract` to update `en.lproj`, then `scripts/localization.py check` to see what each language is missing. `scripts/localization.py missing de` prints the English entries German doesn't have yet. Until a string is translated, the English shows.

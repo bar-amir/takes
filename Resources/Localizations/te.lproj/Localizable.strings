@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "కీ సేవ్ అయింది, కానీ తనిఖీ కాలేదు. %@";
 "Key saved. Looking up %@'s models…" = "కీ సేవ్ అయింది. %@ మోడల్‌ల కోసం చూస్తోంది…";
 "Keyboard Settings" = "కీబోర్డ్ సెట్టింగ్‌లు";
-"Language" = "భాష";
+"App language" = "యాప్ భాష";
+"Language you speak" = "మీరు మాట్లాడే భాష";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "మెనూలు, స్క్రీన్‌లు. System Settings › General › Language & Regionలో కూడా సెట్ చేయవచ్చు.";
+"Restart now" = "ఇప్పుడే రీస్టార్ట్ చేయండి";
+"Takes switches to %@ when it restarts." = "రీస్టార్ట్ అయ్యాక Takes %@కి మారుతుంది.";
 "Languages you write in" = "మీరు రాసే భాషలు";
 "Last run" = "చివరి రన్";
 "Latest: “%@” → “%@” · %@, %@" = "తాజాది: “%@” → “%@” · %@, %@";

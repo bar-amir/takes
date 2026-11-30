@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Ufunguo umehifadhiwa, lakini haujakaguliwa. %@";
 "Key saved. Looking up %@'s models…" = "Ufunguo umehifadhiwa. Inatafuta modeli za %@…";
 "Keyboard Settings" = "Keyboard Settings";
-"Language" = "Lugha";
+"App language" = "Lugha ya programu";
+"Language you speak" = "Lugha unayozungumza";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menyu na skrini. Pia huwekwa katika System Settings › General › Language & Region.";
+"Restart now" = "Washa upya sasa";
+"Takes switches to %@ when it restarts." = "Takes itabadilika kuwa %@ itakapowashwa upya.";
 "Languages you write in" = "Lugha unazoandika";
 "Last run" = "Uendeshaji wa mwisho";
 "Latest: “%@” → “%@” · %@, %@" = "Karibuni: “%@” → “%@” · %@, %@";

@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Кључ је сачуван, али није проверен. %@";
 "Key saved. Looking up %@'s models…" = "Кључ је сачуван. Тражим моделе сервиса %@…";
 "Keyboard Settings" = "Подешавања тастатуре";
-"Language" = "Језик";
+"App language" = "Језик апликације";
+"Language you speak" = "Језик којим говорите";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Менији и екрани. Подешава се и у Подешавањима система › Опште › Језик и регион.";
+"Restart now" = "Поново покрени";
+"Takes switches to %@ when it restarts." = "Takes ће после поновног покретања прећи на %@.";
 "Languages you write in" = "Језици на којима пишете";
 "Last run" = "Последње покретање";
 "Latest: “%@” → “%@” · %@, %@" = "Последње: „%@” → „%@” · %@, %@";

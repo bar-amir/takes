@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Clau desada, però no comprovada. %@";
 "Key saved. Looking up %@'s models…" = "Clau desada. S'estan cercant els models de %@…";
 "Keyboard Settings" = "Configuració del teclat";
-"Language" = "Idioma";
+"App language" = "Idioma de l'app";
+"Language you speak" = "Idioma en què parles";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menús i pantalles. També es configura a Configuració del Sistema › General › Idioma i regió.";
+"Restart now" = "Reinicia ara";
+"Takes switches to %@ when it restarts." = "El Takes canviarà a %@ quan es reiniciï.";
 "Languages you write in" = "Idiomes en què escrius";
 "Last run" = "Última execució";
 "Latest: “%@” → “%@” · %@, %@" = "Últim: “%@” → “%@” · %@, %@";

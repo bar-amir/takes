@@ -153,16 +153,16 @@
 /* LocalEngineViews.swift:19 */
 "%@ · no models" = "%@ · no models";
 
-/* GeneralTab.swift:128, GeneralTab.swift:130 */
+/* GeneralTab.swift:130, GeneralTab.swift:132 */
 "%@: allowed" = "%@: allowed";
 
-/* GeneralTab.swift:127 */
+/* GeneralTab.swift:129 */
 "%@: macOS asks the first time it's needed." = "%@: macOS asks the first time it's needed.";
 
-/* GeneralTab.swift:131 */
+/* GeneralTab.swift:133 */
 "%@: not asked yet" = "%@: not asked yet";
 
-/* GeneralTab.swift:128, GeneralTab.swift:131 */
+/* GeneralTab.swift:130, GeneralTab.swift:133 */
 "%@: off" = "%@: off";
 
 /* EnglishCoachViews.swift:1300, EnglishCoachViews.swift:1304, StepComponents.swift:25, Theme.swift:129 */
@@ -297,7 +297,7 @@
 /* OnboardingView.swift:271 */
 "Access allowed" = "Access allowed";
 
-/* GeneralTab.swift:94 */
+/* GeneralTab.swift:96 */
 "Accessibility" = "Accessibility";
 
 /* PresetsTab.swift:709 */
@@ -449,6 +449,9 @@
 
 /* PresetsTab.swift:331 */
 "app bindings removed (%@)" = "app bindings removed (%@)";
+
+/* AppLanguage.swift:95 */
+"App language" = "App language";
 
 /* SystemShortcuts.swift:12 */
 "Application windows" = "Application windows";
@@ -621,7 +624,7 @@
 /* OnboardingModel.swift:371, OnboardingModel.swift:375, OnboardingModel.swift:384, OnboardingModel.swift:387, OnboardingView.swift:442, Setup.swift:620 */
 "Checking…" = "Checking…";
 
-/* GeneralTab.swift:97 */
+/* GeneralTab.swift:99 */
 "Check…" = "Check…";
 
 /* PanelViews.swift:449 */
@@ -1407,7 +1410,7 @@
 /* HistoryTab.swift:54 */
 "Keep 30 days of history, on this Mac only" = "Keep 30 days of history, on this Mac only";
 
-/* GeneralTab.swift:59 */
+/* GeneralTab.swift:61 */
 "Keep the menu bar icon visible" = "Keep the menu bar icon visible";
 
 /* HistoryTab.swift:53 */
@@ -1441,7 +1444,7 @@
 "Keyboard Settings" = "Keyboard Settings";
 
 /* DictationViews.swift:189 */
-"Language" = "Language";
+"Language you speak" = "Language you speak";
 
 /* WritingTab.swift:57 */
 "Languages you write in" = "Languages you write in";
@@ -1560,7 +1563,10 @@
 /* Store.swift:142 */
 "Medium effort" = "Medium effort";
 
-/* GeneralTab.swift:96 */
+/* AppLanguage.swift:96 */
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menus and screens. Also set in System Settings › General › Language & Region.";
+
+/* GeneralTab.swift:98 */
 "Microphone" = "Microphone";
 
 /* DictationViews.swift:72 */
@@ -1647,7 +1653,7 @@
 /* PanelViews.swift:447, PresetGalleryView.swift:54 */
 "move ·" = "move ·";
 
-/* GeneralTab.swift:60 */
+/* GeneralTab.swift:62 */
 "Moves it to the right end, by the clock, so a busy menu bar or the notch doesn't hide it." = "Moves it to the right end, by the clock, so a busy menu bar or the notch doesn't hide it.";
 
 /* PresetsTab.swift:502, PresetsTab.swift:503 */
@@ -1914,7 +1920,7 @@
 /* AppDelegate.swift:234 */
 "Open Takes   %@" = "Open Takes   %@";
 
-/* GeneralTab.swift:57, OnboardingView.swift:739, OnboardingView.swift:741 */
+/* GeneralTab.swift:59, OnboardingView.swift:739, OnboardingView.swift:741 */
 "Open Takes when I log in" = "Open Takes when I log in";
 
 /* OnboardingView.swift:552 */
@@ -1950,7 +1956,7 @@
 /* PresetGalleryView.swift:247 */
 "Opens in Settings" = "Opens in Settings";
 
-/* GeneralTab.swift:99 */
+/* GeneralTab.swift:101 */
 "Opens setup and permissions" = "Opens setup and permissions";
 
 /* ReplyContextView.swift:50 */
@@ -2058,7 +2064,7 @@
 /* OnboardingView.swift:464 */
 "Pay per use, billed by the provider; Takes doesn't cap your spending." = "Pay per use, billed by the provider; Takes doesn't cap your spending.";
 
-/* GeneralTab.swift:63 */
+/* GeneralTab.swift:65 */
 "Permissions" = "Permissions";
 
 /* EnglishCoach.swift:163 */
@@ -2319,6 +2325,9 @@
 /* PanelViews.swift:372 */
 "Reset" = "Reset";
 
+/* AppLanguage.swift:109 */
+"Restart now" = "Restart now";
+
 /* Engine.swift:29 */
 "retry %lld" = "retry %lld";
 
@@ -2361,7 +2370,7 @@
 /* Languages.swift:82 */
 "Same as draft" = "Same as draft";
 
-/* DictationViews.swift:190 */
+/* AppLanguage.swift:81, DictationViews.swift:190 */
 "Same as macOS · %@" = "Same as macOS · %@";
 
 /* Store.swift:60 */
@@ -2870,6 +2879,9 @@
 
 /* Store.swift:490 */
 "Takes skipped part of %@ that it couldn't read. Your original is kept as %@." = "Takes skipped part of %@ that it couldn't read. Your original is kept as %@.";
+
+/* AppLanguage.swift:104 */
+"Takes switches to %@ when it restarts." = "Takes switches to %@ when it restarts.";
 
 /* AppLocation.swift:37 */
 "Takes was copied to Applications but couldn't be opened from there. Open it from Applications yourself." = "Takes was copied to Applications but couldn't be opened from there. Open it from Applications yourself.";

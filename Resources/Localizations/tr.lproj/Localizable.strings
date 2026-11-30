@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Anahtar kaydedildi ama kontrol edilmedi. %@";
 "Key saved. Looking up %@'s models…" = "Anahtar kaydedildi. %@ modelleri aranıyor…";
 "Keyboard Settings" = "Klavye Ayarları";
-"Language" = "Dil";
+"App language" = "Uygulama dili";
+"Language you speak" = "Konuştuğunuz dil";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menüler ve ekranlar. Sistem Ayarları › Genel › Dil ve Bölge’den de ayarlanır.";
+"Restart now" = "Şimdi yeniden başlat";
+"Takes switches to %@ when it restarts." = "Takes yeniden başladığında %@ diline geçer.";
 "Languages you write in" = "Yazdığınız diller";
 "Last run" = "Son çalıştırma";
 "Latest: “%@” → “%@” · %@, %@" = "En son: “%@” → “%@” · %@, %@";

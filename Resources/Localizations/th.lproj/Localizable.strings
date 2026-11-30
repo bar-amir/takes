@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "บันทึกคีย์แล้ว แต่ยังไม่ได้ตรวจสอบ %@";
 "Key saved. Looking up %@'s models…" = "บันทึกคีย์แล้ว กำลังค้นหาโมเดลของ %@…";
 "Keyboard Settings" = "การตั้งค่าแป้นพิมพ์";
-"Language" = "ภาษา";
+"App language" = "ภาษาของแอป";
+"Language you speak" = "ภาษาที่คุณพูด";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "เมนูและหน้าจอ ตั้งค่าได้ที่การตั้งค่าระบบ › ทั่วไป › ภาษาและภูมิภาค ด้วย";
+"Restart now" = "เริ่มใหม่ตอนนี้";
+"Takes switches to %@ when it restarts." = "Takes จะเปลี่ยนเป็น%@เมื่อเริ่มใหม่";
 "Languages you write in" = "ภาษาที่คุณเขียน";
 "Last run" = "รอบล่าสุด";
 "Latest: “%@” → “%@” · %@, %@" = "ล่าสุด: “%@” → “%@” · %@, %@";

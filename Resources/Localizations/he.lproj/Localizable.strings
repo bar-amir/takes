@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "המפתח נשמר, אבל לא נבדק. %@";
 "Key saved. Looking up %@'s models…" = "המפתח נשמר. מחפש את המודלים של %@…";
 "Keyboard Settings" = "הגדרות המקלדת";
-"Language" = "שפה";
+"App language" = "שפת האפליקציה";
+"Language you speak" = "השפה שבה אתה מדבר";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "תפריטים ומסכים. אפשר לקבוע גם בהגדרות המערכת › כללי › שפה ואזור.";
+"Restart now" = "הפעל מחדש עכשיו";
+"Takes switches to %@ when it restarts." = "‏Takes יעבור ל%@ לאחר הפעלה מחדש.";
 "Languages you write in" = "השפות שבהן אתה כותב";
 "Last run" = "הפעלה אחרונה";
 "Latest: “%@” → “%@” · %@, %@" = "האחרונה: “%@” → “%@” · %@, %@";

@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "சாவி சேமிக்கப்பட்டது, ஆனால் சரிபார்க்கப்படவில்லை. %@";
 "Key saved. Looking up %@'s models…" = "சாவி சேமிக்கப்பட்டது. %@ மாடல்களைத் தேடுகிறது…";
 "Keyboard Settings" = "விசைப்பலகை அமைப்புகள்";
-"Language" = "மொழி";
+"App language" = "ஆப் மொழி";
+"Language you speak" = "நீங்கள் பேசும் மொழி";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "மெனுக்களும் திரைகளும். System Settings › General › Language & Region இலும் அமைக்கலாம்.";
+"Restart now" = "இப்போது மறுதொடக்கு";
+"Takes switches to %@ when it restarts." = "மறுதொடக்கம் செய்ததும் Takes %@ க்கு மாறும்.";
 "Languages you write in" = "நீங்கள் எழுதும் மொழிகள்";
 "Last run" = "கடைசி இயக்கம்";
 "Latest: “%@” → “%@” · %@, %@" = "சமீபத்தியது: “%@” → “%@” · %@, %@";
