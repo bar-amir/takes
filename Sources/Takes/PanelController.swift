@@ -47,6 +47,8 @@ final class PanelController {
     /// On the practice step: the practice box and the steps under it, or the whole onboarding window when there's
     /// room for the panel beside it.
     private var practiceClear: CGRect?
+    /// The panel open on onboarding's practice box moved on to its takes, so the step under the box can tick.
+    var onPracticeTakes: () -> Void = {}
     /// Called just before the panel opens or takes the keyboard back. Instant mode stops a run of its own then:
     /// with the panel in front, its paste would land in the panel or in the box under it.
     var onTakingKeyboard: () -> Void = {}
@@ -54,7 +56,11 @@ final class PanelController {
     /// `watchClipboard: false` leaves the clipboard watch alone, for tests.
     init(watchClipboard: Bool = true) {
         model.onClose = { [weak self] in self?.close() }
-        model.onScreenChange = { [weak self] in self?.layout() }
+        model.onScreenChange = { [weak self] in
+            guard let self else { return }
+            layout()
+            if practice != nil, model.screen == .takes { onPracticeTakes() }
+        }
         model.onContentHeight = { [weak self] height in self?.fitTakes(height: height) }
         model.onPaste = { [weak self] index, text, presetID in self?.paste(index: index, text: text, presetID: presetID) }
         model.onCopy = { [weak self] index, text in self?.copy(index: index, text: text) }

@@ -629,8 +629,9 @@ private struct PracticeStep: View {
                             BigKeysMini(combo: model.hotKey)
                         }
                     }
-                    row(2, done: stage == .pasted, current: stage == .panelOpen) { Text("Press ↵ to write a few takes") }
-                    row(3, done: stage == .pasted, current: stage == .panelOpen) { Text("Choose one with ← →, press ↵ to paste it here") }
+                    let wrote = stage == .panelOpen && model.practiceWrote
+                    row(2, done: stage == .pasted || wrote, current: stage == .panelOpen && !wrote) { Text("Press ↵ to write a few takes") }
+                    row(3, done: stage == .pasted, current: wrote) { Text("Choose one with ← →, press ↵ to paste it here") }
                 }
                 .font(.system(size: 13))
                 .foregroundStyle(Theme.text)
