@@ -117,3 +117,75 @@ enum PanelPlacement {
         max(low, min(value, high))
     }
 }
+
+/// Onboarding's practice step: the panel opens beside the onboarding window, and neither the practice box nor the
+/// steps under it may be hidden. When the panel can't open without covering them, the window moves, as little as
+/// it can, to make room (Cocoa coordinates).
+enum PracticePlacement {
+    struct Plan: Equatable {
+        /// Where the onboarding window goes.
+        var window: CGRect
+        /// What the panel must not cover.
+        var keepClear: CGRect
+    }
+
+    /// Tried in order: the whole window clear of the panel where it is, then moved for the panel to sit beside
+    /// it, then above or below it. On a screen too small for both, only `area` (the box and its steps) is kept
+    /// clear and on screen, with the panel above or below it over the rest of the window. The window's top is
+    /// never moved off screen; its bottom may be.
+    static func plan(window: CGRect, area: CGRect, panel: CGSize, in visible: CGRect) -> Plan {
+        let bounds = visible.insetBy(dx: 8, dy: 8)
+        let unchanged = Plan(window: window, keepClear: area)
+        guard panel.width <= bounds.width, panel.height <= bounds.height else { return unchanged }
+        let gap = PanelPlacement.gap
+
+        var candidates: [Plan] = [Plan(window: window, keepClear: window)]
+        if window.width <= bounds.width, window.height <= bounds.height {
+            // The window fully on screen first, then room made beside it, or above or below it.
+            let dx = clampShift(window.minX, window.maxX, bounds.minX, bounds.maxX)
+            let dy = clampShift(window.minY, window.maxY, bounds.minY, bounds.maxY)
+            let shown = window.offsetBy(dx: dx, dy: dy)
+            if let dx = shift(shown.minX, shown.maxX, room: panel.width + gap, bounds.minX, bounds.maxX) {
+                candidates.append(whole(shown.offsetBy(dx: dx, dy: 0)))
+            }
+            if let dy = shift(shown.minY, shown.maxY, room: panel.height + gap, bounds.minY, bounds.maxY) {
+                candidates.append(whole(shown.offsetBy(dx: 0, dy: dy)))
+            }
+        }
+        // Only the box and its steps: brought fully on screen sideways, then up or down for the panel.
+        let dx = clampShift(area.minX, area.maxX, bounds.minX, bounds.maxX)
+        if let dy = shift(area.minY, area.maxY, room: panel.height + gap, bounds.minY, bounds.maxY),
+           window.maxY + dy <= visible.maxY || dy <= 0 {
+            candidates.append(Plan(window: window.offsetBy(dx: dx, dy: dy), keepClear: area.offsetBy(dx: dx, dy: dy)))
+        }
+        return candidates.first { clears($0, panel: panel, in: visible) } ?? unchanged
+    }
+
+    private static func whole(_ window: CGRect) -> Plan { Plan(window: window, keepClear: window) }
+
+    /// Whether the panel finds a spot on screen that doesn't touch what the plan keeps clear.
+    private static func clears(_ plan: Plan, panel: CGSize, in visible: CGRect) -> Bool {
+        let spot = PanelPlacement.place(size: panel, keepClear: plan.keepClear, in: visible).origin
+        let frame = CGRect(origin: spot, size: panel)
+        return visible.insetBy(dx: 8, dy: 8).contains(frame) && !frame.intersects(plan.keepClear)
+    }
+
+    /// The smallest move along one axis that leaves `room` free between the span (`low`…`high`) and one end of
+    /// the screen (`start`…`end`), keeping the span on screen; nil when neither end has the room.
+    private static func shift(_ low: CGFloat, _ high: CGFloat, room: CGFloat, _ start: CGFloat, _ end: CGFloat) -> CGFloat? {
+        // Room after the span (right, or above): the span moves down to `end - room` if it's past it.
+        let after = min(0, end - room - high)
+        // Room before the span (left, or below).
+        let before = max(0, start + room - low)
+        let moves = [after, before].filter { low + $0 >= start && high + $0 <= end }
+        return moves.min { abs($0) < abs($1) }
+    }
+
+    /// The move that brings a span inside the screen along one axis (none when it's already in, or too long).
+    private static func clampShift(_ low: CGFloat, _ high: CGFloat, _ start: CGFloat, _ end: CGFloat) -> CGFloat {
+        guard high - low <= end - start else { return 0 }
+        if low < start { return start - low }
+        if high > end { return end - high }
+        return 0
+    }
+}

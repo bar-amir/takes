@@ -44,6 +44,9 @@ final class PanelController {
     private var takesHeight: CGFloat = 0
     /// Onboarding's practice box: the chosen take goes back to it instead of being pasted into another app.
     private var practice: (paste: (String) -> Void, cancel: () -> Void)?
+    /// On the practice step: the practice box and the steps under it, or the whole onboarding window when there's
+    /// room for the panel beside it.
+    private var practiceClear: CGRect?
     /// Called just before the panel opens or takes the keyboard back. Instant mode stops a run of its own then:
     /// with the panel in front, its paste would land in the panel or in the box under it.
     var onTakingKeyboard: () -> Void = {}
@@ -125,15 +128,25 @@ final class PanelController {
 
     /// Opens the panel on onboarding's practice box: the same panel and model, with the box's text and frame
     /// standing in for the focused field. `paste` gets the chosen take; `cancel` runs if the panel closes without one.
-    func summonPractice(text: String, boxFrame: CGRect?, paste: @escaping (String) -> Void, cancel: @escaping () -> Void) {
+    /// `arrange` gets the size the takes screen will have, may move the onboarding window to make room for it, and
+    /// returns what the panel must keep clear and how far the box moved.
+    func summonPractice(text: String, boxFrame: CGRect?,
+                        arrange: ((CGSize) -> (keepClear: CGRect, moved: CGVector)?)? = nil,
+                        paste: @escaping (String) -> Void, cancel: @escaping () -> Void) {
         toast.dismiss()
         endPractice()
         practice = (paste, cancel)
+        practiceClear = nil
         caretRect = boxFrame
         fieldRect = boxFrame
         // The first try should show several takes to choose from, so it starts on a rewriting preset, not a proofreader.
         let presetID = Store.shared.presets.first { !$0.isMinimalEdits }?.id
-        open(focus: FocusSnapshot(app: nil, text: text, source: .field, caretRect: boxFrame), presetID: presetID)
+        open(focus: FocusSnapshot(app: nil, text: text, source: .field, caretRect: boxFrame), presetID: presetID) { model in
+            guard let plan = arrange?(self.takesSize(count: model.takeCount)) else { return }
+            self.caretRect = boxFrame?.offsetBy(dx: plan.moved.dx, dy: plan.moved.dy)
+            self.fieldRect = self.caretRect
+            self.practiceClear = plan.keepClear
+        }
         model.previewAppName = String(localized: "the practice box")
     }
 
@@ -409,7 +422,8 @@ final class PanelController {
     }
 
     private func keepClear(on visible: CGRect) -> CGRect? {
-        PanelPlacement.keepClear(caret: caretRect, field: fieldRect, visible: visible)
+        if practice != nil, let practiceClear { return practiceClear }
+        return PanelPlacement.keepClear(caret: caretRect, field: fieldRect, visible: visible)
     }
 
     private func origin(for size: CGSize) -> CGPoint {

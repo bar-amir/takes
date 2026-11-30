@@ -269,6 +269,17 @@ final class OnboardingShortFlowTests: XCTestCase {
         XCTAssertTrue(model.accessibilityHelp, "The check found no access")
     }
 
+    func testAllowOpensSettingsWithoutMacOSPrompt() {
+        let model = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
+        var asked = 0, prompted = 0
+        model.requestAccess = { asked += 1 }
+        model.promptAccess = { prompted += 1 }
+        model.accessibilityHelpDelay = 3600
+        model.primary()
+        XCTAssertEqual(asked, 1)
+        XCTAssertEqual(prompted, 0, "macOS's own prompt opened on top of Settings; it's only for Takes missing from the list")
+    }
+
     func testNoTroubleshootingWhenTheCheckFindsAccess() async {
         let model = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
         var checks = 0

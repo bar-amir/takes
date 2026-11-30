@@ -93,11 +93,15 @@ final class OnboardingModel: ObservableObject {
     var openPractice: (String, CGRect?, @escaping (String) -> Void, @escaping () -> Void) -> Void = { _, _, _, _ in }
     /// The practice box's frame on screen, so the panel opens beside it.
     var practiceBoxFrame: () -> CGRect? = { nil }
+    /// The practice box with the steps under it, on screen: what the panel must leave in view.
+    var practiceAreaFrame: () -> CGRect? = { nil }
     var autoAdvanceDelay: TimeInterval = 0.9
     /// Saves the privacy consent; the app writes it to settings, tests and snapshots leave it.
     var recordPrivacyAccepted: () -> Void = {}
-    /// Shows macOS's Accessibility prompt and its Settings pane.
+    /// Opens the Accessibility pane in System Settings.
     var requestAccess: () -> Void = {}
+    /// Shows macOS's own Accessibility prompt, which adds Takes to the list when it isn't there.
+    var promptAccess: () -> Void = {}
     /// Reads whether Accessibility access is allowed now (the app: `FocusReader.isTrusted`).
     var isTrusted: () -> Bool = { false }
     /// Asks Anthropic about a key, and saves one to the keychain; the app uses the real ones.
@@ -202,6 +206,7 @@ final class OnboardingModel: ObservableObject {
         recordPrivacyAccepted = { store.settings.privacyAccepted = true }
         save = { progress in if store.settings.onboarding != progress { store.settings.onboarding = progress } }
         requestAccess = { monitor.requestAccessibility() }
+        promptAccess = { monitor.promptAccessibility() }
         isTrusted = { FocusReader.isTrusted(prompt: false) }
         checkAPIKey = { await APIKeyCheckCache.shared.check($0, fresh: true) }
         storeAPIKey = { Keychain.setAPIKey($0) }
@@ -603,8 +608,12 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
     static let shared = OnboardingWindowController()
     private var window: NSWindow?
     private(set) var model: OnboardingModel?
-    /// Opens the panel on the practice box; set by the app delegate to its panel controller.
-    var openPractice: (String, CGRect?, @escaping (String) -> Void, @escaping () -> Void) -> Void = { _, _, _, _ in }
+    /// Opens the panel on the practice box; set by the app delegate to its panel controller. Its arrange closure
+    /// gets the panel's size, moves this window if needed, and says what to keep clear and how far the box moved.
+    var openPractice: (String, CGRect?, @escaping PracticeArrange, @escaping (String) -> Void, @escaping () -> Void) -> Void = { _, _, _, _, _ in }
+    typealias PracticeArrange = (CGSize) -> (keepClear: CGRect, moved: CGVector)?
+    /// Where the window was before the practice step moved it, and where it moved it to.
+    private var practiceMove: (from: NSRect, to: NSRect)?
 
     static let size = CGSize(width: 780, height: 620)
 
@@ -660,12 +669,37 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
         }
         model.onStepChange = { [weak self] step in self?.stepChanged(step) }
         model.openPractice = { [weak self] text, frame, paste, cancel in
-            self?.openPractice(text, frame, { take in
+            self?.openPractice(text, frame, { [weak self] panel in self?.arrangeForPractice(panel: panel) }, { take in
                 paste(take)
+                self?.restoreAfterPractice()
                 self?.window?.makeKeyAndOrderFront(nil)
-            }, cancel)
+            }, {
+                cancel()
+                self?.restoreAfterPractice()
+            })
         }
         return model
+    }
+
+    /// The practice step, as the panel opens: when the panel would cover the practice box or the steps under it,
+    /// the window moves (as little as it can) so both show. Returns what the panel must keep clear.
+    private func arrangeForPractice(panel: CGSize) -> (keepClear: CGRect, moved: CGVector)? {
+        guard let window, let area = model?.practiceAreaFrame(), let screen = window.screen ?? NSScreen.main else { return nil }
+        let plan = PracticePlacement.plan(window: window.frame, area: area, panel: panel, in: screen.visibleFrame)
+        let moved = CGVector(dx: plan.window.minX - window.frame.minX, dy: plan.window.minY - window.frame.minY)
+        if moved != .zero {
+            practiceMove = (window.frame, plan.window)
+            window.setFrame(plan.window, display: true, animate: !Motion.reduceMotion)
+        }
+        return (plan.keepClear, moved)
+    }
+
+    /// The panel closed: the window goes back where it was, unless it was moved by hand meanwhile.
+    private func restoreAfterPractice() {
+        guard let move = practiceMove, let window else { return }
+        practiceMove = nil
+        guard window.frame == move.to else { return }
+        window.setFrame(move.from, display: true, animate: !Motion.reduceMotion)
     }
 
     private func makeWindow(model: OnboardingModel) -> NSWindow {

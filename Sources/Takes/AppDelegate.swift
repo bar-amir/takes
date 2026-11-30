@@ -58,8 +58,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             .receive(on: RunLoop.main)
             .sink { [weak self] _, _, _ in self?.rebuildStatusMenu() }
             .store(in: &subscriptions)
-        OnboardingWindowController.shared.openPractice = { [weak self] text, frame, paste, cancel in
-            self?.panel.summonPractice(text: text, boxFrame: frame, paste: paste, cancel: cancel)
+        OnboardingWindowController.shared.openPractice = { [weak self] text, frame, arrange, paste, cancel in
+            self?.panel.summonPractice(text: text, boxFrame: frame, arrange: arrange, paste: paste, cancel: cancel)
         }
         // Onboarding's last step hands off to the menu bar: point at the real icon.
         OnboardingWindowController.shared.onFinished = { [weak self] in self?.showStatusPopover(.welcome) }

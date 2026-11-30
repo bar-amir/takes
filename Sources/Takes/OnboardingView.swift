@@ -280,6 +280,9 @@ private struct AccessibilityStep: View {
                     MoveToApplicationsNote(model: model).padding(.top, Spacing.inner)
                 } else if model.accessibilityHelp {
                     HStack(spacing: Spacing.item) {
+                        Button("Takes isn't in the list", action: model.promptAccess)
+                            .buttonStyle(SecondaryButtonStyle())
+                            .accessibilityHint("Asks macOS to add Takes to the Accessibility list")
                         Button("Show Takes in Finder") { NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL]) }
                             .buttonStyle(SecondaryButtonStyle())
                     }
@@ -613,23 +616,27 @@ private struct PracticeStep: View {
                        subtitle: stage == .pasted
                            ? String(localized: "Your take was pasted back into the box, the same way it goes into Slack, Mail or any other app.")
                            : String(localized: "This box works like any text box on your Mac. Use the draft below or write your own."))
-            PracticeBox(text: $model.practiceText, model: model)
-                .frame(height: 104)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Theme.surface))
-                .overlay(RoundedRectangle(cornerRadius: 10).stroke(stage == .pasted ? Theme.doText.opacity(0.6) : Theme.controlBorder,
-                                                                   lineWidth: stage == .pasted ? 1.5 : 1))
-            VStack(alignment: .leading, spacing: 10) {
-                row(1, done: stage != .write, current: stage == .write) {
-                    KeysSentence(sentence: String(localized: "Click in the box and press \(KeysSentence<EmptyView>.marker)")) {
-                        BigKeysMini(combo: model.hotKey)
+            // The box and its steps: the panel opens clear of both (`practiceAreaFrame`).
+            VStack(alignment: .leading, spacing: 0) {
+                PracticeBox(text: $model.practiceText, model: model)
+                    .frame(height: 104)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Theme.surface))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(stage == .pasted ? Theme.doText.opacity(0.6) : Theme.controlBorder,
+                                                                       lineWidth: stage == .pasted ? 1.5 : 1))
+                VStack(alignment: .leading, spacing: 10) {
+                    row(1, done: stage != .write, current: stage == .write) {
+                        KeysSentence(sentence: String(localized: "Click in the box and press \(KeysSentence<EmptyView>.marker)")) {
+                            BigKeysMini(combo: model.hotKey)
+                        }
                     }
+                    row(2, done: stage == .pasted, current: stage == .panelOpen) { Text("Press ↵ to write a few takes") }
+                    row(3, done: stage == .pasted, current: stage == .panelOpen) { Text("Choose one with ← →, press ↵ to paste it here") }
                 }
-                row(2, done: stage == .pasted, current: stage == .panelOpen) { Text("Press ↵ to write a few takes") }
-                row(3, done: stage == .pasted, current: stage == .panelOpen) { Text("Choose one with ← →, press ↵ to paste it here") }
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.text)
+                .padding(.top, Spacing.section)
             }
-            .font(.system(size: 13))
-            .foregroundStyle(Theme.text)
-            .padding(.top, Spacing.section)
+            .background(ScreenFrameReporter { model.practiceAreaFrame = $0 })
             if stage == .write {
                 PracticeHotKey(model: model).padding(.top, Spacing.section)
             }
@@ -679,6 +686,22 @@ private struct PracticeHotKey: View {
         }
         .accessibilityElement(children: .contain)
     }
+}
+
+/// Hands over a closure that tells where the view it's the background of is on screen, for the panel to keep clear.
+private struct ScreenFrameReporter: NSViewRepresentable {
+    let report: (@escaping () -> CGRect?) -> Void
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        report { [weak view] in
+            guard let view, let window = view.window else { return nil }
+            return window.convertToScreen(view.convert(view.bounds, to: nil))
+        }
+        return view
+    }
+
+    func updateNSView(_ view: NSView, context: Context) {}
 }
 
 /// The practice text box: a plain AppKit text view, so it behaves like the boxes Takes is used in.
