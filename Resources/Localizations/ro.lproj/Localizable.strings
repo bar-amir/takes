@@ -1145,3 +1145,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "variante";
+"Prompt for AI" = "Prompt pentru AI";
+"Casual message" = "Mesaj lejer";
+"Work chat" = "Chat de serviciu";
+"A rough ask into a clear prompt." = "O cerere vagă devine un prompt clar.";
+"Short and warm, the way you text." = "Scurt și cald, cum scrii pe mesaje.";
+"Add" = "Adaugă";
+"Website…" = "Site web…";
+"Pick this preset on a website" = "Alege această presetare pe un site web";
+"Type the site's address, like mail.google.com." = "Scrie adresa site-ului, de exemplu mail.google.com.";
+"Notion page" = "Pagină Notion";
+"Clear, scannable writing for a page." = "Text clar și ușor de parcurs pentru o pagină.";

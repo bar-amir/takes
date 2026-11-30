@@ -1145,3 +1145,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "வடிவங்கள்";
+"Prompt for AI" = "AI-க்கான ப்ராம்ப்ட்";
+"Casual message" = "இயல்பான செய்தி";
+"Work chat" = "வேலை அரட்டை";
+"A rough ask into a clear prompt." = "தோராயமான கோரிக்கை தெளிவான ப்ராம்ப்டாக.";
+"Short and warm, the way you text." = "சுருக்கமாக, அன்புடன், நீங்கள் மெசேஜ் செய்வது போல.";
+"Add" = "சேர்";
+"Website…" = "இணையதளம்…";
+"Pick this preset on a website" = "ஒரு இணையதளத்தில் இந்த முன்னமைவைத் தேர்ந்தெடு";
+"Type the site's address, like mail.google.com." = "தளத்தின் முகவரியை உள்ளிடவும், எ.கா. mail.google.com.";
+"Notion page" = "Notion பக்கம்";
+"Clear, scannable writing for a page." = "ஒரு பக்கத்திற்கான தெளிவான, எளிதில் பார்க்கக்கூடிய எழுத்து.";

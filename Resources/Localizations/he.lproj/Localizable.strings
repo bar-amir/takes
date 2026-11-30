@@ -1147,3 +1147,14 @@
 "takes" = "גרסאות";
 
 "Control 1 to 5: number of takes" = "‏Control 1 עד 5: מספר הגרסאות";
+"Prompt for AI" = "פרומפט ל-AI";
+"Casual message" = "הודעה קלילה";
+"Work chat" = "צ'אט עבודה";
+"A rough ask into a clear prompt." = "בקשה כללית הופכת לפרומפט ברור.";
+"Short and warm, the way you text." = "קצר וחם, כמו שאתה כותב בהודעות.";
+"Add" = "הוספה";
+"Website…" = "אתר…";
+"Pick this preset on a website" = "בחירת התבנית הזו באתר";
+"Type the site's address, like mail.google.com." = "הקלד את כתובת האתר, למשל mail.google.com.";
+"Notion page" = "דף Notion";
+"Clear, scannable writing for a page." = "כתיבה ברורה וקלה לסריקה לדף.";

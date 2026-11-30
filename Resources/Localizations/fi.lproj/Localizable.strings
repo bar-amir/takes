@@ -1145,3 +1145,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "versiot";
+"Prompt for AI" = "Kehote tekoälylle";
+"Casual message" = "Rento viesti";
+"Work chat" = "Työchat";
+"A rough ask into a clear prompt." = "Karkea pyyntö selkeäksi kehotteeksi.";
+"Short and warm, the way you text." = "Lyhyt ja lämmin, kuin viestittelisit.";
+"Add" = "Lisää";
+"Website…" = "Verkkosivusto…";
+"Pick this preset on a website" = "Valitse tämä esiasetus verkkosivustolla";
+"Type the site's address, like mail.google.com." = "Kirjoita sivuston osoite, esimerkiksi mail.google.com.";
+"Notion page" = "Notion-sivu";
+"Clear, scannable writing for a page." = "Selkeää, helposti silmäiltävää tekstiä sivulle.";

@@ -1145,3 +1145,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "öneriler";
+"Prompt for AI" = "Yapay zekâ için istem";
+"Casual message" = "Samimi mesaj";
+"Work chat" = "İş sohbeti";
+"A rough ask into a clear prompt." = "Kaba bir isteği net bir isteme çevirir.";
+"Short and warm, the way you text." = "Kısa ve sıcak, mesajlaştığın gibi.";
+"Add" = "Ekle";
+"Website…" = "Web sitesi…";
+"Pick this preset on a website" = "Bu hazır ayarı bir web sitesinde seç";
+"Type the site's address, like mail.google.com." = "Sitenin adresini yazın, örneğin mail.google.com.";
+"Notion page" = "Notion sayfası";
+"Clear, scannable writing for a page." = "Bir sayfa için açık, kolay göz gezdirilen metin.";

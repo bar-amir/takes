@@ -1145,3 +1145,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "varijante";
+"Prompt for AI" = "Upit za AI";
+"Casual message" = "Opuštena poruka";
+"Work chat" = "Poslovni chat";
+"A rough ask into a clear prompt." = "Gruba zamisao u jasan upit.";
+"Short and warm, the way you text." = "Kratko i toplo, kao kad dopisujete.";
+"Add" = "Dodaj";
+"Website…" = "Web-stranica…";
+"Pick this preset on a website" = "Odaberi ovaj predložak na web-stranici";
+"Type the site's address, like mail.google.com." = "Upišite adresu stranice, npr. mail.google.com.";
+"Notion page" = "Stranica u Notionu";
+"Clear, scannable writing for a page." = "Jasan i pregledan tekst za stranicu.";

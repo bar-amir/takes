@@ -1145,3 +1145,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "takes";
+"Prompt for AI" = "Câu lệnh cho AI";
+"Casual message" = "Tin nhắn thân mật";
+"Work chat" = "Trò chuyện công việc";
+"A rough ask into a clear prompt." = "Yêu cầu sơ sài thành câu lệnh rõ ràng.";
+"Short and warm, the way you text." = "Ngắn gọn và ấm áp, như khi bạn nhắn tin.";
+"Add" = "Thêm";
+"Website…" = "Trang web…";
+"Pick this preset on a website" = "Chọn mẫu này trên một trang web";
+"Type the site's address, like mail.google.com." = "Nhập địa chỉ trang, ví dụ mail.google.com.";
+"Notion page" = "Trang Notion";
+"Clear, scannable writing for a page." = "Văn bản rõ ràng, dễ đọc lướt cho một trang.";
