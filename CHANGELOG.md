@@ -2,6 +2,26 @@
 
 All notable changes to Takes. Versions follow [semantic versioning](https://semver.org).
 
+## 0.11.0 · 2026-11-30
+
+- **Formatting survives the round trip.** Takes keep your draft's bullets, numbered lists, code, bold, italic and links, and paste them back formatted in Slack, Mail, Outlook, Teams, Notes, Word, Pages, Linear and browsers (Gmail, Google Docs and more). In Slack, @mentions stay mentions, even when the take shortens the name.
+- **Use Takes without a text box.** Open Takes anywhere, write your message in the panel, and the take you pick is copied to the clipboard.
+- **A different instruction for each take.** A preset can ask for one short take, one warm and one formal.
+- **Pick the number of takes with ⌃1–5** on compose.
+- **Reorder presets** by dragging them in Settings › Presets. ⌘1–9 follow the new order.
+- **Choose the app's language** in Settings › General. Dictation's menu is now called "Language you speak".
+- **A Notion page preset.** New installs with Notion get a starter preset for clear, scannable page text, picked in Notion and on notion.so.
+- **More motion in the takes window.** Cards arrive in a cascade, placeholders shimmer while writing, and a pasted take flies to where it goes.
+- The panel stays on one side of your text box instead of jumping when takes arrive, and stays where you drag it.
+- The paste toast goes sooner, and one click on it (or its ×) closes it.
+- "Open in Takes" after an instant Proofread shows the take's changes, and ⌥ hides them.
+- The English coach no longer checks drafts written in French, Spanish, German or other languages that use Latin letters.
+- Coach rule pages show your draft fixes and tips in full.
+- Settings no longer asks for your keychain password just to show that an API key is saved.
+- **Smoother setup.** The welcome screen shows ⌥⇧Space being pressed. Turning on Accessibility moves on to the next step, and setup opens only System Settings for it. Setup no longer flashes "Pick a model" after connecting ChatGPT. The try-it step keeps its instructions in view, ticks each step as you go and confirms the paste.
+
+**Known issue:** in Notion, takes can still come back and paste as plain text, without lists or styles. A fix is coming.
+
 ## 0.10.0 · 2026-11-11
 
 - **Safer pasting.** Takes pastes only into the text box your draft came from, or one that still holds the same text. If you've moved to another box or typed more, nothing is pasted, the take stays on the clipboard, and Takes says so. Your clipboard is put back after a paste, and after a paste that didn't happen.
