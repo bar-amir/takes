@@ -57,6 +57,9 @@ extension Snapshot {
         page(tab(.home), "coach-3-overview", height: 760)
         page(tab(.lesson("conditionals")), "coach-4-lesson")
         page(tab(.lesson("gerundInfinitive")), "coach-4b-lesson-new-pattern")
+        // Long fixes and tips from the person's drafts, and the narrow contrast table.
+        page(tab(.lesson("prepositions")), "coach-4c-lesson-prepositions", height: 1100)
+        page(tab(.lesson("phrasing")), "coach-4d-lesson-phrasing", height: 900)
         // The old 1200 pt window, to check the pages still sit well in a wide one.
         let wide = SettingsState()
         wide.tab = .coach
@@ -102,9 +105,9 @@ extension Snapshot {
         func ago(_ days: Double) -> Date { now.addingTimeInterval(-days * 86400) }
         var data = CoachData()
         data.drafts = (0..<214).map { CoachDraftRecord(date: ago(Double($0) * 0.14), words: 46) }
-        func add(_ pattern: String, _ wrong: String, _ right: String, _ app: String, days: [Double]) {
+        func add(_ pattern: String, _ wrong: String, _ right: String, _ app: String, why: String = "", days: [Double]) {
             for day in days {
-                data.sightings.append(CoachSighting(date: ago(day), finding: .init(pattern: pattern, wrong: wrong, right: right, why: ""), app: app))
+                data.sightings.append(CoachSighting(date: ago(day), finding: .init(pattern: pattern, wrong: wrong, right: right, why: why), app: app))
             }
         }
         add("conditionals", "if you will send", "if you send", "Slack", days: [1, 3, 4, 6, 8, 10, 12, 18, 22, 25, 27])
@@ -113,6 +116,14 @@ extension Snapshot {
         add("presentPerfect", "I work on it since Monday", "I’ve been working on it since Monday", "Mail",
             days: [2, 4, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29])
         add("prepositions", "waiting to your answer", "waiting for your answer", "Mail", days: [4, 8, 16, 19, 20, 22, 24, 26, 28])
+        add("prepositions", "it depends of how much time we have left before the release", "it depends on how much time we have left before the release",
+            "Slack", why: "\"Depend\" always takes \"on\", whatever follows it.", days: [2, 6])
+        add("prepositions", "I'll reply you after the meeting", "I'll reply to you after the meeting", "Notion",
+            why: "\"Reply\" needs \"to\" before the person you answer.", days: [3])
+        add("phrasing", "reason to check this again before we send it to the client", "reason to recheck this before it goes to the client",
+            "Slack", why: "Use \"reason to recheck\": it's shorter, and \"before it goes\" sounds more natural than \"before we send it\".", days: [1])
+        add("phrasing", "I'll update as soon as I will know more details about it", "I'll update you once I know more", "Slack",
+            why: "\"Update\" usually takes the person you're updating, and \"once I know\" doesn't need \"will\".", days: [6])
         add("collocations", "I did a mistake", "I made a mistake", "Linear", days: [3, 5, 6, 8, 9, 10, 11, 12])
         data.lessonsRead["conditionals"] = ago(9)
         data.tips = (0..<12).map { CoachTipRecord(date: ago(Double($0) * 2), tip: .init(goal: "Use more phrasal verbs", wrong: "", better: "")) }

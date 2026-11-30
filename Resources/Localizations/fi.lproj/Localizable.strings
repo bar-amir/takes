@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Avain tallennettu, mutta sitä ei tarkistettu. %@";
 "Key saved. Looking up %@'s models…" = "Avain tallennettu. Haetaan palvelun %@ malleja…";
 "Keyboard Settings" = "Näppäimistöasetukset";
-"Language" = "Kieli";
+"App language" = "Apin kieli";
+"Language you speak" = "Kieli, jota puhut";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Valikot ja näkymät. Voidaan asettaa myös kohdassa Järjestelmäasetukset › Yleiset › Kieli ja alue.";
+"Restart now" = "Käynnistä uudelleen";
+"Takes switches to %@ when it restarts." = "Takes vaihtuu kielelle %@, kun se käynnistyy uudelleen.";
 "Languages you write in" = "Kielet, joilla kirjoitat";
 "Last run" = "Viimeisin ajo";
 "Latest: “%@” → “%@” · %@, %@" = "Viimeisin: “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Tämä on myös Avaa Takes -pikanäppäin; vain toinen niistä voi laueta.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Tämä Claude Coden versio on liian vanha Takesille. Päivitä se (suorita Päätteessä `claude update`) tai valitse toinen moottori kohdassa Asetukset › Malli.";
 "Too old (%@)" = "Liian vanha (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "versiot";
+"Prompt for AI" = "Kehote tekoälylle";
+"Casual message" = "Rento viesti";
+"Work chat" = "Työchat";
+"A rough ask into a clear prompt." = "Karkea pyyntö selkeäksi kehotteeksi.";
+"Short and warm, the way you text." = "Lyhyt ja lämmin, kuin viestittelisit.";
+"Add" = "Lisää";
+"Website…" = "Verkkosivusto…";
+"Pick this preset on a website" = "Valitse tämä esiasetus verkkosivustolla";
+"Type the site's address, like mail.google.com." = "Kirjoita sivuston osoite, esimerkiksi mail.google.com.";
+"Notion page" = "Notion-sivu";
+"Clear, scannable writing for a page." = "Selkeää, helposti silmäiltävää tekstiä sivulle.";
+"Copy original" = "Kopioi alkuperäinen";
+"No text box. Takes are copied" = "Ei tekstikenttää. Versiot kopioidaan";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Oikeinkirjoitus, kielioppi, välimerkit ja isot kirjaimet tarkistettu, lyhenteesi säilytetty. Kopioi se sellaisenaan tai palaa kirjoittamaan.";
+"To the clipboard" = "Leikepöydälle";

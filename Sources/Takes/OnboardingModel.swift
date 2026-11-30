@@ -277,9 +277,9 @@ final class OnboardingModel: ObservableObject {
                 claude = await ClaudeCodeEngine.status()
                 if claude?.state == .ready { setUp.insert(.claudeCode) }
             }
-            if Keychain.apiKey?.isEmpty == false { setUp.insert(.apiKey) }
+            if Keychain.hasAPIKey { setUp.insert(.apiKey) }
             if ChatGPTSignIn.shared.canUsePlan { setUp.insert(.chatGPT) }
-            if Provider.current(settings).key != nil { setUp.insert(.provider) }
+            if Provider.current(settings).hasKey { setUp.insert(.provider) }
             if running { setUp.insert(.local) }
             guard let self else { return }
             claudeInstalled = claudePath != nil

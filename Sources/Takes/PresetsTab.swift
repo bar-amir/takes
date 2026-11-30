@@ -7,6 +7,8 @@ import UniformTypeIdentifiers
 struct PresetsTab: View {
     @ObservedObject var state: SettingsState
     @ObservedObject var store = Store.shared
+    /// The preset being dragged to a new place in the list.
+    @State private var dragging: String?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -119,6 +121,12 @@ struct PresetsTab: View {
         // A long name is cut to one line; the whole name shows on hover.
         .help(preset.name)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        // Drag a row to reorder; the others make room as it passes over them.
+        .onDrag {
+            dragging = preset.id
+            return NSItemProvider(object: preset.id as NSString)
+        }
+        .onDrop(of: [.text], delegate: PresetRowDrop(target: preset.id, dragging: $dragging, store: store))
         .contextMenu {
             Button("Move up") { move(preset, by: -1) }.disabled(index == 0)
             Button("Move down") { move(preset, by: 1) }.disabled(index == store.presets.count - 1)
@@ -186,6 +194,25 @@ struct PresetsTab: View {
         alert.alertStyle = result.summary.imported > 0 ? .informational : .warning
         alert.addButton(withTitle: String(localized: "OK"))
         alert.runModal()
+    }
+}
+
+/// Reorders the list while a row is dragged over another, so the order on screen is the one that is saved.
+private struct PresetRowDrop: DropDelegate {
+    let target: String
+    @Binding var dragging: String?
+    let store: Store
+
+    func dropEntered(info: DropInfo) {
+        guard let dragging, dragging != target else { return }
+        withAnimation(.easeInOut(duration: 0.15)) { store.movePreset(dragging, to: target) }
+    }
+
+    func dropUpdated(info: DropInfo) -> DropProposal? { DropProposal(operation: .move) }
+
+    func performDrop(info: DropInfo) -> Bool {
+        dragging = nil
+        return true
     }
 }
 
@@ -346,6 +373,14 @@ enum PresetImport {
             preset.instruction = String(preset.instruction.prefix(maxInstructionLength))
             notes.append(String(localized: "instruction shortened"))
         }
+        if preset.takeInstructions.count > Preset.takesRange.upperBound {
+            preset.takeInstructions = Array(preset.takeInstructions.prefix(Preset.takesRange.upperBound))
+            notes.append(String(localized: "extra take instructions left out"))
+        }
+        if preset.takeInstructions.contains(where: { $0.count > maxInstructionLength }) {
+            preset.takeInstructions = preset.takeInstructions.map { String($0.prefix(maxInstructionLength)) }
+            notes.append(String(localized: "long take instructions shortened"))
+        }
         let dos = limited(preset.dos)
         if dos.cutRules { notes.append(String(localized: "extra Do rules left out")) }
         if dos.shortened { notes.append(String(localized: "long Do rules shortened")) }
@@ -490,6 +525,8 @@ private struct PresetEditor: View {
                             .padding(.horizontal, 9)
                             .padding(.vertical, 8)
                             .accessibilityLabel("Instruction")
+                        FormDivider()
+                        PerTakeInstructionsSection(preset: $preset).padding(.horizontal, 14).padding(.vertical, 10)
                     }
 
                     FormSection(String(localized: "Do", comment: "Things a preset should do")) {
@@ -616,7 +653,11 @@ private struct AppsEditor: View {
         FlowLayout(spacing: 6) {
             ForEach(apps) { app in
                 HStack(spacing: 6) {
-                    AppGlyph(appURL: AppGlyph.url(forBundleID: app.bundleID), size: 16)
+                    if app.isSite {
+                        Image(systemName: "globe").font(.system(size: 12)).frame(width: 16, height: 16).accessibilityHidden(true)
+                    } else {
+                        AppGlyph(appURL: AppGlyph.url(forBundleID: app.bundleID), size: 16)
+                    }
                     Text(app.name).font(.system(size: 12.5))
                     Button { apps.removeAll { $0.id == app.id } } label: { Image(systemName: "xmark").font(.system(size: 8, weight: .bold)) }
                         .buttonStyle(.plain)
@@ -644,6 +685,7 @@ private struct AppsEditor: View {
         }
         menu.addItem(.separator())
         menu.addItem(ClosureMenuItem(title: String(localized: "Choose from Applications…"), handler: chooseApp))
+        menu.addItem(ClosureMenuItem(title: String(localized: "Website…"), handler: addWebsite))
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
     }
 
@@ -653,6 +695,22 @@ private struct AppsEditor: View {
             .compactMap { app in app.bundleIdentifier.map { AppRef(bundleID: $0, name: app.localizedName ?? $0) } }
             .filter { $0.bundleID != Bundle.main.bundleIdentifier }
             .sorted { $0.name < $1.name }
+    }
+
+    /// A website, picked in any browser that reports the page's address (Safari and Chrome-based browsers do).
+    private func addWebsite() {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Pick this preset on a website")
+        alert.informativeText = String(localized: "Type the site's address, like mail.google.com.")
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
+        field.placeholderString = "mail.google.com"
+        alert.accessoryView = field
+        alert.window.initialFirstResponder = field
+        alert.addButton(withTitle: String(localized: "Add"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        guard alert.runModal() == .alertFirstButtonReturn, let domain = AppRef.domain(from: field.stringValue) else { return }
+        let site = AppRef.site(domain, name: domain)
+        if !apps.contains(site) { apps.append(site) }
     }
 
     private func chooseApp() {

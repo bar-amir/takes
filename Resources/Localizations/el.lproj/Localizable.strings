@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Το κλειδί αποθηκεύτηκε, αλλά δεν ελέγχθηκε. %@";
 "Key saved. Looking up %@'s models…" = "Το κλειδί αποθηκεύτηκε. Αναζήτηση μοντέλων του %@…";
 "Keyboard Settings" = "Ρυθμίσεις πληκτρολογίου";
-"Language" = "Γλώσσα";
+"App language" = "Γλώσσα εφαρμογής";
+"Language you speak" = "Γλώσσα που μιλάτε";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Μενού και οθόνες. Ορίζεται και στις Ρυθμίσεις συστήματος › Γενικά › Γλώσσα και περιοχή.";
+"Restart now" = "Επανεκκίνηση τώρα";
+"Takes switches to %@ when it restarts." = "Το Takes θα αλλάξει σε %@ μετά την επανεκκίνηση.";
 "Languages you write in" = "Γλώσσες στις οποίες γράφετε";
 "Last run" = "Τελευταία εκτέλεση";
 "Latest: “%@” → “%@” · %@, %@" = "Πιο πρόσφατο: «%@» → «%@» · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Αυτό είναι και το πλήκτρο συντόμευσης του «Άνοιγμα Takes»· μόνο ένα από τα δύο μπορεί να ενεργοποιηθεί.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Αυτή η έκδοση του Claude Code είναι πολύ παλιά για το Takes. Ενημερώστε την (εκτελέστε `claude update` στο Τερματικό) ή επιλέξτε άλλη μηχανή στις Ρυθμίσεις › Μοντέλο.";
 "Too old (%@)" = "Πολύ παλιό (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "εκδοχές";
+"Prompt for AI" = "Prompt για ΤΝ";
+"Casual message" = "Χαλαρό μήνυμα";
+"Work chat" = "Συνομιλία εργασίας";
+"A rough ask into a clear prompt." = "Ένα πρόχειρο αίτημα σε σαφές prompt.";
+"Short and warm, the way you text." = "Σύντομο και ζεστό, όπως γράφετε μηνύματα.";
+"Add" = "Προσθήκη";
+"Website…" = "Ιστότοπος…";
+"Pick this preset on a website" = "Επιλογή αυτού του προτύπου σε ιστότοπο";
+"Type the site's address, like mail.google.com." = "Πληκτρολογήστε τη διεύθυνση, π.χ. mail.google.com.";
+"Notion page" = "Σελίδα Notion";
+"Clear, scannable writing for a page." = "Σαφές κείμενο για σελίδα, εύκολο στο διάβασμα.";
+"Copy original" = "Αντιγραφή αρχικού";
+"No text box. Takes are copied" = "Δεν υπάρχει πλαίσιο κειμένου. Οι εκδοχές αντιγράφονται";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Ελέγχθηκαν ορθογραφία, γραμματική, στίξη και κεφαλαία, και διατηρήθηκαν οι συντομογραφίες σας. Αντιγράψτε το όπως είναι ή επιστρέψτε για να συνεχίσετε να γράφετε.";
+"To the clipboard" = "Στο πρόχειρο";

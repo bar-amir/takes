@@ -109,4 +109,27 @@ final class APIKeySaveTests: XCTestCase {
         XCTAssertTrue(Keychain.setAPIKey(nil))
         XCTAssertNil(Keychain.apiKey)
     }
+
+    /// Settings says "Key saved" from `hasAPIKey`, which never reads the key (and so never shows the keychain prompt).
+    func testHasAPIKeyFollowsTheSavedKey() {
+        XCTAssertTrue(Keychain.setAPIKey(nil))
+        XCTAssertFalse(Keychain.hasAPIKey)
+        XCTAssertTrue(Keychain.setAPIKey("sk-ant-test"))
+        XCTAssertTrue(Keychain.hasAPIKey)
+        XCTAssertTrue(Keychain.setAPIKey(""))
+        XCTAssertFalse(Keychain.hasAPIKey, "An empty key removes the item")
+    }
+
+    func testProviderHasKeyFollowsItsOwnHost() {
+        let openAI = Provider.custom(baseURL: "https://api.openai.com/v1")
+        let other = Provider.custom(baseURL: "https://example.com/v1")
+        XCTAssertTrue(openAI.setKey(nil))
+        XCTAssertFalse(openAI.hasKey)
+        XCTAssertTrue(openAI.setKey("sk-test"))
+        XCTAssertTrue(openAI.hasKey)
+        XCTAssertFalse(other.hasKey, "Keys are kept per host")
+        XCTAssertTrue(openAI.setKey(nil))
+        XCTAssertFalse(openAI.hasKey)
+        XCTAssertFalse(Provider.custom(baseURL: "not a url").hasKey)
+    }
 }

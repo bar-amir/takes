@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Ključ je shranjen, vendar ni preverjen. %@";
 "Key saved. Looking up %@'s models…" = "Ključ je shranjen. Iskanje modelov %@…";
 "Keyboard Settings" = "Nastavitve tipkovnice";
-"Language" = "Jezik";
+"App language" = "Jezik aplikacije";
+"Language you speak" = "Jezik, ki ga govorite";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Meniji in zasloni. Nastavi se tudi v Sistemskih nastavitvah › Splošno › Jezik in regija.";
+"Restart now" = "Znova zaženi";
+"Takes switches to %@ when it restarts." = "Takes bo po ponovnem zagonu preklopil na jezik %@.";
 "Languages you write in" = "Jeziki, v katerih pišete";
 "Last run" = "Zadnji zagon";
 "Latest: “%@” → “%@” · %@, %@" = "Zadnje: „%@“ → „%@“ · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "To je tudi bližnjica Odpri Takes; sproži se lahko le ena od njiju.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Ta različica Claude Code je za Takes prestara. Posodobite jo (v Terminalu zaženite `claude update`) ali izberite drug pogon v razdelku Nastavitve › Model.";
 "Too old (%@)" = "Prestar (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "različice";
+"Prompt for AI" = "Poziv za UI";
+"Casual message" = "Sproščeno sporočilo";
+"Work chat" = "Službeni klepet";
+"A rough ask into a clear prompt." = "Groba prošnja v jasen poziv.";
+"Short and warm, the way you text." = "Kratko in toplo, kot pišete sporočila.";
+"Add" = "Dodaj";
+"Website…" = "Spletno mesto…";
+"Pick this preset on a website" = "Izberi to prednastavitev na spletnem mestu";
+"Type the site's address, like mail.google.com." = "Vnesite naslov spletnega mesta, npr. mail.google.com.";
+"Notion page" = "Stran v Notionu";
+"Clear, scannable writing for a page." = "Jasno in pregledno besedilo za stran.";
+"Copy original" = "Kopiraj izvirnik";
+"No text box. Takes are copied" = "Ni besedilnega polja. Različice se kopirajo";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Preverjeni so črkovanje, slovnica, ločila in velike začetnice, vaše okrajšave so ostale. Kopirajte besedilo, kot je, ali se vrnite in pišite naprej.";
+"To the clipboard" = "V odložišče";

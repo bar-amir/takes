@@ -10,6 +10,8 @@ final class PanelModel: ObservableObject {
     @Published var presetID = ""
     @Published var autoPicked = false
     @Published var takeCount = 3
+    /// Each take's own instruction in this run, shown on its card; empty unless the preset has per-take instructions.
+    @Published var takeInstructions: [String] = []
     @Published var modelID = Models.sonnet
     @Published var effort = "low"
 
@@ -132,8 +134,17 @@ final class PanelModel: ObservableObject {
     var displayAppName: String { previewAppName ?? focus?.app?.localizedName ?? String(localized: "the focused app") }
     var appURL: URL? { previewAppName != nil ? previewAppURL : focus?.app?.bundleURL }
     var appBundleID: String? { focus?.app?.bundleIdentifier }
+    /// Whether the takes are written in Markdown, from a draft read with its formatting.
+    var takesAreMarkdown: Bool { focus?.formatted != nil }
+    /// The website the text box is on, when it's on a web page.
+    var appSite: String? { focus?.site }
+
+    /// Whether choosing a take copies it instead of pasting: no text box had the keyboard, or its text can't be edited.
+    var copiesTakes: Bool { PanelController.pasteAction(for: focus) == .copyOnly }
 
     var sourceLabel: String {
+        // Opened with nothing to type into: the panel is where the draft is written.
+        if focus?.noTextBox == true { return String(localized: "No text box. Takes are copied") }
         switch focus?.source {
         case .selection: return String(localized: "From your selection")
         case .field:
@@ -153,7 +164,7 @@ final class PanelModel: ObservableObject {
     /// something is written here: "0 words" would read as an empty box.
     var showsWordCount: Bool {
         guard draft.isEmpty else { return true }
-        return focus?.source != .tooLong && focus?.source != .secure
+        return focus?.source != .tooLong && focus?.source != .secure && focus?.noTextBox != true
     }
 
     var isOverridden: Bool {
@@ -180,7 +191,7 @@ final class PanelModel: ObservableObject {
         if let forced, store.preset(id: forced) != nil {
             presetID = forced
             autoPicked = false
-        } else if let picked = store.preset(forApp: appBundleID) {
+        } else if let picked = store.preset(forApp: appBundleID, site: appSite) {
             presetID = picked.id
             autoPicked = true
         } else {
@@ -191,6 +202,7 @@ final class PanelModel: ObservableObject {
         refreshModels(store.settings.engine)
         resetReplyContext(draft: focus.text)
         takes = []
+        takeInstructions = []
         cutShort = false
         historyID = nil
         lastPaste = nil
@@ -262,8 +274,7 @@ final class PanelModel: ObservableObject {
     // MARK: Presets
 
     var pickedForApp: [Preset] {
-        guard let id = appBundleID else { return [] }
-        return store.presets.filter { $0.apps.contains { $0.bundleID == id } }
+        Store.pickedFirst(store.presets, bundleID: appBundleID, site: appSite)
     }
 
     var otherPresets: [Preset] {
@@ -320,7 +331,7 @@ final class PanelModel: ObservableObject {
 
     func choose(_ id: String) {
         presetID = id
-        autoPicked = store.preset(forApp: appBundleID)?.id == id
+        autoPicked = store.preset(forApp: appBundleID, site: appSite)?.id == id
         applyPresetSettings()
         show(.compose)
     }
@@ -350,6 +361,12 @@ final class PanelModel: ObservableObject {
         choose(store.presets[number - 1].id)
     }
 
+    /// ⌃1–5 on compose: the number of takes for this run, like the Takes row in the run options.
+    func chooseTakeCount(_ count: Int) {
+        guard (1...5).contains(count) else { return }
+        takeCount = count
+    }
+
     /// Back to the preset's takes, model and effort.
     func resetRunOptions() { applyPresetSettings() }
 
@@ -377,11 +394,21 @@ final class PanelModel: ObservableObject {
     }
 
     private func run(_ mode: PromptBuilder.Mode) {
-        let draft = self.draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        var draft = self.draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !draft.isEmpty else { return }
+        // The draft as read, with its formatting: the model gets it as Markdown. Once it is edited here, only
+        // the plain text is known, and the takes are plain again.
+        if let formatted = focus?.formatted {
+            if draft == (focus?.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines) {
+                draft = formatted
+            } else {
+                focus?.formatted = nil
+            }
+        }
         var request = EngineRequest(
             system: PromptBuilder.system(preset: preset, takes: takeCount, rules: store.settings.voiceRules,
-                                         hasContext: promptContext != nil),
+                                         hasContext: promptContext != nil, formatted: focus?.formatted != nil,
+                                         fresh: mode.isFresh),
             user: PromptBuilder.user(draft: draft, mode: mode, takes: takeCount, context: promptContext),
             takes: takeCount, model: modelID, effort: effort)
         let engine = makeEngine(store.settings)
@@ -399,6 +426,7 @@ final class PanelModel: ObservableObject {
         error = nil
         limit = nil
         takes = []
+        takeInstructions = mode.isFresh ? preset.instructions(forTakes: takeCount) : []
         cutShort = false
         // The entry on file belongs to the takes this run replaces.
         historyID = nil

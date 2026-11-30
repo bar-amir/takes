@@ -70,6 +70,9 @@ extension Snapshot {
         expanded.coachExpanded = true
         let checking = takesModel()
         checking.coach.preview(.checking)
+        // A preset with its own instruction for each take shows it under the take's number.
+        let perTake = takesModel()
+        perTake.takeInstructions = ["Short and to the point", "Warm and friendly", "Formal"]
         let changes = takesModel()
         changes.optionHeld = true
         changes.selected = 1
@@ -109,12 +112,15 @@ extension Snapshot {
         failed.error = "The connection was lost. Check your network and try again."
         let ends = [("13-takes-cut-short", cutShort), ("14-takes-error", failed)]
 
-        let toast = ToastView(message: "Pasted take 1 · your clipboard is back", showUndo: true,
-                              coachNote: "“If you will send” → “If you send” · 4th time this month",
-                              onSaveExample: {}, onDone: {})
+        // With the × that `ToastController` puts on its corner.
+        let toast = ToastHover(content: ToastView(message: "Pasted take 1 · your clipboard is back", showUndo: true,
+                                                  coachNote: "“If you will send” → “If you send” · 4th time this month",
+                                                  onSaveExample: {}, onDone: {}),
+                               onHover: { _ in }, onClick: {})
         // The text box changed before the paste: the take waits on the clipboard instead.
-        let notPasted = ToastView(message: PanelController.notPastedMessage(.fieldChanged, app: "Slack", number: 2), showUndo: false,
-                                  notDone: true, onSaveExample: nil, onDone: {})
+        let notPasted = ToastHover(content: ToastView(message: PanelController.notPastedMessage(.fieldChanged, app: "Slack", number: 2),
+                                                      showUndo: false, notDone: true, onSaveExample: nil, onDone: {}),
+                                   onHover: { _ in }, onClick: {})
 
         // What the compose row says when the text box wasn't read: too long, a password field, nothing selected.
         func unread(_ source: FocusSnapshot.Source, method: String = "") -> PanelModel {
@@ -126,8 +132,24 @@ extension Snapshot {
             model.previewAppURL = AppGlyph.url(forBundleID: "com.tinyspeck.slackmacgap")
             return model
         }
+        // Opened with no text box in use: the draft is written in the panel, and the takes are copied.
+        func noTextBox() -> PanelModel {
+            let model = PanelModel()
+            model.reset(focus: FocusSnapshot(app: nil, text: "", source: .none, caretRect: nil, method: "not a text field", editable: false),
+                        presetID: store.presets.first?.id)
+            model.previewAppName = "Finder"
+            model.previewAppURL = AppGlyph.url(forBundleID: "com.apple.finder")
+            return model
+        }
         let unreadBoxes = [("1b-compose-too-long", unread(.tooLong)), ("1c-compose-password", unread(.secure)),
-                           ("1d-compose-nothing-selected", unread(.field, method: FocusSnapshot.noSelection))]
+                           ("1d-compose-nothing-selected", unread(.field, method: FocusSnapshot.noSelection)),
+                           ("1e-compose-no-text-box", noTextBox())]
+        let copied = noTextBox()
+        copied.draft = draft
+        copied.screen = .takes
+        copied.sourceDraft = draft
+        copied.takes = takes
+        copied.timing = "first words 1.6 s · all takes 3.9 s"
 
         for (dark, suffix) in [(false, "light"), (true, "dark")] {
             func write<V: View>(_ view: V, _ size: CGSize, _ name: String) {
@@ -142,7 +164,8 @@ extension Snapshot {
             for (name, model) in unreadBoxes { write(PanelRootView(model: model), compose720, name) }
             for (name, model) in [("4-takes-coach-collapsed", collapsed), ("5-takes-coach-expanded", expanded),
                                   ("6-takes-coach-checking", checking), ("7-takes-changes-option-held", changes),
-                                  ("8-takes-coach-invitation", invited)] + limits + ends {
+                                  ("8-takes-coach-invitation", invited), ("8b-takes-per-take-instructions", perTake),
+                                  ("8c-takes-no-text-box", copied)] + limits + ends {
                 write(PanelRootView(model: model), CGSize(width: 1060, height: fittedHeight(model)), name)
             }
             write(toast.padding(20).frame(width: 820, height: 140).background(Color(hex: dark ? "#3A3A3F" : "#E9E7E1")),

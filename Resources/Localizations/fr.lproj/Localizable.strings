@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Clé enregistrée, mais non vérifiée. %@";
 "Key saved. Looking up %@'s models…" = "Clé enregistrée. Recherche des modèles de %@…";
 "Keyboard Settings" = "Réglages du clavier";
-"Language" = "Langue";
+"App language" = "Langue de l'app";
+"Language you speak" = "Langue que vous parlez";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menus et écrans. Également réglable dans Réglages Système › Général › Langue et région.";
+"Restart now" = "Redémarrer maintenant";
+"Takes switches to %@ when it restarts." = "Takes passera en %@ au redémarrage.";
 "Languages you write in" = "Langues dans lesquelles vous écrivez";
 "Last run" = "Dernière génération";
 "Latest: “%@” → “%@” · %@, %@" = "Dernier : “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "C’est aussi le raccourci clavier d’Ouvrir Takes ; un seul des deux peut se déclencher.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Cette version de Claude Code est trop ancienne pour Takes. Mettez-la à jour (exécutez `claude update` dans Terminal) ou choisissez un autre moteur dans Réglages › Modèle.";
 "Too old (%@)" = "Trop ancien (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "variantes";
+"Prompt for AI" = "Prompt pour l’IA";
+"Casual message" = "Message décontracté";
+"Work chat" = "Chat d’équipe";
+"A rough ask into a clear prompt." = "Une demande approximative devient un prompt clair.";
+"Short and warm, the way you text." = "Court et chaleureux, comme vos SMS.";
+"Add" = "Ajouter";
+"Website…" = "Site web…";
+"Pick this preset on a website" = "Choisir ce préréglage sur un site web";
+"Type the site's address, like mail.google.com." = "Saisissez l’adresse du site, par exemple mail.google.com.";
+"Notion page" = "Page Notion";
+"Clear, scannable writing for a page." = "Un texte clair et facile à parcourir pour une page.";
+"Copy original" = "Copier l’original";
+"No text box. Takes are copied" = "Aucun champ de texte. Les variantes sont copiées";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Orthographe, grammaire, ponctuation et majuscules vérifiées, vos abréviations conservées. Copiez-le tel quel ou revenez en arrière pour continuer à écrire.";
+"To the clipboard" = "Dans le presse-papiers";

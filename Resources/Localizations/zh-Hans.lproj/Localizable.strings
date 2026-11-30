@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "密钥已存储，但未检查。%@";
 "Key saved. Looking up %@'s models…" = "密钥已存储。正在查找 %@ 的模型…";
 "Keyboard Settings" = "键盘设置";
-"Language" = "语言";
+"App language" = "App 语言";
+"Language you speak" = "你说的语言";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "菜单和界面。也可在“系统设置 › 通用 › 语言与地区”中设置。";
+"Restart now" = "立即重新启动";
+"Takes switches to %@ when it restarts." = "Takes 重新启动后将切换为%@。";
 "Languages you write in" = "你写作使用的语言";
 "Last run" = "上次运行";
 "Latest: “%@” → “%@” · %@, %@" = "最近：“%@” → “%@” · %@，%@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "这也是“打开 Takes”的快捷键；两者只能触发一个。";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "此版本的 Claude Code 对 Takes 来说太旧了。请更新（在“终端”中运行 `claude update`），或在“设置 › 模型”中另选一个引擎。";
 "Too old (%@)" = "太旧（%@）";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "版本";
+"Prompt for AI" = "给 AI 的提示词";
+"Casual message" = "随意的消息";
+"Work chat" = "工作聊天";
+"A rough ask into a clear prompt." = "把粗略的需求写成清楚的提示词。";
+"Short and warm, the way you text." = "简短亲切，就像平时发消息。";
+"Add" = "添加";
+"Website…" = "网站…";
+"Pick this preset on a website" = "在网站上选用此预设";
+"Type the site's address, like mail.google.com." = "输入网站地址，例如 mail.google.com。";
+"Notion page" = "Notion 页面";
+"Clear, scannable writing for a page." = "为页面写的清晰、易于浏览的文字。";
+"Copy original" = "拷贝原文";
+"No text box. Takes are copied" = "没有文本框。版本会被拷贝";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "已检查拼写、语法、标点和大小写，并保留了你的缩写。可以直接拷贝，也可以返回继续写。";
+"To the clipboard" = "到剪贴板";

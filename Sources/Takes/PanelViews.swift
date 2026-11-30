@@ -33,9 +33,18 @@ private struct PanelHeader: View {
 
     var body: some View {
         HStack(spacing: Spacing.inner) {
-            AppGlyph(appURL: model.appURL)
-            Text("Into \(Text(model.displayAppName).fontWeight(.semibold).foregroundStyle(Theme.text))").foregroundStyle(Theme.secondaryText)
-                .font(.system(size: 13))
+            if model.focus?.noTextBox == true {
+                // Nothing to paste into: the take goes to the clipboard, so the header doesn't name an app.
+                Image(systemName: "doc.on.clipboard").font(.system(size: 15)).foregroundStyle(Theme.secondaryText)
+                    .frame(width: 24, height: 24)
+                    .accessibilityHidden(true)
+                Text("To the clipboard").fontWeight(.semibold).foregroundStyle(Theme.text)
+                    .font(.system(size: 13))
+            } else {
+                AppGlyph(appURL: model.appURL)
+                Text("Into \(Text(model.displayAppName).fontWeight(.semibold).foregroundStyle(Theme.text))").foregroundStyle(Theme.secondaryText)
+                    .font(.system(size: 13))
+            }
             Spacer()
             Button { model.onOpenSettings(.presets, false) } label: {
                 Image(systemName: "gearshape").font(.system(size: 14))
@@ -222,8 +231,9 @@ struct ComposeView: View {
         HStack {
             // The preset's own hotkey goes first to make room when the footer is tight.
             ViewThatFits(in: .horizontal) {
-                footerHints(withPresetHotKey: true)
-                footerHints(withPresetHotKey: false)
+                footerHints(withPresetHotKey: true, withTakeCount: true)
+                footerHints(withPresetHotKey: false, withTakeCount: true)
+                footerHints(withPresetHotKey: false, withTakeCount: false)
             }
             Spacer(minLength: Spacing.item)
             Button(action: model.generate) {
@@ -239,12 +249,17 @@ struct ComposeView: View {
         .padding(.vertical, Spacing.bar)
     }
 
-    private func footerHints(withPresetHotKey: Bool) -> some View {
+    private func footerHints(withPresetHotKey: Bool, withTakeCount: Bool) -> some View {
         HStack(spacing: Spacing.section) {
             KeyHint(keys: ["⇥"], label: String(localized: "presets", comment: "Key hint: Tab opens the preset list"))
             Button { toggleOptions() } label: { KeyHint(keys: ["⌘", "K"], label: String(localized: "options", comment: "Key hint: ⌘K opens the run options")) }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Run options")
+            if withTakeCount {
+                KeyHint(keys: ["⌃", "1–5"], label: String(localized: "takes", comment: "Key hint: ⌃1–5 sets the number of takes"))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Control 1 to 5: number of takes")
+            }
             ToneReadHint(model: model)
             if withPresetHotKey { PresetHotKeyHint(model: model) }
         }
@@ -259,6 +274,10 @@ struct ComposeView: View {
         ZStack {
             ForEach(1...9, id: \.self) { number in
                 ShortcutButton(key: KeyEquivalent(Character("\(number)"))) { model.choose(number: number) }
+            }
+            // ⌃, since ⌘ + digit picks a preset. With "Switch to Desktop N" turned on, macOS takes ⌃1–5 first.
+            ForEach(1...5, id: \.self) { number in
+                ShortcutButton(key: KeyEquivalent(Character("\(number)")), modifiers: .control) { model.chooseTakeCount(number) }
             }
             ShortcutButton(key: "k") { toggleOptions() }
             ShortcutButton(key: ",") { model.onOpenSettings(.presets, false) }
@@ -355,6 +374,7 @@ private struct RunOptionsPopover: View {
         VStack(alignment: .leading, spacing: Spacing.item) {
             row(String(localized: "Takes", comment: "Run options: number of takes")) {
                 NumberSegments(selection: $model.takeCount)
+                    .help("⌃1–5")
                 Spacer(minLength: Spacing.item)
                 // Changed values show on the chip in Ink; this puts them back.
                 if model.isOverridden {
@@ -874,7 +894,11 @@ struct TakesView: View {
                 if model.noFixesFound { model.pasteOriginal() } else { paste(model.selected) }
             } label: {
                 HStack(spacing: Spacing.item) {
-                    Text(model.noFixesFound ? "Paste original" : "Paste take \(model.selected + 1)")
+                    if model.copiesTakes {
+                        Text(model.noFixesFound ? "Copy original" : "Copy take \(model.selected + 1)")
+                    } else {
+                        Text(model.noFixesFound ? "Paste original" : "Paste take \(model.selected + 1)")
+                    }
                     Text("↵").font(.system(size: 12)).opacity(0.85)
                 }
             }
@@ -896,7 +920,10 @@ struct TakesView: View {
             let hide = String(localized: "hide changes", comment: "Key hint: holding ⌥ shows each take without its changes marked")
             let show = String(localized: "changes", comment: "Key hint: ⌥ shows each take's changes")
             hints.append(KeyHint(keys: ["⌥"], label: model.showsFixes ? hide : show))
-            hints.append(KeyHint(keys: ["⌘", "C"], label: String(localized: "copy", comment: "Key hint: ⌘C copies the take")))
+            // When ↵ copies already, a ⌘C hint would only repeat the button.
+            if !model.copiesTakes {
+                hints.append(KeyHint(keys: ["⌘", "C"], label: String(localized: "copy", comment: "Key hint: ⌘C copies the take")))
+            }
         }
         hints.append(KeyHint(keys: ["esc"], label: String(localized: "back", comment: "Key hint: esc goes back")))
         let shown = Array(hints.prefix(count))
@@ -962,13 +989,26 @@ private struct TakeCard: View {
                     Text(verbatim: "\u{200E}⌘\(index + 1)").font(.mono(10.5)).foregroundStyle(Theme.tertiaryText)
                 }
             }
+            if let instruction = ownInstruction {
+                Text(instruction)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(Theme.secondaryText)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .padding(.top, -4)
+                    .accessibilityLabel(String(localized: "Instruction: \(instruction)"))
+            }
 
             Group {
                 if let shown {
                     Text(shown.attributed)
                         .accessibilityLabel(shown.spoken)
                 } else if hasText {
-                    Text(model.takes[index])
+                    if model.takesAreMarkdown {
+                        Text(Markdown.attributed(model.takes[index]))
+                    } else {
+                        Text(model.takes[index])
+                    }
                 } else {
                     // Lines in the shape of a take, with a highlight sweeping across them while it's being written.
                     VStack(alignment: .leading, spacing: 10) {
@@ -1057,6 +1097,13 @@ private struct TakeCard: View {
         } else {
             Capsule().fill(Theme.border)
         }
+    }
+
+    /// The preset's instruction for this take, when it has one of its own.
+    private var ownInstruction: String? {
+        guard index < model.takeInstructions.count else { return nil }
+        let text = model.takeInstructions[index]
+        return text.isEmpty ? nil : text
     }
 
     private func label(finished: Bool, cutShort: Bool, showChanges: Bool) -> String {

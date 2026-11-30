@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Ufunguo umehifadhiwa, lakini haujakaguliwa. %@";
 "Key saved. Looking up %@'s models…" = "Ufunguo umehifadhiwa. Inatafuta modeli za %@…";
 "Keyboard Settings" = "Keyboard Settings";
-"Language" = "Lugha";
+"App language" = "Lugha ya programu";
+"Language you speak" = "Lugha unayozungumza";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menyu na skrini. Pia huwekwa katika System Settings › General › Language & Region.";
+"Restart now" = "Washa upya sasa";
+"Takes switches to %@ when it restarts." = "Takes itabadilika kuwa %@ itakapowashwa upya.";
 "Languages you write in" = "Lugha unazoandika";
 "Last run" = "Uendeshaji wa mwisho";
 "Latest: “%@” → “%@” · %@, %@" = "Karibuni: “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Huu pia ni mkato mkuu wa Fungua Takes; mmoja tu kati yao unaweza kufanya kazi.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Toleo hili la Claude Code ni la zamani mno kwa Takes. Lisasishe (endesha `claude update` katika Terminal), au chagua injini nyingine katika Mipangilio › Modeli.";
 "Too old (%@)" = "Ya zamani mno (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "matoleo";
+"Prompt for AI" = "Maelekezo kwa AI";
+"Casual message" = "Ujumbe wa kawaida";
+"Work chat" = "Gumzo la kazi";
+"A rough ask into a clear prompt." = "Ombi la jumla kuwa maelekezo wazi.";
+"Short and warm, the way you text." = "Fupi na la upole, kama unavyotuma ujumbe.";
+"Add" = "Ongeza";
+"Website…" = "Tovuti…";
+"Pick this preset on a website" = "Chagua kiolezo hiki kwenye tovuti";
+"Type the site's address, like mail.google.com." = "Andika anwani ya tovuti, kama mail.google.com.";
+"Notion page" = "Ukurasa wa Notion";
+"Clear, scannable writing for a page." = "Maandishi wazi, rahisi kupitia, kwa ukurasa.";
+"Copy original" = "Nakili asili";
+"No text box. Takes are copied" = "Hakuna kisanduku cha maandishi. Matoleo yatanakiliwa";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Imekagua tahajia, sarufi, alama za uakifishaji na herufi kubwa, na kubakiza vifupisho vyako. Linakili kama lilivyo, au rudi uendelee kuandika.";
+"To the clipboard" = "Kwenye ubao wa kunakili";

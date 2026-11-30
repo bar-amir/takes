@@ -56,6 +56,14 @@ final class EnglishCoachTests: XCTestCase {
         XCTAssertFalse(CoachCheck.isEnglish("אם תשלח לי את הקישור היום אבדוק אותו"))
         XCTAssertFalse(CoachCheck.isEnglish("ok thanks"), "too short")
         XCTAssertTrue(CoachCheck.isEnglish("Can you check the PR for the עדכון today please?"), "a Hebrew word in an English draft")
+        XCTAssertTrue(CoachCheck.isEnglish("Can we meet tomorrow at five?"), "short English")
+        XCTAssertFalse(CoachCheck.isEnglish("Je t'envoie le lien demain matin, tu pourras le relire avant la réunion ?"), "French")
+        XCTAssertFalse(CoachCheck.isEnglish("Te mando el enlace mañana por la mañana para que lo revises antes de la reunión."), "Spanish")
+        XCTAssertFalse(CoachCheck.isEnglish("Ich schicke dir morgen früh den Link, damit du ihn vor dem Treffen lesen kannst."), "German")
+    }
+
+    func testCheckPromptSaysNoneForOtherLanguages() {
+        XCTAssertTrue(CoachCheck.system(settings: CoachSettings()).contains("isn't written in English, reply \"none\""))
     }
 
     func testRequestUsesQuickModelAndGuardsInstructions() {

@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "キーを保存しましたが、確認できませんでした。%@";
 "Key saved. Looking up %@'s models…" = "キーを保存しました。%@のモデルを検索中…";
 "Keyboard Settings" = "キーボード設定";
-"Language" = "言語";
+"App language" = "アプリの言語";
+"Language you speak" = "話す言語";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "メニューと画面。システム設定 › 一般 › 言語と地域 でも設定できます。";
+"Restart now" = "今すぐ再起動";
+"Takes switches to %@ when it restarts." = "Takesは再起動すると%@に切り替わります。";
 "Languages you write in" = "書く言語";
 "Last run" = "前回の実行";
 "Latest: “%@” → “%@” · %@, %@" = "最新: “%@” → “%@” · %@、%@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "これは「Takesを開く」のホットキーでもあります。どちらか一方しか動作しません。";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "このバージョンのClaude CodeはTakesには古すぎます。アップデートする（ターミナルで`claude update`を実行）か、設定 › モデルで別のエンジンを選んでください。";
 "Too old (%@)" = "古すぎます（%@）";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "案";
+"Prompt for AI" = "AIへのプロンプト";
+"Casual message" = "くだけたメッセージ";
+"Work chat" = "仕事のチャット";
+"A rough ask into a clear prompt." = "ざっくりした依頼を明確なプロンプトに。";
+"Short and warm, the way you text." = "短く温かく、いつものメッセージのように。";
+"Add" = "追加";
+"Website…" = "Webサイト…";
+"Pick this preset on a website" = "Webサイトでこのプリセットを選ぶ";
+"Type the site's address, like mail.google.com." = "サイトのアドレスを入力します（例：mail.google.com）。";
+"Notion page" = "Notion ページ";
+"Clear, scannable writing for a page." = "ページ向けの、明快で拾い読みしやすい文章。";
+"Copy original" = "元の文をコピー";
+"No text box. Takes are copied" = "テキスト欄がありません。案はコピーされます";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "スペル、文法、句読点、大文字を確認し、略語はそのまま残しました。このままコピーするか、戻って書き続けてください。";
+"To the clipboard" = "クリップボードへ";

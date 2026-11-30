@@ -13,7 +13,9 @@ open build/Takes.app
 
 `swift test` runs the unit tests in `Tests/TakesTests`. `scripts/check.sh` runs everything CI runs: the release build, the tests, and `swift format lint` on the Swift files you changed (style in `.swift-format` and `.editorconfig`). It ends with a count of lint warnings in those files. Style warnings don't fail the check, so fix the ones on lines you changed; `swift format` itself failing does fail it. `scripts/check.sh --all` lints the whole tree.
 
-On first launch macOS asks for Accessibility access (System Settings › Privacy & Security › Accessibility). Takes needs it to read the focused field and to paste. `build.sh` signs ad hoc with a fixed designated requirement, so the permission usually survives rebuilds. To sign with your own certificate instead, set `TAKES_SIGN_IDENTITY` to its name (from `security find-identity -v -p codesigning`) and the permission follows that certificate. If the hotkey works but nothing gets prefilled or pasted, remove Takes from the list and add it again.
+On first launch macOS asks for Accessibility access (System Settings › Privacy & Security › Accessibility). Takes needs it to read the focused field and to paste. `build.sh` signs with your Developer ID Application certificate, or else your Apple Development one, when your keychain has one; the permission then follows that certificate. Without one it signs ad hoc with a fixed designated requirement, so the permission usually survives rebuilds. To choose, set `TAKES_SIGN_IDENTITY` to a name from `security find-identity -v -p codesigning`, or to `-` for ad hoc. If the hotkey works but nothing gets prefilled or pasted, remove Takes from the list and add it again.
+
+Keychain items (API keys and the ChatGPT sign-in) need that certificate to survive a rebuild. macOS ties each item to the build that saved it: for an ad-hoc build that's its exact code hash, which changes every build, so the next build can't read them and you sign in again. A certificate with a team identifier ties them to the team instead, so they stay across rebuilds, and a Developer ID build shares them with the release. The first build after switching signers still needs one more sign-in.
 
 Copies you build yourself never check for updates.
 
@@ -24,12 +26,15 @@ Copies you build yourself never check for updates.
 | Hotkey, panel window and placement | `HotKey.swift`, `PanelController.swift`, `Placement.swift` |
 | Panel state and screens | `PanelModel.swift`, `PanelViews.swift` |
 | Reading the focused field | `FocusReader.swift`, `AXProbe.swift` |
-| Pasting and restoring the clipboard | `Paster.swift`, `SlackText.swift` (mentions and links in Slack), `Toast.swift` |
+| Pasting and restoring the clipboard | `Paster.swift`, `SlackText.swift` (mentions and links in Slack), `RichText.swift` (links and styles in other apps), `Toast.swift` |
 | Prompts and engines | `Prompt.swift`, `Engine.swift`, `ClaudeCodeEngine.swift`, `APIEngine.swift`, `LocalEngine.swift`, `ProviderEngine.swift`, `ChatGPTEngine.swift`, `ChatGPTAuth.swift` |
 | Presets, gallery and options | `Store.swift`, `PresetsTab.swift`, `PresetGallery*.swift`, `PresetOptions.swift` |
-| Features | `Proofread.swift`, `Diff.swift`, `InstantMode*.swift`, `ReplyContext*.swift`, `ToneCheck*.swift`, `Dictation*.swift` |
+| Features | `Proofread.swift`, `PerTakeInstructions.swift`, `Diff.swift`, `InstantMode*.swift`, `ReplyContext*.swift`, `ToneCheck*.swift`, `Dictation*.swift` |
 | Setup and onboarding | `Setup.swift`, `Onboarding*.swift`, `SystemShortcuts.swift` |
-| Settings | `SettingsWindow.swift` (window, toolbar tabs), `SettingsForm.swift` (grouped form parts), `GeneralTab.swift`, `PresetsTab.swift`, `WritingTab.swift`, `EngineTab.swift` (Model), `HistoryTab.swift`, `LocalEngineViews.swift`, `ProviderEngineViews.swift`, `ChatGPTEngineViews.swift` |
+| Opening screen and installing Claude Code | `OpeningScreen.swift`, `ClaudeInstaller.swift` |
+| English coach | `EnglishCoach.swift`, `EnglishCoachViews.swift`, `CoachInvitation.swift` |
+| Menu bar, About, updates and crash reports | `AppDelegate.swift`, `StatusPopover.swift`, `MenuBarPin.swift`, `AboutWindow.swift`, `Updater.swift`, `CrashReports.swift`, `ReportProblem.swift`, `AppLocation.swift` (moving to Applications), `LaunchAtLogin.swift` |
+| Settings | `SettingsWindow.swift` (window, toolbar tabs), `SettingsForm.swift` (grouped form parts), `GeneralTab.swift`, `PresetsTab.swift`, `WritingTab.swift`, `EnglishCoachViews.swift` (Coach), `EngineTab.swift` (Model), `HistoryTab.swift`, `LocalEngineViews.swift`, `ProviderEngineViews.swift`, `ChatGPTEngineViews.swift` |
 | Screenshots | `Snapshot*.swift` |
 | Speed tests | `Bench.swift`, `ToneBench.swift`, `RunLog.swift` |
 
@@ -39,7 +44,7 @@ Copies you build yourself never check for updates.
 
 ## Translations
 
-The UI is translated into the languages in `Resources/Localizations`, one `<language>.lproj` folder each with `Localizable.strings` and `InfoPlist.strings` (the microphone and speech recognition prompts). `assemble-app.sh` copies them into the app, and macOS picks the language from System Settings › General › Language & Region, including per-app languages.
+The UI is translated into the languages in `Resources/Localizations`, one `<language>.lproj` folder each with `Localizable.strings` and `InfoPlist.strings` (the microphone and speech recognition prompts). `assemble-app.sh` copies them into the app, and macOS picks the language from System Settings › General › Language & Region, including per-app languages. Settings › General › App language writes that same per-app setting (`AppleLanguages` in Takes's own preferences, in `AppLanguage.swift`).
 
 - Text given to SwiftUI as a literal (`Text("…")`, `Button("…")`, `.help("…")`) is translated already. Any other text shown to people, such as a `String` passed to the app's own components, an error message or a menu item, goes through `String(localized: "…")`. Prompts, logs and anything saved or compared stay as they are.
 - After changing UI text, run `scripts/localization.py extract` to update `en.lproj`, then `scripts/localization.py check` to see what each language is missing. `scripts/localization.py missing de` prints the English entries German doesn't have yet. Until a string is translated, the English shows.
@@ -71,6 +76,7 @@ Takes only ever reads a real text box (text area, text field, search or combo bo
 
 - **Password fields** (`AXSecureTextField`) are never read, copied from or selected in. The panel says "Takes doesn't read password fields".
 - **Long text.** A text box over 10,000 characters is never prefilled. When it reports its text or length through accessibility it is never selected with ⌘A either; one that can't be read that way is copied first (⌘A ⌘C), found too long and discarded, and the selection is undone. The panel says "The text is too long. Select part of it first", and "Write and paste right away" shows a message instead of writing. A selection reported through accessibility has no length limit.
+- **No text box.** When the keyboard is in something that takes no text (a list, a window, a page with nothing focused) or Takes itself is in front, the panel still opens, empty, so you can write the draft in it. The line under the draft says "No text box. Takes are copied", and choosing a take copies it instead of pasting, with no keys sent. An app that can't say what has the keyboard isn't counted as having no text box: it keeps the paste at the caret.
 - **An app that stops answering.** Every question to an app has a 0.5 s timeout, and finding the focused box and reading it get 1.5 s each, so a hung app costs a summon about 2 seconds at most. Keys (⌘A ⌘C) go only to an app that's still answering.
 
 ### Pasting
@@ -83,7 +89,19 @@ If the app says another box has focus, or (when replacing everything) the text c
 
 Takes reads and pastes plain text, and Slack's message box holds more than that: a mention is a person, a link has an address, a word can be bold. So a paste into Slack that replaces text (the whole box, or a selection) sends one more key. After the checks above, and after ⌘A when it replaces everything, it sends ⌘C, waits up to 0.3 s for Slack's copy to land, and reads Slack's own clipboard format from it: `slack/texty`, the message as a list of inserts with their attributes (a Quill delta), kept in Chromium's `org.chromium.web-custom-data` pasteboard type. Each mention, link or styled phrase the take still has, word for word and as whole words, is marked again, and the take goes on the clipboard as plain text plus that format, which Slack's paste prefers. A mention is marked wherever the take names that person; anything else only as often as the draft had it. Whole-line styles (lists, quotes, code blocks) aren't carried over.
 
-If no copy lands, or the take kept nothing, the take is pasted as plain text, as in any other app. The copied draft is read for those marks only: it is never logged or stored, and the take replaces it on the clipboard at once. It's all in `SlackText.swift`; `PromptBuilder.keepMentions` asks the model to leave @mentions and #channels as written. Slack in a browser isn't covered.
+If no copy lands, or the take kept nothing, the take is pasted as plain text, as in any other app. The copied draft is read for those marks only: it is never logged or stored, and the take replaces it on the clipboard at once. It's all in `SlackText.swift`; `PromptBuilder.keepMentions` asks the model to leave @mentions and #channels as written. Slack in a browser goes the way of other apps in a browser, below.
+
+### Links and styles in other apps
+
+Mail, docs and notes apps and web pages in a browser (Gmail, Google Docs, Outlook, Notion) hold links and styles too, and put HTML or RTF on the clipboard when they copy. `RichText.bundleIDs` lists the apps: Chrome, Safari, Arc, Edge, Brave, Firefox, Mail, Outlook, Teams, Notion, Notes, Word, Pages and Linear. A paste there that replaces text sends ⌘C the same way and waits for HTML or RTF to land. HTML is read with a small scanner of its own, never loaded as a web page, so nothing in it is fetched; RTF is read with `NSAttributedString`. Links, bold, italic, underline, strikethrough and code (a monospaced font) count, from tags or inline `style`, so Google Docs' spans and its not-bold `<b>` wrapper read right. A style the whole copy has is the box's own look and doesn't count.
+
+Each link or styled phrase the take still has, word for word and as whole words, is marked again (no more often than the draft had it), and the take goes on the clipboard as plain text plus minimal HTML: a `<div>` per line and only `<a>`, `<b>`, `<i>`, `<u>`, `<s>` and `<code>`, with no fonts or colors, so it takes the box's look. A take that kept nothing, or a copy with no HTML or RTF (a browser's plain text area), is pasted as plain text, so a plain box never gets HTML. Slack is never sent HTML: only its own format. Adding an app is a line in `RichText.bundleIDs`.
+
+### Lists and styles through the rewrite
+
+Accessibility gives a draft's text without its lists or styles, so the model never saw them. In the same apps, after a box (not a one-line field) is read through accessibility, `FocusReader` copies it too: ⌘A ⌘C, or ⌘C for a selection, with the selection and the clipboard put back as in the copy fallback. `FormattedDraft` turns the copy (Slack's format, else HTML, else RTF) into `Markdown.Line`s and, when they hold the same words as what was read and have any formatting, writes them as Markdown into `FocusSnapshot.formatted`. Its log method ends in "+ formatting".
+
+The model then gets the Markdown draft and `PromptBuilder.keepFormatting`, and its takes are Markdown: the panel shows them styled (`Markdown.attributed`), and `Paster` writes their plain text (`Markdown.plain`, list items as "•") next to Slack's format or HTML built from their lines, with lists, quotes, code blocks, bold, italic, strikethrough, code and links, and the draft's mentions and links marked again. A draft edited in the panel, or a copy that doesn't match, goes to the model as plain text, as before. The Markdown dialect is small and lives in `Markdown.swift`.
 
 Tools for debugging an app where reading or pasting fails:
 
@@ -100,7 +118,7 @@ build/Takes.app/Contents/MacOS/Takes --bench --runs 5 --model claude-haiku-5-5 -
 
 Each run prints the time to the first streamed words and the time until all takes are done. `--naive` runs Claude Code with its default setup: tools, MCP servers and user settings all load. Each real run's timing is logged to `~/Library/Logs/Takes/runs.jsonl` (numbers, flags and short names only, capped at about 512 KB).
 
-`--bench` (and `--bench --tone`) is for development builds only, because it spends the signed-in plan or the saved API key on text the caller picks, and any local program can launch the installed app. It works with the output of `./build.sh` (the bare `.build/release/Takes` doesn't start: it can't find Sparkle outside the app bundle). It refuses to run, with a line on stderr and exit code 1, in a build whose own code signature has a team identifier: the Developer ID release, or a `./build.sh` build signed with `TAKES_SIGN_IDENTITY` when that certificate carries a team identifier (Apple Development and Developer ID do; a self-signed one doesn't, so `--bench` still runs there). To bench from a checkout that signs with such a certificate, run `./build.sh` without `TAKES_SIGN_IDENTITY`. This stops the installed app being used this way; it can't stop a copy someone re-signed ad hoc, which carries no team identifier.
+`--bench` (and `--bench --tone`) is for development builds only, because it spends the signed-in plan or the saved API key on text the caller picks, and any local program can launch the installed app. It works with the output of `./build.sh` (the bare `.build/release/Takes` doesn't start: it can't find Sparkle outside the app bundle). It refuses to run, with a line on stderr and exit code 1, in a build whose own code signature has a team identifier: the Developer ID release, or a `./build.sh` build signed with a certificate that carries a team identifier (Apple Development and Developer ID do, and `build.sh` picks one of those by default; a self-signed one doesn't, so `--bench` still runs there). To bench, build ad hoc with `TAKES_SIGN_IDENTITY=- ./build.sh`. This stops the installed app being used this way; it can't stop a copy someone re-signed ad hoc, which carries no team identifier.
 
 Results on 2026-10-26, 3 takes of a 25-word draft, low effort:
 

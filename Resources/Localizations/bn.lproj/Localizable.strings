@@ -435,7 +435,11 @@
 "Key saved, but not checked. %@" = "কী সেভ হয়েছে, কিন্তু যাচাই করা হয়নি। %@";
 "Key saved. Looking up %@'s models…" = "কী সেভ হয়েছে। %@-এর মডেল খোঁজা হচ্ছে…";
 "Keyboard Settings" = "কীবোর্ড সেটিংস";
-"Language" = "ভাষা";
+"App language" = "অ্যাপের ভাষা";
+"Language you speak" = "আপনি যে ভাষায় বলেন";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "মেনু ও স্ক্রিন। সিস্টেম সেটিংস › সাধারণ › ভাষা ও অঞ্চল-এও সেট করা যায়।";
+"Restart now" = "এখনই রিস্টার্ট করুন";
+"Takes switches to %@ when it restarts." = "রিস্টার্ট হলে Takes %@-এ বদলে যাবে।";
 "Languages you write in" = "যে ভাষায় আপনি লেখেন";
 "Last run" = "শেষ রান";
 "Latest: “%@” → “%@” · %@, %@" = "সর্বশেষ: “%@” → “%@” · %@, %@";
@@ -1144,3 +1148,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "এটি Takes খুলুন-এর হটকিও; দুটির মধ্যে শুধু একটি কাজ করবে।";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Claude Code-এর এই সংস্করণ Takes-এর জন্য খুব পুরোনো। এটি আপডেট করুন (টার্মিনালে `claude update` চালান), অথবা সেটিংস › মডেল-এ অন্য ইঞ্জিন বেছে নিন।";
 "Too old (%@)" = "খুব পুরোনো (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "রূপ";
+"Prompt for AI" = "এআই-এর জন্য প্রম্পট";
+"Casual message" = "সাধারণ বার্তা";
+"Work chat" = "কাজের চ্যাট";
+"A rough ask into a clear prompt." = "অগোছালো অনুরোধ থেকে স্পষ্ট প্রম্পট।";
+"Short and warm, the way you text." = "ছোট আর আন্তরিক, যেভাবে আপনি মেসেজ করেন।";
+"Add" = "যোগ করুন";
+"Website…" = "ওয়েবসাইট…";
+"Pick this preset on a website" = "একটি ওয়েবসাইটে এই প্রিসেট বেছে নিন";
+"Type the site's address, like mail.google.com." = "সাইটের ঠিকানা লিখুন, যেমন mail.google.com।";
+"Notion page" = "Notion পেজ";
+"Clear, scannable writing for a page." = "পেজের জন্য পরিষ্কার, সহজে চোখ বোলানো লেখা।";
+"Copy original" = "মূল লেখা কপি করুন";
+"No text box. Takes are copied" = "কোনো টেক্সট বক্স নেই। রূপগুলো কপি করা হবে";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "বানান, ব্যাকরণ, যতিচিহ্ন ও বড় হাতের অক্ষর যাচাই করা হয়েছে, আর আপনার সংক্ষেপগুলো রাখা হয়েছে। যেমন আছে কপি করুন, অথবা ফিরে গিয়ে লিখতে থাকুন।";
+"To the clipboard" = "ক্লিপবোর্ডে";

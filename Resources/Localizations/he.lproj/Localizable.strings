@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "המפתח נשמר, אבל לא נבדק. %@";
 "Key saved. Looking up %@'s models…" = "המפתח נשמר. מחפש את המודלים של %@…";
 "Keyboard Settings" = "הגדרות המקלדת";
-"Language" = "שפה";
+"App language" = "שפת האפליקציה";
+"Language you speak" = "השפה שבה אתה מדבר";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "תפריטים ומסכים. אפשר לקבוע גם בהגדרות המערכת › כללי › שפה ואזור.";
+"Restart now" = "הפעל מחדש עכשיו";
+"Takes switches to %@ when it restarts." = "‏Takes יעבור ל%@ לאחר הפעלה מחדש.";
 "Languages you write in" = "השפות שבהן אתה כותב";
 "Last run" = "הפעלה אחרונה";
 "Latest: “%@” → “%@” · %@, %@" = "האחרונה: “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,23 @@
 "Report…" = "דווח…";
 "Still looking for Claude Code; trying again" = "עדיין מחפש את Claude Code; מנסה שוב";
 "Still looking…" = "עדיין מחפש…";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "גרסאות";
+
+"Control 1 to 5: number of takes" = "‏Control 1 עד 5: מספר הגרסאות";
+"Prompt for AI" = "פרומפט ל-AI";
+"Casual message" = "הודעה קלילה";
+"Work chat" = "צ'אט עבודה";
+"A rough ask into a clear prompt." = "בקשה כללית הופכת לפרומפט ברור.";
+"Short and warm, the way you text." = "קצר וחם, כמו שאתה כותב בהודעות.";
+"Add" = "הוספה";
+"Website…" = "אתר…";
+"Pick this preset on a website" = "בחירת התבנית הזו באתר";
+"Type the site's address, like mail.google.com." = "הקלד את כתובת האתר, למשל mail.google.com.";
+"Notion page" = "דף Notion";
+"Clear, scannable writing for a page." = "כתיבה ברורה וקלה לסריקה לדף.";
+"Copy original" = "העתק את המקור";
+"No text box. Takes are copied" = "אין תיבת טקסט. הגרסאות מועתקות";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "נבדקו איות, דקדוק, פיסוק ואותיות גדולות, והקיצורים שלך נשמרו. העתק כמו שזה, או חזור והמשך לכתוב.";
+"To the clipboard" = "ללוח";

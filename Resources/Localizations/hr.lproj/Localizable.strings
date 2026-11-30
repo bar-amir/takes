@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Ključ je spremljen, ali nije provjeren. %@";
 "Key saved. Looking up %@'s models…" = "Ključ je spremljen. Tražim modele servisa %@…";
 "Keyboard Settings" = "Postavke tipkovnice";
-"Language" = "Jezik";
+"App language" = "Jezik aplikacije";
+"Language you speak" = "Jezik kojim govorite";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Izbornici i zasloni. Postavlja se i u Postavkama sustava › Općenito › Jezik i regija.";
+"Restart now" = "Ponovno pokreni";
+"Takes switches to %@ when it restarts." = "Takes će prijeći na %@ nakon ponovnog pokretanja.";
 "Languages you write in" = "Jezici na kojima pišete";
 "Last run" = "Zadnje pokretanje";
 "Latest: “%@” → “%@” · %@, %@" = "Zadnje: „%@” → „%@” · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Ovo je ujedno i prečac Otvori Takes; samo jedan od njih može se aktivirati.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Ova verzija Claude Codea je prestara za Takes. Ažurirajte je (pokrenite `claude update` u Terminalu) ili odaberite drugi servis u Postavkama › Model.";
 "Too old (%@)" = "Prestar (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "varijante";
+"Prompt for AI" = "Upit za AI";
+"Casual message" = "Opuštena poruka";
+"Work chat" = "Poslovni chat";
+"A rough ask into a clear prompt." = "Gruba zamisao u jasan upit.";
+"Short and warm, the way you text." = "Kratko i toplo, kao kad dopisujete.";
+"Add" = "Dodaj";
+"Website…" = "Web-stranica…";
+"Pick this preset on a website" = "Odaberi ovaj predložak na web-stranici";
+"Type the site's address, like mail.google.com." = "Upišite adresu stranice, npr. mail.google.com.";
+"Notion page" = "Stranica u Notionu";
+"Clear, scannable writing for a page." = "Jasan i pregledan tekst za stranicu.";
+"Copy original" = "Kopiraj izvornik";
+"No text box. Takes are copied" = "Nema tekstnog okvira. Varijante se kopiraju";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Provjereni su pravopis, gramatika, interpunkcija i velika slova, a vaše kratice zadržane. Kopirajte tekst ovakav kakav jest ili se vratite i nastavite pisati.";
+"To the clipboard" = "U međuspremnik";

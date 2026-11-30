@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Raktas išsaugotas, bet netikrintas. %@";
 "Key saved. Looking up %@'s models…" = "Raktas išsaugotas. Ieškoma %@ modelių…";
 "Keyboard Settings" = "Klaviatūros nustatymai";
-"Language" = "Kalba";
+"App language" = "Programos kalba";
+"Language you speak" = "Kalba, kuria kalbate";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Meniu ir ekranai. Taip pat nustatoma skiltyje Sistemos nustatymai › Bendra › Kalba ir regionas.";
+"Restart now" = "Paleisti iš naujo";
+"Takes switches to %@ when it restarts." = "Paleidus iš naujo, Takes persijungs į: %@.";
 "Languages you write in" = "Kalbos, kuriomis rašote";
 "Last run" = "Paskutinis paleidimas";
 "Latest: “%@” → “%@” · %@, %@" = "Naujausia: „%@“ → „%@“ · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Tai taip pat „Atidaryti Takes“ spartusis klavišas; suveikti gali tik vienas iš jų.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Ši Claude Code versija per sena Takes. Atnaujinkite ją (programoje Terminal paleiskite `claude update`) arba pasirinkite kitą variklį skiltyje Nustatymai › Modelis.";
 "Too old (%@)" = "Per senas (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "variantai";
+"Prompt for AI" = "Užklausa DI";
+"Casual message" = "Laisva žinutė";
+"Work chat" = "Darbo pokalbis";
+"A rough ask into a clear prompt." = "Apytikslis prašymas – aiški užklausa.";
+"Short and warm, the way you text." = "Trumpai ir šiltai, kaip rašote žinutes.";
+"Add" = "Pridėti";
+"Website…" = "Svetainė…";
+"Pick this preset on a website" = "Rinktis šį šabloną svetainėje";
+"Type the site's address, like mail.google.com." = "Įveskite svetainės adresą, pvz., mail.google.com.";
+"Notion page" = "Notion puslapis";
+"Clear, scannable writing for a page." = "Aiškus, lengvai peržvelgiamas tekstas puslapiui.";
+"Copy original" = "Kopijuoti originalą";
+"No text box. Takes are copied" = "Nėra teksto laukelio. Variantai nukopijuojami";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Patikrinta rašyba, gramatika, skyryba ir didžiosios raidės, jūsų santrumpos paliktos. Nukopijuokite kaip yra arba grįžkite ir rašykite toliau.";
+"To the clipboard" = "Į iškarpinę";

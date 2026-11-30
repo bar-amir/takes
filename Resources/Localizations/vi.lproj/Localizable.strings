@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Đã lưu khóa nhưng chưa kiểm tra. %@";
 "Key saved. Looking up %@'s models…" = "Đã lưu khóa. Đang tìm các mô hình của %@…";
 "Keyboard Settings" = "Cài đặt Bàn phím";
-"Language" = "Ngôn ngữ";
+"App language" = "Ngôn ngữ ứng dụng";
+"Language you speak" = "Ngôn ngữ bạn nói";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menu và màn hình. Cũng đặt được trong Cài đặt hệ thống › Cài đặt chung › Ngôn ngữ & Vùng.";
+"Restart now" = "Khởi động lại ngay";
+"Takes switches to %@ when it restarts." = "Takes sẽ chuyển sang %@ khi khởi động lại.";
 "Languages you write in" = "Ngôn ngữ bạn viết";
 "Last run" = "Lần chạy gần nhất";
 "Latest: “%@” → “%@” · %@, %@" = "Gần nhất: “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,21 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Đây cũng là phím tắt Mở Takes; chỉ một trong hai có thể hoạt động.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Phiên bản Claude Code này quá cũ với Takes. Hãy cập nhật (chạy `claude update` trong Terminal), hoặc chọn công cụ khác trong Cài đặt › Mô hình.";
 "Too old (%@)" = "Quá cũ (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "takes";
+"Prompt for AI" = "Câu lệnh cho AI";
+"Casual message" = "Tin nhắn thân mật";
+"Work chat" = "Trò chuyện công việc";
+"A rough ask into a clear prompt." = "Yêu cầu sơ sài thành câu lệnh rõ ràng.";
+"Short and warm, the way you text." = "Ngắn gọn và ấm áp, như khi bạn nhắn tin.";
+"Add" = "Thêm";
+"Website…" = "Trang web…";
+"Pick this preset on a website" = "Chọn mẫu này trên một trang web";
+"Type the site's address, like mail.google.com." = "Nhập địa chỉ trang, ví dụ mail.google.com.";
+"Notion page" = "Trang Notion";
+"Clear, scannable writing for a page." = "Văn bản rõ ràng, dễ đọc lướt cho một trang.";
+"Copy original" = "Sao chép bản gốc";
+"No text box. Takes are copied" = "Không có ô văn bản. Các phương án sẽ được sao chép";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Đã kiểm tra chính tả, ngữ pháp, dấu câu và chữ hoa, giữ nguyên cách viết tắt của bạn. Sao chép nguyên như vậy, hoặc quay lại viết tiếp.";
+"To the clipboard" = "Vào bảng nhớ tạm";
