@@ -427,8 +427,9 @@ fill="currentColor" stroke="none">
         <a class="logo-anim" href="#" aria-label="Takes home"><svg class="wordmark" viewBox="0 0 1260 840" role="img" aria-label="takes"><use href="#wordmark"/></svg><video muted playsinline preload="none" aria-hidden="true"></video></a>
         <nav aria-label="Main">
           <a class="hide-sm" href="#how">How it works</a>
-          <a class="hide-sm" href="#coach">English coach</a>
+          <a class="hide-sm" href="#features">Features</a>
           <a class="hide-sm" href="#privacy">Privacy</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
           <a class="ext" href="https://github.com/bar-amir/takes">GitHub<svg aria-hidden="true" viewBox="0 0 12 12" width="11" height="11"><path d="M3 1.5h7.5V9M10.5 1.5 1.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">(opens GitHub)</span></a>
         </nav>
       </div>
@@ -555,10 +556,10 @@ fill="currentColor" stroke="none">
       <details><summary>How is this different from Apple's Writing Tools?</summary><p>Writing Tools rewrites with Apple's models, one version at a time, on Macs with Apple Intelligence. Takes shows a few takes side by side, from presets you write yourself, with Do and Avoid rules and examples of how you write. It uses the model you pick: Claude, ChatGPT, another provider or a model on your Mac. Each take gets a note on how it may come across, and you can add the message you're replying to. It runs on macOS 14 or later, on Apple silicon and Intel.</p></details>
       <details><summary>Is my text sent anywhere?</summary><p>Only to the model you chose, straight from your Mac and under your own account: Anthropic with Claude, OpenAI with your ChatGPT plan, the provider whose key you added, or nowhere with a model on your Mac. Takes reads only the text box you're typing in, and only when you press the shortcut. The developer runs no server and receives nothing. <a href="https://github.com/bar-amir/takes/blob/main/PRIVACY.md">Privacy notice</a>.</p></details>
       <details><summary>Do I need to pay?</summary><p>Not for Takes. It's free and open source under the MIT license, with no ads or paid tier. The model is yours: runs count toward your Claude or ChatGPT plan, an API key is billed by its provider, usually a cent or two a run, and a model on your Mac costs nothing.</p></details>
-      <details><summary>Why isn't it in the Mac App Store?</summary><p>Takes reads and pastes into other apps' text fields with Accessibility access, and it can run Claude Code on your Mac. App Store apps are sandboxed, which rules out both. Instead, Takes is signed with a Developer ID and notarized by Apple, and it updates itself with Sparkle after asking you first. You can also install it with Homebrew.</p></details>
+      <details><summary>Why isn't it in the Mac App Store?</summary><p>Takes reads and pastes into other apps' text fields with Accessibility access, and it can run Claude Code on your Mac. App Store apps are sandboxed, which rules out both. Instead, Takes is signed with a Developer ID and notarized by Apple, and it updates itself after asking you first. You can also install it with Homebrew.</p></details>
       <details><summary>Which apps does it work in?</summary><p>In apps whose text fields macOS can read, including Slack, Mail, Messages, Notes, browsers and Claude's desktop app. Where an app hides its field, Takes copies the text instead and puts your clipboard back. If an app doesn't work, please <a href="https://github.com/bar-amir/takes/issues/new/choose">open an issue</a> with its name.</p></details>
       <details><summary>What do I need?</summary><p>macOS 14 or later, Accessibility access so Takes can read the field and paste, and a model to write with: Claude Code signed in to your account or an Anthropic API key, your ChatGPT plan, an API key from another provider, or a model on your Mac with Ollama or LM Studio.</p></details>
-      <details><summary>Which models can it use?</summary><p>Claude, through Claude Code on your Mac or your Anthropic API key. Your ChatGPT Plus or Pro plan, through Sign in with ChatGPT. Your own API key for OpenAI, Google Gemini, OpenRouter, Groq, Mistral or another compatible https server. Or a model running on your Mac with Ollama or LM Studio, so nothing leaves it.</p></details>
+      <details><summary>Which models can it use?</summary><p>Any one of these: Claude, through Claude Code on your Mac or your Anthropic API key; your ChatGPT Plus or Pro plan, through Sign in with ChatGPT; your own API key for OpenAI, Google Gemini, OpenRouter, Groq, Mistral or another compatible https server; or a model running on your Mac with Ollama or LM Studio, so nothing leaves it.</p></details>
       <details><summary>Is it made by Anthropic, OpenAI or Apple?</summary><p>No. Takes is an independent app. It runs Claude Code or calls the provider you chose with your own account.</p></details>
     </div>
   </section>
@@ -603,22 +604,32 @@ fill="currentColor" stroke="none">
     const clone = (s) => { const c = s.cloneNode(true); c.removeAttribute("id"); c.dataset.clone = "1"; c.setAttribute("aria-hidden", "true"); return c; };
     slides.slice(-2).forEach((s) => track.insertBefore(clone(s), slides[0])); slides.slice(0, 2).forEach((s) => track.appendChild(clone(s)));
     const all = [...track.children], real = (k) => (k - 2 + n) % n;
-    const left = (k) => all[k].offsetLeft - all[0].offsetLeft;
-    let current = 0, settling = null;
-    const go = (i, behavior = smooth) => track.scrollTo({ left: left(i + 2), behavior }); // i may be -1 or n: that lands on a clone
-    const mark = (i) => { current = i; dots.forEach((d, j) => d.setAttribute("aria-current", j === i ? "true" : "false")); };
-    const settle = () => { const k = Math.round(track.scrollLeft / (all[1].offsetLeft - all[0].offsetLeft));
-      if (k < 2 || k >= n + 2) go(real(k), "auto"); };
-    track.addEventListener("scroll", () => { clearTimeout(settling); settling = setTimeout(settle, 120); }, { passive: true });
+    const pitch = () => all[1].offsetLeft - all[0].offsetLeft, left = (k) => k * pitch();
+    // pos is the index in all[] that the track is on or heading to. Each move starts from pos, not from what is on
+    // screen, so quick clicks add up. A clone looks the same as its real slide, so moving the track by a whole set
+    // of slides without animation is invisible; that keeps pos on the real slides and the copies within reach.
+    let pos = 2, target = null, settling = null;
+    const mark = () => dots.forEach((d, j) => d.setAttribute("aria-current", j === real(pos) ? "true" : "false"));
+    const wrap = () => { const d = pos < 2 ? n : pos > n + 1 ? -n : 0; if (d) { pos += d; track.scrollLeft += d * pitch(); } };
+    const to = (k, behavior = smooth) => { pos = target = k; mark(); track.scrollTo({ left: left(k), behavior }); };
+    // Clicking faster than the animation skips ahead, so the track is never more than a slide from pos.
+    const catchUp = () => { const at = track.scrollLeft / pitch(); if (Math.abs(at - pos) > 1) track.scrollLeft = left(at < pos ? pos - 1 : pos + 1); };
+    const step = (dir) => { catchUp(); wrap(); to(pos + dir); };
+    const go = (i) => { wrap(); to(i + 2); };
+    // After a swipe or a finished move, pos follows the slide on screen, and a clone hands over to its real slide.
+    const settle = () => { const at = track.scrollLeft / pitch(), k = Math.round(at); if (Math.abs(at - k) > 0.05) return;
+      if (target !== null && k !== target) return; target = null; pos = k; wrap(); mark(); };
+    ["pointerdown", "wheel", "touchstart"].forEach((t) => track.addEventListener(t, () => { target = null; }, { passive: true }));
+    track.addEventListener("scroll", () => { clearTimeout(settling); settling = setTimeout(settle, 150); }, { passive: true });
     track.addEventListener("scrollend", settle);
-    nav.forEach((b) => b.addEventListener("click", () => go(current + +b.dataset.dir)));
+    addEventListener("resize", () => track.scrollTo({ left: left(pos), behavior: "auto" }));
+    nav.forEach((b) => b.addEventListener("click", () => step(+b.dataset.dir)));
     dots.forEach((d) => d.addEventListener("click", () => go(+d.dataset.i)));
-    track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); } });
-    // A link to a slide (#coach from the nav) scrolls the track to it.
+    track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
+    // A link to a slide (#coach) scrolls the track to it.
     const fromHash = () => { const i = slides.findIndex((s) => "#" + s.id === location.hash); if (i >= 0) go(i); };
     addEventListener("hashchange", fromHash);
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(real(all.indexOf(e.target))); }), { root: track, threshold: 0.6 });
-    all.forEach((s) => io.observe(s)); go(0, "auto"); mark(0); fromHash();
+    to(2, "auto"); fromHash();
     // Each slide's graphic is a live WebGL scene of separately rendered pieces; only the slides on screen keep one.
     const live = new Map(); let lib;
     const twin = (slide) => { const sc = slide.querySelector(".slide-stage")?.dataset.scene; return all.filter((s) => s !== slide && s.querySelector(".slide-stage")?.dataset.scene === sc); };
