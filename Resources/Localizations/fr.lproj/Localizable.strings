@@ -1149,3 +1149,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "variantes";
+"Prompt for AI" = "Prompt pour l’IA";
+"Casual message" = "Message décontracté";
+"Work chat" = "Chat d’équipe";
+"A rough ask into a clear prompt." = "Une demande approximative devient un prompt clair.";
+"Short and warm, the way you text." = "Court et chaleureux, comme vos SMS.";
+"Add" = "Ajouter";
+"Website…" = "Site web…";
+"Pick this preset on a website" = "Choisir ce préréglage sur un site web";
+"Type the site's address, like mail.google.com." = "Saisissez l’adresse du site, par exemple mail.google.com.";
+"Notion page" = "Page Notion";
+"Clear, scannable writing for a page." = "Un texte clair et facile à parcourir pour une page.";

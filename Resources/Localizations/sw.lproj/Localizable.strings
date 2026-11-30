@@ -1149,3 +1149,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "matoleo";
+"Prompt for AI" = "Maelekezo kwa AI";
+"Casual message" = "Ujumbe wa kawaida";
+"Work chat" = "Gumzo la kazi";
+"A rough ask into a clear prompt." = "Ombi la jumla kuwa maelekezo wazi.";
+"Short and warm, the way you text." = "Fupi na la upole, kama unavyotuma ujumbe.";
+"Add" = "Ongeza";
+"Website…" = "Tovuti…";
+"Pick this preset on a website" = "Chagua kiolezo hiki kwenye tovuti";
+"Type the site's address, like mail.google.com." = "Andika anwani ya tovuti, kama mail.google.com.";
+"Notion page" = "Ukurasa wa Notion";
+"Clear, scannable writing for a page." = "Maandishi wazi, rahisi kupitia, kwa ukurasa.";

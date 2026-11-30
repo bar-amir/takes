@@ -1151,3 +1151,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "রূপ";
+"Prompt for AI" = "এআই-এর জন্য প্রম্পট";
+"Casual message" = "সাধারণ বার্তা";
+"Work chat" = "কাজের চ্যাট";
+"A rough ask into a clear prompt." = "অগোছালো অনুরোধ থেকে স্পষ্ট প্রম্পট।";
+"Short and warm, the way you text." = "ছোট আর আন্তরিক, যেভাবে আপনি মেসেজ করেন।";
+"Add" = "যোগ করুন";
+"Website…" = "ওয়েবসাইট…";
+"Pick this preset on a website" = "একটি ওয়েবসাইটে এই প্রিসেট বেছে নিন";
+"Type the site's address, like mail.google.com." = "সাইটের ঠিকানা লিখুন, যেমন mail.google.com।";
+"Notion page" = "Notion পেজ";
+"Clear, scannable writing for a page." = "পেজের জন্য পরিষ্কার, সহজে চোখ বোলানো লেখা।";

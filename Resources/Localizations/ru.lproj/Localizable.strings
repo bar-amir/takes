@@ -1149,3 +1149,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "варианты";
+"Prompt for AI" = "Промпт для ИИ";
+"Casual message" = "Неформальное сообщение";
+"Work chat" = "Рабочий чат";
+"A rough ask into a clear prompt." = "Черновой запрос становится ясным промптом.";
+"Short and warm, the way you text." = "Коротко и тепло, как в переписке.";
+"Add" = "Добавить";
+"Website…" = "Сайт…";
+"Pick this preset on a website" = "Выбирать этот пресет на сайте";
+"Type the site's address, like mail.google.com." = "Введите адрес сайта, например mail.google.com.";
+"Notion page" = "Страница в Notion";
+"Clear, scannable writing for a page." = "Ясный текст для страницы, который легко просмотреть.";

@@ -1149,3 +1149,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "버전";
+"Prompt for AI" = "AI 프롬프트";
+"Casual message" = "편한 메시지";
+"Work chat" = "업무 채팅";
+"A rough ask into a clear prompt." = "대략적인 요청을 명확한 프롬프트로.";
+"Short and warm, the way you text." = "짧고 다정하게, 평소 문자처럼.";
+"Add" = "추가";
+"Website…" = "웹사이트…";
+"Pick this preset on a website" = "웹사이트에서 이 프리셋 선택";
+"Type the site's address, like mail.google.com." = "사이트 주소를 입력하세요(예: mail.google.com).";
+"Notion page" = "Notion 페이지";
+"Clear, scannable writing for a page." = "페이지에 맞게 명확하고 훑어보기 쉬운 글.";

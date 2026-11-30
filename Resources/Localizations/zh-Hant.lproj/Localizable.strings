@@ -1149,3 +1149,14 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "版本";
+"Prompt for AI" = "給 AI 的提示詞";
+"Casual message" = "輕鬆的訊息";
+"Work chat" = "工作聊天";
+"A rough ask into a clear prompt." = "把粗略的需求寫成清楚的提示詞。";
+"Short and warm, the way you text." = "簡短親切，就像平常傳訊息。";
+"Add" = "加入";
+"Website…" = "網站…";
+"Pick this preset on a website" = "在網站上選用此預設組";
+"Type the site's address, like mail.google.com." = "輸入網站位址，例如 mail.google.com。";
+"Notion page" = "Notion 頁面";
+"Clear, scannable writing for a page." = "為頁面寫的清晰、易於瀏覽的文字。";
