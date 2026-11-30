@@ -20,6 +20,23 @@ extension Snapshot {
         }
     }
 
+    /// The switch under a preset's instruction, on, with one instruction per take and one left empty.
+    static func renderPerTakeInstructions(to folder: URL) {
+        var preset = PresetGallery.all[1]
+        preset.takes = 3
+        preset.perTake = true
+        preset.takeInstructions = ["Short and to the point", "Warm and friendly"]
+        let section = FormSection(String(localized: "Instruction")) {
+            PerTakeInstructionsSection(preset: Binding(get: { preset }, set: { preset = $0 }))
+                .padding(.horizontal, 14).padding(.vertical, 10)
+        }
+        .padding(28).frame(width: 640).frame(maxHeight: .infinity).background(Theme.surface)
+        for dark in [false, true] {
+            writeOptions(section, size: CGSize(width: 640, height: 260), dark: dark,
+                         to: folder.appendingPathComponent("options-per-take-\(dark ? "dark" : "light").png"))
+        }
+    }
+
     private static func writeOptions<V: View>(_ view: V, size: CGSize, dark: Bool, to url: URL) {
         let window = NSWindow(contentRect: NSRect(origin: CGPoint(x: -4000, y: -4000), size: size),
                               styleMask: [.borderless], backing: .buffered, defer: false)

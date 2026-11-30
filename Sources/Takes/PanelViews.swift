@@ -967,6 +967,15 @@ private struct TakeCard: View {
                     Text(verbatim: "\u{200E}⌘\(index + 1)").font(.mono(10.5)).foregroundStyle(Theme.tertiaryText)
                 }
             }
+            if let instruction = ownInstruction {
+                Text(instruction)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(Theme.secondaryText)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .padding(.top, -4)
+                    .accessibilityLabel(String(localized: "Instruction: \(instruction)"))
+            }
 
             Group {
                 if let shown {
@@ -1019,6 +1028,13 @@ private struct TakeCard: View {
         .help(tooltip(finished: finished, fixCount: changes?.fixCount))
         // Never diffs in `body`, and never while the take is being written, so streaming doesn't queue work.
         .task(id: wanted) { if let wanted { await cache.load(wanted) } }
+    }
+
+    /// The preset's instruction for this take, when it has one of its own.
+    private var ownInstruction: String? {
+        guard index < model.takeInstructions.count else { return nil }
+        let text = model.takeInstructions[index]
+        return text.isEmpty ? nil : text
     }
 
     private func label(finished: Bool, cutShort: Bool, showChanges: Bool) -> String {

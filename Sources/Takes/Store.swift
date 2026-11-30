@@ -89,6 +89,12 @@ struct Preset: Codable, Identifiable, Hashable {
     var galleryID: String?
     /// A short note on how each take may come across, and ⌘T in compose.
     var showTone = true
+    /// Give each take its own instruction (`takeInstructions`). Optional so older presets decode (missing means
+    /// off); read it through `hasPerTakeInstructions`.
+    var perTake: Bool? = nil
+    /// One instruction per take, in order, used while `perTake` is on. Kept when it's off, so turning it back on
+    /// brings them back.
+    var takeInstructions: [String] = []
 
     static let maxExamples = 5
     /// How many takes a preset can ask for: the range its picker offers.
@@ -132,6 +138,8 @@ extension Preset {
         instantMode = r.value(Bool.self, .instantMode)
         minimalEdits = r.value(Bool.self, .minimalEdits)
         galleryID = r.value(String.self, .galleryID)
+        perTake = r.value(Bool.self, .perTake)
+        takeInstructions = r.list(String.self, .takeInstructions) ?? d.takeInstructions
     }
 }
 
