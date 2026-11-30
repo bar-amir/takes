@@ -1245,13 +1245,18 @@ struct CoachLessonView: View {
                                 CoachHeading(String(localized: "From your drafts"))
                                 RowGroup {
                                     ForEach(Array(examples.enumerated()), id: \.element.id) { index, sighting in
-                                        HStack(spacing: 16) {
-                                            CoachFix(wrong: sighting.finding.wrong, right: sighting.finding.right, size: 14)
-                                            Text(sighting.finding.why).font(.system(size: 12)).foregroundStyle(Theme.secondaryText).lineLimit(1)
-                                            Spacer()
+                                        // Stacked, so the struck-out words and the tip wrap in full in a narrow column.
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            CoachFix(wrong: sighting.finding.wrong, right: sighting.finding.right, size: 14, lines: nil)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                            if !sighting.finding.why.isEmpty {
+                                                Text(sighting.finding.why).font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText)
+                                                    .fixedSize(horizontal: false, vertical: true)
+                                            }
                                             Text("\(sighting.app) · \(sighting.date.formatted(date: .abbreviated, time: .omitted))")
-                                                .font(.system(size: 12)).foregroundStyle(Theme.tertiaryText)
+                                                .font(.system(size: 11.5)).foregroundStyle(Theme.tertiaryText).lineLimit(1)
                                         }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
                                         .padding(.horizontal, 14).padding(.vertical, 10)
                                         if index < examples.count - 1 { RowDivider() }
                                     }
@@ -1264,10 +1269,16 @@ struct CoachLessonView: View {
                                 CoachHeading(String(localized: "Don’t mix them up"))
                                 RowGroup {
                                     ForEach(Array(pattern.contrasts.enumerated()), id: \.offset) { index, row in
-                                        HStack(spacing: 12) {
-                                            Text(row.label).font(.system(size: 13, weight: .semibold)).frame(width: 140, alignment: .leading)
-                                            Text(row.example).font(.system(size: 13)).frame(maxWidth: .infinity, alignment: .leading)
-                                            Text(row.form).font(.system(size: 13)).foregroundStyle(Theme.secondaryText).frame(width: 200, alignment: .leading)
+                                        // The form sits under the example: three fixed columns don't fit next to the practice card.
+                                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                            Text(row.label).font(.system(size: 13, weight: .semibold))
+                                                .fixedSize(horizontal: false, vertical: true).frame(width: 110, alignment: .leading)
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(row.example).font(.system(size: 13)).fixedSize(horizontal: false, vertical: true)
+                                                Text(row.form).font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+                                                    .fixedSize(horizontal: false, vertical: true)
+                                            }
+                                            .frame(maxWidth: .infinity, alignment: .leading)
                                         }
                                         .padding(.horizontal, 12).padding(.vertical, 8)
                                         .background(index % 2 == 0 ? Theme.strip : .clear)
@@ -1275,6 +1286,8 @@ struct CoachLessonView: View {
                                         if index < pattern.contrasts.count - 1 { RowDivider() }
                                     }
                                 }
+                                // Keeps the striped rows inside the group's rounded corners.
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
                             }
                         }
                     }
