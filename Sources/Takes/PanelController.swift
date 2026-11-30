@@ -47,6 +47,8 @@ final class PanelController {
     /// On the practice step: the practice box and the steps under it, or the whole onboarding window when there's
     /// room for the panel beside it.
     private var practiceClear: CGRect?
+    /// Where onboarding's practice box is now, for the toast after its paste.
+    var practiceBoxNow: () -> CGRect? = { nil }
     /// The panel open on onboarding's practice box moved on to its takes, so the step under the box can tick.
     var onPracticeTakes: () -> Void = {}
     /// Called just before the panel opens or takes the keyboard back. Instant mode stops a run of its own then:
@@ -453,6 +455,11 @@ final class PanelController {
             close()
             practice.paste(text)
             model.pasteEnded(.pasted, receipt: receipt)
+            // As after any paste. Onboarding may have moved its window back meanwhile, so the box is asked again.
+            // No undo: ⌘Z there is the box's own.
+            let number = index + 1
+            toast.show(message: String(localized: "Pasted take \(number)"), showUndo: false,
+                       near: practiceBoxNow() ?? caretRect, onSaveExample: nil)
             return
         }
         let focus = model.focus

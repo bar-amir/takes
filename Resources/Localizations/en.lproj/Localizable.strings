@@ -291,7 +291,7 @@
 /* AppLocation.swift:28 */
 "a temporary folder" = "a temporary folder";
 
-/* AppDelegate.swift:278 */
+/* AppDelegate.swift:280 */
 "About Takes" = "About Takes";
 
 /* OnboardingView.swift:271 */
@@ -387,7 +387,7 @@
 /* PresetsTab.swift:492 */
 "Also the hotkey of “%@”." = "Also the hotkey of “%@”.";
 
-/* OnboardingView.swift:683 */
+/* OnboardingView.swift:684 */
 "Also used by %@. Pick another, or turn that one off in System Settings › Keyboard." = "Also used by %@. Pick another, or turn that one off in System Settings › Keyboard.";
 
 /* GeneralTab.swift:24 */
@@ -549,7 +549,7 @@
 /* PanelViews.swift:645 */
 "Change engine…" = "Change engine…";
 
-/* OnboardingView.swift:675 */
+/* OnboardingView.swift:676 */
 "Change hotkey" = "Change hotkey";
 
 /* Setup.swift:733 */
@@ -606,10 +606,10 @@
 /* PresetGalleryView.swift:56 */
 "check" = "check";
 
-/* ChatGPTEngineViews.swift:84, EngineTab.swift:177, LocalEngineViews.swift:159, OnboardingModel.swift:376, OnboardingModel.swift:381, OnboardingModel.swift:385, OnboardingModel.swift:390, OnboardingView.swift:562, ProviderEngineViews.swift:149, Setup.swift:415, Setup.swift:638 */
+/* ChatGPTEngineViews.swift:84, EngineTab.swift:177, LocalEngineViews.swift:159, OnboardingModel.swift:378, OnboardingModel.swift:383, OnboardingModel.swift:387, OnboardingModel.swift:392, OnboardingView.swift:562, ProviderEngineViews.swift:149, Setup.swift:415, Setup.swift:638 */
 "Check again" = "Check again";
 
-/* AppDelegate.swift:269 */
+/* AppDelegate.swift:271 */
 "Check for Updates…" = "Check for Updates…";
 
 /* Proofread.swift:105 */
@@ -624,10 +624,10 @@
 /* EngineTab.swift:220, ProviderEngineViews.swift:12 */
 "Checking your key" = "Checking your key";
 
-/* OnboardingModel.swift:374 */
+/* OnboardingModel.swift:376 */
 "Checking your key…" = "Checking your key…";
 
-/* OnboardingModel.swift:376, OnboardingModel.swift:380, OnboardingModel.swift:389, OnboardingModel.swift:392, OnboardingView.swift:445, Setup.swift:626 */
+/* OnboardingModel.swift:378, OnboardingModel.swift:382, OnboardingModel.swift:391, OnboardingModel.swift:394, OnboardingView.swift:445, Setup.swift:626 */
 "Checking…" = "Checking…";
 
 /* GeneralTab.swift:99 */
@@ -642,7 +642,7 @@
 /* PresetsTab.swift:687 */
 "Choose from Applications…" = "Choose from Applications…";
 
-/* OnboardingView.swift:633 */
+/* OnboardingView.swift:634 */
 "Choose one with ← →, press ↵ to paste it here" = "Choose one with ← →, press ↵ to paste it here";
 
 /* Setup.swift:86 */
@@ -774,7 +774,7 @@
 /* Setup.swift:567 */
 "Close" = "Close";
 
-/* AppDelegate.swift:361 */
+/* AppDelegate.swift:363 */
 "Close Window" = "Close Window";
 
 /* EnglishCoachViews.swift:30, EnglishCoachViews.swift:640, EnglishCoachViews.swift:80, SettingsWindow.swift:21, Toast.swift:242 */
@@ -819,10 +819,10 @@
 /* Setup.swift:68 */
 "connect a model" = "connect a model";
 
-/* DictationViews.swift:40, EnglishCoachViews.swift:775, OnboardingModel.swift:376, OnboardingModel.swift:381, OnboardingModel.swift:385, OnboardingModel.swift:390, OnboardingModel.swift:394, OnboardingModel.swift:401, OnboardingModel.swift:403, OnboardingModel.swift:405 */
+/* DictationViews.swift:40, EnglishCoachViews.swift:775, OnboardingModel.swift:378, OnboardingModel.swift:383, OnboardingModel.swift:387, OnboardingModel.swift:392, OnboardingModel.swift:396, OnboardingModel.swift:403, OnboardingModel.swift:405, OnboardingModel.swift:407 */
 "Continue" = "Continue";
 
-/* ChatGPTEngineViews.swift:39, OnboardingModel.swift:386 */
+/* ChatGPTEngineViews.swift:39, OnboardingModel.swift:388 */
 "Continue with ChatGPT" = "Continue with ChatGPT";
 
 /* PanelViews.swift:261 */
@@ -834,7 +834,7 @@
 /* ReplyContext.swift:52 */
 "copied just now" = "copied just now";
 
-/* PanelController.swift:468, PanelController.swift:533 */
+/* PanelController.swift:481, PanelController.swift:546 */
 "Copied take %lld" = "Copied take %lld";
 
 /* OnboardingView.swift:312 */
@@ -843,7 +843,7 @@
 /* LocalEngineViews.swift:195 */
 "Copies the command to paste in Terminal" = "Copies the command to paste in Terminal";
 
-/* AppDelegate.swift:372 */
+/* AppDelegate.swift:374 */
 "Copy" = "Copy";
 
 /* Key hint: ⌘C copies the take · PanelViews.swift:925 */
@@ -876,7 +876,7 @@
 /* InstantMode.swift:92 */
 "Couldn't confirm the text box in %@, so nothing was pasted." = "Couldn't confirm the text box in %@, so nothing was pasted.";
 
-/* PanelController.swift:525 */
+/* PanelController.swift:538 */
 "Couldn't confirm the text box in %@. Take %lld is on the clipboard: press ⌘V" = "Couldn't confirm the text box in %@. Take %lld is on the clipboard: press ⌘V";
 
 /* AppLocation.swift:36 */
@@ -885,7 +885,7 @@
 /* ClaudeCodeEngine.swift:40 */
 "Couldn't find the `claude` command. Install Claude Code, or switch to an API key in Settings › Model." = "Couldn't find the `claude` command. Install Claude Code, or switch to an API key in Settings › Model.";
 
-/* PanelController.swift:523 */
+/* PanelController.swift:536 */
 "Couldn't get back to %@. Take %lld is on the clipboard: press ⌘V" = "Couldn't get back to %@. Take %lld is on the clipboard: press ⌘V";
 
 /* InstantMode.swift:93 */
@@ -951,7 +951,7 @@
 /* ProviderEngineViews.swift:251, ProviderEngineViews.swift:45 */
 "Custom address" = "Custom address";
 
-/* AppDelegate.swift:371 */
+/* AppDelegate.swift:373 */
 "Cut" = "Cut";
 
 /* PresetGallery.swift:211 */
@@ -1020,7 +1020,7 @@
 /* EnglishCoachViews.swift:1056, EnglishCoachViews.swift:910, Onboarding.swift:17, ReplyContextView.swift:82, Setup.swift:567 */
 "Done" = "Done";
 
-/* OnboardingView.swift:151, OnboardingView.swift:655 */
+/* OnboardingView.swift:151, OnboardingView.swift:656 */
 "done" = "done";
 
 /* PresetGallery.swift:283 */
@@ -1059,7 +1059,7 @@
 /* EnglishCoach.swift:158 */
 "Easily confused words" = "Easily confused words";
 
-/* AppDelegate.swift:367, EnglishCoachViews.swift:910 */
+/* AppDelegate.swift:369, EnglishCoachViews.swift:910 */
 "Edit" = "Edit";
 
 /* PanelViews.swift:822 */
@@ -1071,10 +1071,10 @@
 /* PanelViews.swift:534 */
 "Edit presets" = "Edit presets";
 
-/* AppDelegate.swift:250 */
+/* AppDelegate.swift:252 */
 "Edit Presets…" = "Edit Presets…";
 
-/* PanelController.swift:549 */
+/* PanelController.swift:562 */
 "Edit presets…" = "Edit presets…";
 
 /* EnglishCoachViews.swift:1045, EnglishCoachViews.swift:1056 */
@@ -1104,19 +1104,19 @@
 /* EnglishCoachViews.swift:235 */
 "English Coach tracks repeats like these and turns them into short lessons. About 1,000 tokens per English draft." = "English Coach tracks repeats like these and turns them into short lessons. About 1,000 tokens per English draft.";
 
-/* AppDelegate.swift:297, AppDelegate.swift:320 */
+/* AppDelegate.swift:299, AppDelegate.swift:322 */
 "English Coach: off" = "English Coach: off";
 
-/* AppDelegate.swift:322 */
+/* AppDelegate.swift:324 */
 "English Coach: on" = "English Coach: on";
 
-/* AppDelegate.swift:324 */
+/* AppDelegate.swift:326 */
 "English Coach: on · %lld lessons ready" = "English Coach: on · %lld lessons ready";
 
-/* AppDelegate.swift:323 */
+/* AppDelegate.swift:325 */
 "English Coach: on · 1 lesson ready" = "English Coach: on · 1 lesson ready";
 
-/* PanelController.swift:550 */
+/* PanelController.swift:563 */
 "English coach…" = "English coach…";
 
 /* EnglishCoachViews.swift:1328 */
@@ -1167,7 +1167,7 @@
 /* PanelViews.swift:451 */
 "Filter presets…" = "Filter presets…";
 
-/* AppDelegate.swift:225 */
+/* AppDelegate.swift:227 */
 "Finish setting up Takes…" = "Finish setting up Takes…";
 
 /* StatusPopover.swift:184 */
@@ -1224,7 +1224,7 @@
 /* OnboardingView.swift:331 */
 "Free right now:" = "Free right now:";
 
-/* OnboardingView.swift:676 */
+/* OnboardingView.swift:677 */
 "Free to use" = "Free to use";
 
 /* PresetGallery.swift:172 */
@@ -1317,7 +1317,7 @@
 /* HistoryTab.swift:34 */
 "History is off." = "History is off.";
 
-/* PanelController.swift:551 */
+/* PanelController.swift:564 */
 "History…" = "History…";
 
 /* GeneralTab.swift:24, Setup.swift:727 */
@@ -1374,7 +1374,7 @@
 /* OnboardingView.swift:439 */
 "Installing Claude Code" = "Installing Claude Code";
 
-/* EngineTab.swift:112, OnboardingModel.swift:393, Setup.swift:634 */
+/* EngineTab.swift:112, OnboardingModel.swift:395, Setup.swift:634 */
 "Installing…" = "Installing…";
 
 /* PresetsTab.swift:519, PresetsTab.swift:527 */
@@ -1587,10 +1587,10 @@
 /* SystemShortcuts.swift:12 */
 "Mission Control" = "Mission Control";
 
-/* AppDelegate.swift:298, ChatGPTEngineViews.swift:87, LocalEngineViews.swift:119, PanelViews.swift:388, PanelViews.swift:415, ProviderEngineViews.swift:119, ProviderEngineViews.swift:318, SettingsWindow.swift:22 */
+/* AppDelegate.swift:300, ChatGPTEngineViews.swift:87, LocalEngineViews.swift:119, PanelViews.swift:388, PanelViews.swift:415, ProviderEngineViews.swift:119, ProviderEngineViews.swift:318, SettingsWindow.swift:22 */
 "Model" = "Model";
 
-/* PanelController.swift:550 */
+/* PanelController.swift:563 */
 "Model and defaults…" = "Model and defaults…";
 
 /* ProviderEngineViews.swift:143, ProviderEngineViews.swift:144, ProviderEngineViews.swift:331, ProviderEngineViews.swift:332 */
@@ -1599,10 +1599,10 @@
 /* PresetsTab.swift:348 */
 "model set to %@" = "model set to %@";
 
-/* AppDelegate.swift:339 */
+/* AppDelegate.swift:341 */
 "Model: %@" = "Model: %@";
 
-/* AppDelegate.swift:339 */
+/* AppDelegate.swift:341 */
 "Model: %@ · %@" = "Model: %@ · %@";
 
 /* Setup.swift:87 */
@@ -1794,7 +1794,7 @@
 /* Setup.swift:445 */
 "Not signed in" = "Not signed in";
 
-/* ChatGPTEngine.swift:509 */
+/* ChatGPTEngine.swift:522 */
 "Not signed in to ChatGPT" = "Not signed in to ChatGPT";
 
 /* ChatGPTAuth.swift:784 */
@@ -1830,7 +1830,7 @@
 /* PresetGallery.swift:252 */
 "Notion page" = "Notion page";
 
-/* OnboardingView.swift:655 */
+/* OnboardingView.swift:656 */
 "now" = "now";
 
 /* EnglishCoachViews.swift:502 */
@@ -1923,16 +1923,16 @@
 /* Setup.swift:561, Setup.swift:693, Setup.swift:697 */
 "Open Settings" = "Open Settings";
 
-/* DictationViews.swift:51, OnboardingModel.swift:401 */
+/* DictationViews.swift:51, OnboardingModel.swift:403 */
 "Open System Settings" = "Open System Settings";
 
-/* AppDelegate.swift:228, OnboardingModel.swift:405 */
+/* AppDelegate.swift:230, OnboardingModel.swift:407 */
 "Open Takes" = "Open Takes";
 
-/* AppDelegate.swift:234 */
+/* AppDelegate.swift:236 */
 "Open Takes   %@" = "Open Takes   %@";
 
-/* GeneralTab.swift:59, OnboardingView.swift:762, OnboardingView.swift:764 */
+/* GeneralTab.swift:59, OnboardingView.swift:763, OnboardingView.swift:765 */
 "Open Takes when I log in" = "Open Takes when I log in";
 
 /* OnboardingView.swift:555 */
@@ -2019,7 +2019,7 @@
 /* PresetsTab.swift:508 */
 "Own hotkey" = "Own hotkey";
 
-/* AppDelegate.swift:373 */
+/* AppDelegate.swift:375 */
 "Paste" = "Paste";
 
 /* ReplyContextView.swift:93 */
@@ -2049,10 +2049,10 @@
 /* InstantModeViews.swift:98 */
 "Pasted" = "Pasted";
 
-/* PanelController.swift:494 */
+/* PanelController.swift:461, PanelController.swift:507 */
 "Pasted take %lld" = "Pasted take %lld";
 
-/* PanelController.swift:493 */
+/* PanelController.swift:506 */
 "Pasted take %lld · your clipboard is back" = "Pasted take %lld · your clipboard is back";
 
 /* EnglishCoachViews.swift:637 */
@@ -2094,7 +2094,7 @@
 /* LocalEngine.swift:341 */
 "Pick a local model in Settings › Model." = "Pick a local model in Settings › Model.";
 
-/* ChatGPTEngine.swift:513, ProviderEngine.swift:888, ProviderEngine.swift:915, Setup.swift:263 */
+/* ChatGPTEngine.swift:526, ProviderEngine.swift:888, ProviderEngine.swift:915, Setup.swift:263 */
 "Pick a model" = "Pick a model";
 
 /* ProviderEngine.swift:641 */
@@ -2130,7 +2130,7 @@
 /* Run options: the ChatGPT plan in use · PanelViews.swift:396, PanelViews.swift:416 */
 "Plan" = "Plan";
 
-/* ChatGPTEngine.swift:510, ChatGPTEngineViews.swift:12 */
+/* ChatGPTEngine.swift:523, ChatGPTEngineViews.swift:12 */
 "Plan usage not allowed" = "Plan usage not allowed";
 
 /* ChatGPTEngine.swift:173 */
@@ -2157,7 +2157,7 @@
 /* PresetGallery.swift:280 */
 "Polished for clients and leadership." = "Polished for clients and leadership.";
 
-/* OnboardingView.swift:725 */
+/* OnboardingView.swift:726 */
 "Practice box" = "Practice box";
 
 /* EnglishCoachViews.swift:1321 */
@@ -2178,7 +2178,7 @@
 /* PanelViews.swift:192 */
 "Preset: %@" = "Preset: %@";
 
-/* AppDelegate.swift:238, AppDelegate.swift:239, SettingsWindow.swift:19 */
+/* AppDelegate.swift:240, AppDelegate.swift:241, SettingsWindow.swift:19 */
 "Presets" = "Presets";
 
 /* Key hint: Tab opens the preset list · PanelViews.swift:254 */
@@ -2190,7 +2190,7 @@
 /* PanelViews.swift:301 */
 "Press %@ in any app to start on “%@”." = "Press %@ in any app to start on “%@”.";
 
-/* OnboardingView.swift:759 */
+/* OnboardingView.swift:760 */
 "Press %@ in any text box to start." = "Press %@ in any text box to start.";
 
 /* StatusPopover.swift:137, StatusPopover.swift:150 */
@@ -2208,7 +2208,7 @@
 /* ProviderEngineViews.swift:277 */
 "Press Return to save it in your keychain. %@" = "Press Return to save it in your keychain. %@";
 
-/* OnboardingView.swift:632 */
+/* OnboardingView.swift:633 */
 "Press ↵ to write a few takes" = "Press ↵ to write a few takes";
 
 /* EngineTab.swift:74 */
@@ -2238,7 +2238,7 @@
 /* EnglishCoach.swift:78 */
 "Question word order" = "Question word order";
 
-/* AppDelegate.swift:283, AppDelegate.swift:362 */
+/* AppDelegate.swift:285, AppDelegate.swift:364 */
 "Quit Takes" = "Quit Takes";
 
 /* Engine.swift:24 */
@@ -2265,7 +2265,7 @@
 /* SettingsWindow.swift:376 */
 "Record shortcut" = "Record shortcut";
 
-/* AppDelegate.swift:369 */
+/* AppDelegate.swift:371 */
 "Redo" = "Redo";
 
 /* ReplyContextView.swift:114 */
@@ -2328,7 +2328,7 @@
 /* ReplyContextView.swift:49 */
 "Replying to: %@. %@" = "Replying to: %@. %@";
 
-/* AppDelegate.swift:277 */
+/* AppDelegate.swift:279 */
 "Report a Problem…" = "Report a Problem…";
 
 /* StatusPopover.swift:234 */
@@ -2400,7 +2400,7 @@
 /* Toast.swift:301 */
 "Save as example" = "Save as example";
 
-/* OnboardingModel.swift:378, OnboardingModel.swift:388 */
+/* OnboardingModel.swift:380, OnboardingModel.swift:390 */
 "Save key" = "Save key";
 
 /* SystemShortcuts.swift:17 */
@@ -2433,7 +2433,7 @@
 /* Toast.swift:244 */
 "See why" = "See why";
 
-/* AppDelegate.swift:374 */
+/* AppDelegate.swift:376 */
 "Select All" = "Select All";
 
 /* SystemShortcuts.swift:10 */
@@ -2481,7 +2481,7 @@
 /* PanelViews.swift:385 */
 "Settings for new presets" = "Settings for new presets";
 
-/* AppDelegate.swift:264, AppDelegate.swift:360, StatusPopover.swift:159 */
+/* AppDelegate.swift:266, AppDelegate.swift:362, StatusPopover.swift:159 */
 "Settings…" = "Settings…";
 
 /* OnboardingView.swift:136 */
@@ -2520,7 +2520,7 @@
 /* HistoryTab.swift:57, PresetsTab.swift:465, Store.swift:847 */
 "Show in Finder" = "Show in Finder";
 
-/* AppDelegate.swift:281 */
+/* AppDelegate.swift:283 */
 "Show run log" = "Show run log";
 
 /* SystemShortcuts.swift:11 */
@@ -2610,7 +2610,7 @@
 /* Store.swift:853 */
 "Slack · clear & friendly" = "Slack · clear & friendly";
 
-/* OnboardingView.swift:765 */
+/* OnboardingView.swift:766 */
 "So the hotkey is ready without opening Takes first. Change it any time in Settings › General." = "So the hotkey is ready without opening Takes first. Change it any time in Settings › General.";
 
 /* EnglishCoach.swift:186 */
@@ -2646,7 +2646,7 @@
 /* PresetGalleryView.swift:286 */
 "Start from a ready-made preset instead?" = "Start from a ready-made preset instead?";
 
-/* OnboardingModel.swift:406 */
+/* OnboardingModel.swift:408 */
 "Start using Takes" = "Start using Takes";
 
 /* GeneralTab.swift:43 */
@@ -2706,7 +2706,7 @@
 /* PresetGallery.swift:197 */
 "Summarize" = "Summarize";
 
-/* AppDelegate.swift:276 */
+/* AppDelegate.swift:278 */
 "Support Takes…" = "Support Takes…";
 
 /* Setup.swift:614 */
@@ -2739,7 +2739,7 @@
 /* PanelViews.swift:1112 */
 "TAKE %lld · WRITING" = "TAKE %lld · WRITING";
 
-/* The hotkey is already used by something else · OnboardingView.swift:677 */
+/* The hotkey is already used by something else · OnboardingView.swift:678 */
 "Taken" = "Taken";
 
 /* Setup.swift:728 */
@@ -2820,7 +2820,7 @@
 /* StatusPopover.swift:128 */
 "Takes is already up here" = "Takes is already up here";
 
-/* OnboardingView.swift:644 */
+/* OnboardingView.swift:645 */
 "Takes is open beside this window. Esc in Takes comes back here." = "Takes is open beside this window. Esc in Takes comes back here.";
 
 /* OnboardingView.swift:313 */
@@ -2937,7 +2937,7 @@
 /* ClaudeCodeEngine.swift:252 */
 "The Anthropic account Claude Code uses is out of credit. Add credit in the Anthropic Console, or pick another engine." = "The Anthropic account Claude Code uses is out of credit. Add credit in the Anthropic Console, or pick another engine.";
 
-/* InstantMode.swift:276, PanelController.swift:454 */
+/* InstantMode.swift:276, PanelController.swift:467 */
 "the app" = "the app";
 
 /* ChatGPTEngine.swift:402 */
@@ -3012,7 +3012,7 @@
 /* LocalEngineViews.swift:240 */
 "the model you pick" = "the model you pick";
 
-/* PanelController.swift:150 */
+/* PanelController.swift:158 */
 "the practice box" = "the practice box";
 
 /* GeneralTab.swift:17 */
@@ -3078,7 +3078,7 @@
 /* EngineTab.swift:128, OnboardingView.swift:540 */
 "This takes about a minute. Then Terminal opens so you can sign in." = "This takes about a minute. Then Terminal opens so you can sign in.";
 
-/* PanelController.swift:526 */
+/* PanelController.swift:539 */
 "This text can't be edited. Take %lld is on the clipboard: press ⌘V" = "This text can't be edited. Take %lld is on the clipboard: press ⌘V";
 
 /* ClaudeCodeEngine.swift:315 */
@@ -3189,7 +3189,7 @@
 /* Setup.swift:705 */
 "Understood" = "Understood";
 
-/* AppDelegate.swift:368 */
+/* AppDelegate.swift:370 */
 "Undo" = "Undo";
 
 /* Key hint: ⌘Z undoes the paste · InstantModeViews.swift:99, Toast.swift:296 */
@@ -3252,7 +3252,7 @@
 /* ChatGPTEngineViews.swift:13, ChatGPTEngineViews.swift:44 */
 "Waiting for the browser" = "Waiting for the browser";
 
-/* ChatGPTEngineViews.swift:166, ChatGPTEngineViews.swift:45, OnboardingModel.swift:383 */
+/* ChatGPTEngineViews.swift:166, ChatGPTEngineViews.swift:45, OnboardingModel.swift:385 */
 "Waiting for the browser…" = "Waiting for the browser…";
 
 /* PresetGallery.swift:278 */
@@ -3267,7 +3267,7 @@
 /* EnglishCoachViews.swift:1206 */
 "Weekly counts: %@" = "Weekly counts: %@";
 
-/* OnboardingModel.swift:709, OpeningScreen.swift:55 */
+/* OnboardingModel.swift:720, OpeningScreen.swift:55 */
 "Welcome to Takes" = "Welcome to Takes";
 
 /* EnglishCoachViews.swift:797 */
@@ -3372,7 +3372,7 @@
 /* SettingsWindow.swift:20 */
 "Writing" = "Writing";
 
-/* PanelController.swift:549 */
+/* PanelController.swift:562 */
 "Writing rules…" = "Writing rules…";
 
 /* InstantModeViews.swift:34 */
@@ -3417,7 +3417,7 @@
 /* Setup.swift:538 */
 "You're all set" = "You're all set";
 
-/* OnboardingView.swift:759 */
+/* OnboardingView.swift:760 */
 "You're set" = "You're set";
 
 /* ClaudeCodeEngine.swift:258 */
@@ -3453,7 +3453,7 @@
 /* OnboardingView.swift:401 */
 "Your draft and preset go from this Mac to %@, under your account." = "Your draft and preset go from this Mac to %@, under your account.";
 
-/* OnboardingView.swift:669 */
+/* OnboardingView.swift:670 */
 "Your hotkey" = "Your hotkey";
 
 /* EngineTab.swift:40 */
