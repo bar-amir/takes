@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Na-save ang key, pero hindi ito natingnan. %@";
 "Key saved. Looking up %@'s models…" = "Na-save ang key. Hinahanap ang mga modelo ng %@…";
 "Keyboard Settings" = "Keyboard Settings";
-"Language" = "Wika";
+"App language" = "Wika ng app";
+"Language you speak" = "Wikang sinasalita mo";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Mga menu at screen. Maitatakda rin sa System Settings › General › Language & Region.";
+"Restart now" = "I-restart ngayon";
+"Takes switches to %@ when it restarts." = "Lilipat ang Takes sa %@ kapag nag-restart ito.";
 "Languages you write in" = "Mga wikang ginagamit mo sa pagsulat";
 "Last run" = "Huling takbo";
 "Latest: “%@” → “%@” · %@, %@" = "Pinakabago: “%@” → “%@” · %@, %@";

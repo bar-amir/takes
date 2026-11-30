@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Atslēga saglabāta, bet nav pārbaudīta. %@";
 "Key saved. Looking up %@'s models…" = "Atslēga saglabāta. Meklē %@ modeļus…";
 "Keyboard Settings" = "Tastatūras iestatījumi";
-"Language" = "Valoda";
+"App language" = "Lietotnes valoda";
+"Language you speak" = "Valoda, kurā runājat";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Izvēlnes un ekrāni. Iestatāma arī sadaļā Sistēmas iestatījumi › Vispārīgi › Valoda un reģions.";
+"Restart now" = "Restartēt tagad";
+"Takes switches to %@ when it restarts." = "Pēc restartēšanas Takes pārslēgsies uz: %@.";
 "Languages you write in" = "Valodas, kurās rakstāt";
 "Last run" = "Pēdējā palaišana";
 "Latest: “%@” → “%@” · %@, %@" = "Jaunākais: “%@” → “%@” · %@, %@";

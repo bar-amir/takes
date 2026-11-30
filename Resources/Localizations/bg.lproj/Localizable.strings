@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Ключът е запазен, но не е проверен. %@";
 "Key saved. Looking up %@'s models…" = "Ключът е запазен. Търсене на моделите на %@…";
 "Keyboard Settings" = "Настройки на клавиатурата";
-"Language" = "Език";
+"App language" = "Език на приложението";
+"Language you speak" = "Език, на който говорите";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Менюта и екрани. Задава се и в Системни настройки › Общи › Език и регион.";
+"Restart now" = "Рестартирай сега";
+"Takes switches to %@ when it restarts." = "Takes ще премине на %@ след рестартиране.";
 "Languages you write in" = "Езици, на които пишете";
 "Last run" = "Последно пускане";
 "Latest: “%@” → “%@” · %@, %@" = "Последно: „%@“ → „%@“ · %@, %@";

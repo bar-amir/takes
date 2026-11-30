@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Ключ збережено, але не перевірено. %@";
 "Key saved. Looking up %@'s models…" = "Ключ збережено. Завантаження моделей %@…";
 "Keyboard Settings" = "Параметри клавіатури";
-"Language" = "Мова";
+"App language" = "Мова програми";
+"Language you speak" = "Мова, якою ви говорите";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Меню та екрани. Також задається в розділі «Системні параметри › Загальні › Мова й регіон».";
+"Restart now" = "Перезапустити";
+"Takes switches to %@ when it restarts." = "Після перезапуску Takes перейде на мову: %@.";
 "Languages you write in" = "Мови, якими ви пишете";
 "Last run" = "Останній запуск";
 "Latest: “%@” → “%@” · %@, %@" = "Останнє: “%@” → “%@” · %@, %@";

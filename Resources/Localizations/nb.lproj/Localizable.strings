@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Nøkkel lagret, men ikke sjekket. %@";
 "Key saved. Looking up %@'s models…" = "Nøkkelen er lagret. Slår opp modellene til %@…";
 "Keyboard Settings" = "Tastaturinnstillinger";
-"Language" = "Språk";
+"App language" = "Appspråk";
+"Language you speak" = "Språket du snakker";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menyer og skjermer. Kan også stilles inn i Systeminnstillinger › Generelt › Språk og område.";
+"Restart now" = "Start på nytt nå";
+"Takes switches to %@ when it restarts." = "Takes bytter til %@ når den starter på nytt.";
 "Languages you write in" = "Språk du skriver på";
 "Last run" = "Siste kjøring";
 "Latest: “%@” → “%@” · %@, %@" = "Siste: “%@” → “%@” · %@, %@";

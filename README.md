@@ -49,7 +49,7 @@ brew install --cask bar-amir/tap/takes
 - **Context and tone.** Add the message you're replying to, as reference only. Each take gets a short note on how it may come across.
 - **English coach.** Optional, for people who write in English as a second language. It spots the mistakes your takes fix, notices the ones you repeat and turns them into short lessons built from your own sentences. Off until you turn it on.
 - **Dictation.** Speak a draft with ⌘D. Speech is recognised on your Mac and never leaves it.
-- **Any language.** Reply in any language, with a "Translate to …" preset for each one you write in. Takes's own menus and screens are translated into 47 languages besides English and follow your Mac's language (System Settings › General › Language & Region).
+- **Any language.** Reply in any language, with a "Translate to …" preset for each one you write in. Takes's own menus and screens are translated into 47 languages besides English. They follow your Mac's language, or pick one for Takes alone in Settings › General.
 - **Keyboard first.** Everything has a shortcut. See the [full reference](docs/usage.md).
 
 ## Install

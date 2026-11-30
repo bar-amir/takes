@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "キーを保存しましたが、確認できませんでした。%@";
 "Key saved. Looking up %@'s models…" = "キーを保存しました。%@のモデルを検索中…";
 "Keyboard Settings" = "キーボード設定";
-"Language" = "言語";
+"App language" = "アプリの言語";
+"Language you speak" = "話す言語";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "メニューと画面。システム設定 › 一般 › 言語と地域 でも設定できます。";
+"Restart now" = "今すぐ再起動";
+"Takes switches to %@ when it restarts." = "Takesは再起動すると%@に切り替わります。";
 "Languages you write in" = "書く言語";
 "Last run" = "前回の実行";
 "Latest: “%@” → “%@” · %@, %@" = "最新: “%@” → “%@” · %@、%@";

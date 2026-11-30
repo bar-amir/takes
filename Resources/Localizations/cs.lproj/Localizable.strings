@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Klíč uložen, ale nezkontrolován. %@";
 "Key saved. Looking up %@'s models…" = "Klíč uložen. Hledám modely %@…";
 "Keyboard Settings" = "Nastavení klávesnice";
-"Language" = "Jazyk";
+"App language" = "Jazyk aplikace";
+"Language you speak" = "Jazyk, kterým mluvíte";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Nabídky a obrazovky. Nastavuje se také v Nastavení systému › Obecné › Jazyk a oblast.";
+"Restart now" = "Restartovat";
+"Takes switches to %@ when it restarts." = "Po restartu se Takes přepne do jazyka %@.";
 "Languages you write in" = "Jazyky, ve kterých píšete";
 "Last run" = "Poslední spuštění";
 "Latest: “%@” → “%@” · %@, %@" = "Naposledy: „%@“ → „%@“ · %@, %@";

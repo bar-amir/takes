@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Nyckeln sparades, men kontrollerades inte. %@";
 "Key saved. Looking up %@'s models…" = "Nyckeln sparad. Hämtar modeller från %@…";
 "Keyboard Settings" = "Tangentbordsinställningar";
-"Language" = "Språk";
+"App language" = "Appens språk";
+"Language you speak" = "Språket du talar";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menyer och skärmar. Kan också ställas in under Systeminställningar › Allmänt › Språk och region.";
+"Restart now" = "Starta om nu";
+"Takes switches to %@ when it restarts." = "Takes byter till %@ när den startas om.";
 "Languages you write in" = "Språk du skriver på";
 "Last run" = "Senaste körningen";
 "Latest: “%@” → “%@” · %@, %@" = "Senast: ”%@” → ”%@” · %@, %@";

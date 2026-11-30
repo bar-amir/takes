@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Avain tallennettu, mutta sitä ei tarkistettu. %@";
 "Key saved. Looking up %@'s models…" = "Avain tallennettu. Haetaan palvelun %@ malleja…";
 "Keyboard Settings" = "Näppäimistöasetukset";
-"Language" = "Kieli";
+"App language" = "Apin kieli";
+"Language you speak" = "Kieli, jota puhut";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Valikot ja näkymät. Voidaan asettaa myös kohdassa Järjestelmäasetukset › Yleiset › Kieli ja alue.";
+"Restart now" = "Käynnistä uudelleen";
+"Takes switches to %@ when it restarts." = "Takes vaihtuu kielelle %@, kun se käynnistyy uudelleen.";
 "Languages you write in" = "Kielet, joilla kirjoitat";
 "Last run" = "Viimeisin ajo";
 "Latest: “%@” → “%@” · %@, %@" = "Viimeisin: “%@” → “%@” · %@, %@";

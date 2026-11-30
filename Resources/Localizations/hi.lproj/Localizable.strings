@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "की सहेजी गई, पर जाँची नहीं गई। %@";
 "Key saved. Looking up %@'s models…" = "की सहेजी गई। %@ के मॉडल ढूँढ रहे हैं…";
 "Keyboard Settings" = "कीबोर्ड सेटिंग्स";
-"Language" = "भाषा";
+"App language" = "ऐप की भाषा";
+"Language you speak" = "जिस भाषा में आप बोलते हैं";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "मेनू और स्क्रीन। सिस्टम सेटिंग्स › सामान्य › भाषा और क्षेत्र में भी सेट होती है।";
+"Restart now" = "अभी रीस्टार्ट करें";
+"Takes switches to %@ when it restarts." = "रीस्टार्ट होने पर Takes %@ में बदल जाएगा।";
 "Languages you write in" = "जिन भाषाओं में आप लिखते हैं";
 "Last run" = "पिछला रन";
 "Latest: “%@” → “%@” · %@, %@" = "नवीनतम: “%@” → “%@” · %@, %@";

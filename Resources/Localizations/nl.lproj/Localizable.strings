@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Sleutel bewaard, maar niet gecontroleerd. %@";
 "Key saved. Looking up %@'s models…" = "Sleutel bewaard. Modellen van %@ opzoeken…";
 "Keyboard Settings" = "Toetsenbordinstellingen";
-"Language" = "Taal";
+"App language" = "Taal van de app";
+"Language you speak" = "Taal die je spreekt";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menu's en schermen. Ook in te stellen via Systeeminstellingen › Algemeen › Taal en regio.";
+"Restart now" = "Start nu opnieuw";
+"Takes switches to %@ when it restarts." = "Takes schakelt over naar %@ zodra het opnieuw start.";
 "Languages you write in" = "Talen waarin je schrijft";
 "Last run" = "Laatste ronde";
 "Latest: “%@” → “%@” · %@, %@" = "Laatste: ‘%@’ → ‘%@’ · %@, %@";
