@@ -1248,6 +1248,7 @@ struct CoachLessonView: View {
                                         // Stacked, so the struck-out words and the tip wrap in full in a narrow column.
                                         VStack(alignment: .leading, spacing: 4) {
                                             CoachFix(wrong: sighting.finding.wrong, right: sighting.finding.right, size: 14, lines: nil)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
                                             if !sighting.finding.why.isEmpty {
                                                 Text(sighting.finding.why).font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText)
                                                     .fixedSize(horizontal: false, vertical: true)
@@ -1285,6 +1286,8 @@ struct CoachLessonView: View {
                                         if index < pattern.contrasts.count - 1 { RowDivider() }
                                     }
                                 }
+                                // Keeps the striped rows inside the group's rounded corners.
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
                             }
                         }
                     }

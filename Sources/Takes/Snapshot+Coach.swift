@@ -58,7 +58,8 @@ extension Snapshot {
         page(tab(.lesson("conditionals")), "coach-4-lesson")
         page(tab(.lesson("gerundInfinitive")), "coach-4b-lesson-new-pattern")
         // Long fixes and tips from the person's drafts, and the narrow contrast table.
-        page(tab(.lesson("prepositions")), "coach-4c-lesson-prepositions")
+        page(tab(.lesson("prepositions")), "coach-4c-lesson-prepositions", height: 1100)
+        page(tab(.lesson("phrasing")), "coach-4d-lesson-phrasing", height: 900)
         // The old 1200 pt window, to check the pages still sit well in a wide one.
         let wide = SettingsState()
         wide.tab = .coach
@@ -119,6 +120,10 @@ extension Snapshot {
             "Slack", why: "\"Depend\" always takes \"on\", whatever follows it.", days: [2, 6])
         add("prepositions", "I'll reply you after the meeting", "I'll reply to you after the meeting", "Notion",
             why: "\"Reply\" needs \"to\" before the person you answer.", days: [3])
+        add("phrasing", "reason to check this again before we send it to the client", "reason to recheck this before it goes to the client",
+            "Slack", why: "Use \"reason to recheck\": it's shorter, and \"before it goes\" sounds more natural than \"before we send it\".", days: [1])
+        add("phrasing", "I'll update as soon as I will know more details about it", "I'll update you once I know more", "Slack",
+            why: "\"Update\" usually takes the person you're updating, and \"once I know\" doesn't need \"will\".", days: [6])
         add("collocations", "I did a mistake", "I made a mistake", "Linear", days: [3, 5, 6, 8, 9, 10, 11, 12])
         data.lessonsRead["conditionals"] = ago(9)
         data.tips = (0..<12).map { CoachTipRecord(date: ago(Double($0) * 2), tip: .init(goal: "Use more phrasal verbs", wrong: "", better: "")) }
