@@ -27,6 +27,10 @@ struct FocusSnapshot {
     /// Only the host is kept, and it's never logged.
     var site: String? = nil
 
+    /// Takes for this box are written in Markdown and pasted back formatted: the draft was read with its
+    /// formatting, or the box is in an app whose pages show lists and styles even from a plain draft (Notion).
+    var writesMarkdown: Bool { formatted != nil || RichText.takesMarkdown(bundleID: app?.bundleIdentifier, site: site) }
+
     /// `method` when "Start with: the selection" found nothing selected. The box itself wasn't read.
     static let noSelection = "no selection"
 
@@ -37,7 +41,7 @@ struct FocusSnapshot {
     /// The same text box once a take has replaced everything in it, so a later paste checks for the take.
     func holding(_ text: String) -> FocusSnapshot {
         // A take written in Markdown is in the box as its plain text.
-        let held = formatted != nil ? Markdown.plain(text) : text
+        let held = writesMarkdown ? Markdown.plain(text) : text
         return FocusSnapshot(app: app, text: held, source: source, caretRect: caretRect, element: element, method: method, editable: editable,
                              site: site)
     }

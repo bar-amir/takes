@@ -250,7 +250,7 @@ enum PresetGallery {
 
     static let notion = Preset(
         id: "gallery.notion", name: String(localized: "Notion page"), colorHex: "#0E6E8C",
-        instruction: "Rewrite my draft as clear writing for a Notion page or doc that others will read later: easy to scan, the main point first, every fact and decision I wrote. Keep my headings, lists, to-dos, bold, code and links.",
+        instruction: "Rewrite my draft as clear writing for a Notion page or doc that others will read later: easy to scan, the main point first, every fact and decision I wrote. Keep my lists, bold, code and links, and use a list where I name several things.",
         dos: ["The main point or decision up top", "Short paragraphs, one idea each", "Lists where I listed things"],
         avoid: ["Headings or sections I didn't have", "Chat phrasing like \"hey\" or \"thanks!\"", "Facts, owners or dates I didn't write"],
         length: .any,
