@@ -89,6 +89,7 @@ enum Snapshot {
         dictation(to: url)
         renderOnboarding(to: url)
         renderPresetOptions(to: url)
+        renderPerTakeInstructions(to: url)
         render(MenuBarPreview(), size: CGSize(width: 360, height: 120), to: url.appendingPathComponent("7-menu-bar.png"))
         print("Wrote snapshots to \(url.path)")
     }

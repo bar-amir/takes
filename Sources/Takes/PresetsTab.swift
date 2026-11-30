@@ -346,6 +346,14 @@ enum PresetImport {
             preset.instruction = String(preset.instruction.prefix(maxInstructionLength))
             notes.append(String(localized: "instruction shortened"))
         }
+        if preset.takeInstructions.count > Preset.takesRange.upperBound {
+            preset.takeInstructions = Array(preset.takeInstructions.prefix(Preset.takesRange.upperBound))
+            notes.append(String(localized: "extra take instructions left out"))
+        }
+        if preset.takeInstructions.contains(where: { $0.count > maxInstructionLength }) {
+            preset.takeInstructions = preset.takeInstructions.map { String($0.prefix(maxInstructionLength)) }
+            notes.append(String(localized: "long take instructions shortened"))
+        }
         let dos = limited(preset.dos)
         if dos.cutRules { notes.append(String(localized: "extra Do rules left out")) }
         if dos.shortened { notes.append(String(localized: "long Do rules shortened")) }
@@ -490,6 +498,8 @@ private struct PresetEditor: View {
                             .padding(.horizontal, 9)
                             .padding(.vertical, 8)
                             .accessibilityLabel("Instruction")
+                        FormDivider()
+                        PerTakeInstructionsSection(preset: $preset).padding(.horizontal, 14).padding(.vertical, 10)
                     }
 
                     FormSection(String(localized: "Do", comment: "Things a preset should do")) {
