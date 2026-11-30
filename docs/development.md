@@ -42,6 +42,12 @@ Copies you build yourself never check for updates.
 
 `build/Takes.app/Contents/MacOS/Takes --snapshot <folder>` renders every screen with sample data to PNGs. It uses starter presets and default settings, reads and writes none of your Takes files, and runs none of the setup checks (no `claude`, no probe of a model server), so it works in a distributed build too. Include the relevant ones in pull requests that change the UI. The images in `site/img` come from it.
 
+## Trying onboarding as a new user
+
+`scripts/reset-to-new-install.sh` quits Takes, moves its files and preferences into a dated backup, and resets its Accessibility, Microphone and Speech Recognition access, so the next launch starts onboarding from the opening screen. `--keychain` also deletes saved API keys and the ChatGPT sign-in (those aren't backed up). `--restore` puts the latest backup back. It leaves Claude Code, local model servers and the login item alone, so to see onboarding on a Mac without Claude Code, use a new macOS user account or a virtual machine.
+
+Test with the notarized `.dmg` from a release, downloaded in a browser, when what you're checking depends on Gatekeeper: only a downloaded copy is quarantined and run from a temporary folder until it's moved to Applications.
+
 ## Translations
 
 The UI is translated into the languages in `Resources/Localizations`, one `<language>.lproj` folder each with `Localizable.strings` and `InfoPlist.strings` (the microphone and speech recognition prompts). `assemble-app.sh` copies them into the app, and macOS picks the language from System Settings › General › Language & Region, including per-app languages. Settings › General › App language writes that same per-app setting (`AppleLanguages` in Takes's own preferences, in `AppLanguage.swift`).
