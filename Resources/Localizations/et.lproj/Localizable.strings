@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Võti salvestatud, kuid pole kontrollitud. %@";
 "Key saved. Looking up %@'s models…" = "Võti salvestatud. Otsitakse teenuse %@ mudeleid…";
 "Keyboard Settings" = "Klaviatuuriseaded";
-"Language" = "Keel";
+"App language" = "Rakenduse keel";
+"Language you speak" = "Keel, mida räägid";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menüüd ja ekraanid. Saab määrata ka: Süsteemiseaded › Üldine › Keel ja regioon.";
+"Restart now" = "Taaskäivita kohe";
+"Takes switches to %@ when it restarts." = "Takes vahetab taaskäivitamisel keeleks %@.";
 "Languages you write in" = "Keeled, milles kirjutate";
 "Last run" = "Viimane käivitus";
 "Latest: “%@” → “%@” · %@, %@" = "Viimane: “%@” → “%@” · %@, %@";

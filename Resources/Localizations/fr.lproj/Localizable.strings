@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Clé enregistrée, mais non vérifiée. %@";
 "Key saved. Looking up %@'s models…" = "Clé enregistrée. Recherche des modèles de %@…";
 "Keyboard Settings" = "Réglages du clavier";
-"Language" = "Langue";
+"App language" = "Langue de l'app";
+"Language you speak" = "Langue que vous parlez";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menus et écrans. Également réglable dans Réglages Système › Général › Langue et région.";
+"Restart now" = "Redémarrer maintenant";
+"Takes switches to %@ when it restarts." = "Takes passera en %@ au redémarrage.";
 "Languages you write in" = "Langues dans lesquelles vous écrivez";
 "Last run" = "Dernière génération";
 "Latest: “%@” → “%@” · %@, %@" = "Dernier : “%@” → “%@” · %@, %@";

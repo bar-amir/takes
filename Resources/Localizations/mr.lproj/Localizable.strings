@@ -435,7 +435,11 @@
 "Key saved, but not checked. %@" = "की सेव्ह केली, पण तपासली नाही. %@";
 "Key saved. Looking up %@'s models…" = "की सेव्ह केली. %@ ची मॉडेल्स शोधत आहे…";
 "Keyboard Settings" = "कीबोर्ड सेटिंग्ज";
-"Language" = "भाषा";
+"App language" = "अ‍ॅपची भाषा";
+"Language you speak" = "तुम्ही बोलता ती भाषा";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "मेनू आणि स्क्रीन. सिस्टम सेटिंग्ज › सामान्य › भाषा आणि प्रदेश येथेही सेट करता येते.";
+"Restart now" = "आता रीस्टार्ट करा";
+"Takes switches to %@ when it restarts." = "रीस्टार्ट झाल्यावर Takes %@ मध्ये बदलेल.";
 "Languages you write in" = "तुम्ही लिहिता त्या भाषा";
 "Last run" = "शेवटचा वापर";
 "Latest: “%@” → “%@” · %@, %@" = "अलीकडील: “%@” → “%@” · %@, %@";

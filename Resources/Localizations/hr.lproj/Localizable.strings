@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Ključ je spremljen, ali nije provjeren. %@";
 "Key saved. Looking up %@'s models…" = "Ključ je spremljen. Tražim modele servisa %@…";
 "Keyboard Settings" = "Postavke tipkovnice";
-"Language" = "Jezik";
+"App language" = "Jezik aplikacije";
+"Language you speak" = "Jezik kojim govorite";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Izbornici i zasloni. Postavlja se i u Postavkama sustava › Općenito › Jezik i regija.";
+"Restart now" = "Ponovno pokreni";
+"Takes switches to %@ when it restarts." = "Takes će prijeći na %@ nakon ponovnog pokretanja.";
 "Languages you write in" = "Jezici na kojima pišete";
 "Last run" = "Zadnje pokretanje";
 "Latest: “%@” → “%@” · %@, %@" = "Zadnje: „%@” → „%@” · %@, %@";

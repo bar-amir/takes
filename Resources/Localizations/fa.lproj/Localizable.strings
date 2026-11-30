@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "کلید ذخیره شد، اما بررسی نشد. %@";
 "Key saved. Looking up %@'s models…" = "کلید ذخیره شد. در حال یافتن مدل‌های %@…";
 "Keyboard Settings" = "تنظیمات صفحه‌کلید";
-"Language" = "زبان";
+"App language" = "زبان برنامه";
+"Language you speak" = "زبانی که با آن صحبت می‌کنید";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "منوها و صفحه‌ها. در تنظیمات سیستم › عمومی › زبان و منطقه هم تنظیم می‌شود.";
+"Restart now" = "اکنون راه‌اندازی مجدد شود";
+"Takes switches to %@ when it restarts." = "‏Takes پس از راه‌اندازی مجدد به %@ تغییر می‌کند.";
 "Languages you write in" = "زبان‌هایی که با آن‌ها می‌نویسید";
 "Last run" = "آخرین اجرا";
 "Latest: “%@” → “%@” · %@, %@" = "آخرین: «%@» → «%@» · %@، %@";

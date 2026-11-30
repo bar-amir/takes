@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "تم حفظ المفتاح، لكن لم يُتحقق منه. %@";
 "Key saved. Looking up %@'s models…" = "تم حفظ المفتاح. جارٍ البحث عن نماذج %@…";
 "Keyboard Settings" = "إعدادات لوحة المفاتيح";
-"Language" = "اللغة";
+"App language" = "لغة التطبيق";
+"Language you speak" = "اللغة التي تتحدث بها";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "القوائم والشاشات. يمكن ضبطها أيضًا في إعدادات النظام › عام › اللغة والمنطقة.";
+"Restart now" = "إعادة التشغيل الآن";
+"Takes switches to %@ when it restarts." = "سيتحوّل Takes إلى %@ عند إعادة تشغيله.";
 "Languages you write in" = "اللغات التي تكتب بها";
 "Last run" = "آخر تشغيل";
 "Latest: “%@” → “%@” · %@, %@" = "الأحدث: “%@” → “%@” · %@، %@";

@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Cheie salvată, dar neverificată. %@";
 "Key saved. Looking up %@'s models…" = "Cheie salvată. Se caută modelele %@…";
 "Keyboard Settings" = "Configurări tastatură";
-"Language" = "Limbă";
+"App language" = "Limba aplicației";
+"Language you speak" = "Limba în care vorbiți";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Meniuri și ecrane. Se setează și în Configurări sistem › General › Limbă și regiune.";
+"Restart now" = "Repornește acum";
+"Takes switches to %@ when it restarts." = "Takes trece la %@ după repornire.";
 "Languages you write in" = "Limbile în care scrieți";
 "Last run" = "Ultima rulare";
 "Latest: “%@” → “%@” · %@, %@" = "Ultima: “%@” → “%@” · %@, %@";

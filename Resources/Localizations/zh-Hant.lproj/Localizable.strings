@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "金鑰已儲存，但尚未檢查。%@";
 "Key saved. Looking up %@'s models…" = "金鑰已儲存。正在查詢 %@ 的模型…";
 "Keyboard Settings" = "鍵盤設定";
-"Language" = "語言";
+"App language" = "App 語言";
+"Language you speak" = "你說的語言";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "選單和畫面。也可在「系統設定 › 一般 › 語言與地區」中設定。";
+"Restart now" = "立即重新啟動";
+"Takes switches to %@ when it restarts." = "Takes 重新啟動後將切換為%@。";
 "Languages you write in" = "你寫作使用的語言";
 "Last run" = "上次執行";
 "Latest: “%@” → “%@” · %@, %@" = "最近：「%@」 → 「%@」 · %@，%@";

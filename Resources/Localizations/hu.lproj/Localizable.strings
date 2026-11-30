@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Kulcs mentve, de nincs ellenőrizve. %@";
 "Key saved. Looking up %@'s models…" = "Kulcs mentve. A(z) %@ modelljeinek lekérése…";
 "Keyboard Settings" = "Billentyűzet-beállítások";
-"Language" = "Nyelv";
+"App language" = "Az app nyelve";
+"Language you speak" = "A nyelv, amelyen beszél";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menük és képernyők. A Rendszerbeállítások › Általános › Nyelv és régió részben is beállítható.";
+"Restart now" = "Újraindítás most";
+"Takes switches to %@ when it restarts." = "A Takes újraindítás után %@ nyelvre vált.";
 "Languages you write in" = "Nyelvek, amelyeken ír";
 "Last run" = "Utolsó futtatás";
 "Latest: “%@” → “%@” · %@, %@" = "Legutóbbi: “%@” → “%@” · %@, %@";

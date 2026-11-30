@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Kunci disimpan, tetapi belum diperiksa. %@";
 "Key saved. Looking up %@'s models…" = "Kunci disimpan. Mencari model %@…";
 "Keyboard Settings" = "Pengaturan Papan Ketik";
-"Language" = "Bahasa";
+"App language" = "Bahasa app";
+"Language you speak" = "Bahasa yang Anda ucapkan";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Menu dan layar. Juga diatur di Pengaturan Sistem › Umum › Bahasa & Wilayah.";
+"Restart now" = "Mulai ulang sekarang";
+"Takes switches to %@ when it restarts." = "Takes beralih ke %@ setelah dimulai ulang.";
 "Languages you write in" = "Bahasa yang Anda gunakan untuk menulis";
 "Last run" = "Proses terakhir";
 "Latest: “%@” → “%@” · %@, %@" = "Terbaru: “%@” → “%@” · %@, %@";
