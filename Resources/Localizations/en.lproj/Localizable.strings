@@ -27,7 +27,7 @@
 /* EnglishCoachViews.swift:625 */
 " · “close the light” → “turn off the light” · 4th time" = " · “close the light” → “turn off the light” · 4th time";
 
-/* Seconds · PanelModel.swift:462, PanelViews.swift:873 */
+/* Seconds · PanelModel.swift:467, PanelViews.swift:882 */
 "%.1f s" = "%.1f s";
 
 /* ChatGPTEngine.swift:182 */
@@ -171,13 +171,13 @@
 /* Diff.swift:195 */
 "%lld changes: %@. Result: %@" = "%lld changes: %@. Result: %@";
 
-/* PanelViews.swift:603 */
+/* PanelViews.swift:612 */
 "%lld examples of your voice" = "%lld examples of your voice";
 
 /* Proofread.swift:25 */
 "%lld fixes" = "%lld fixes";
 
-/* PanelViews.swift:201 */
+/* PanelViews.swift:210 */
 "%lld more presets" = "%lld more presets";
 
 /* PresetsTab.swift:640 */
@@ -201,13 +201,13 @@
 /* EnglishCoachViews.swift:1335 */
 "%lld times in 30 days, in %@ · from the built-in guide and your own drafts" = "%lld times in 30 days, in %@ · from the built-in guide and your own drafts";
 
-/* PanelViews.swift:308, ReplyContext.swift:44 */
+/* PanelViews.swift:317, ReplyContext.swift:44 */
 "%lld words" = "%lld words";
 
-/* PanelViews.swift:1055 */
+/* PanelViews.swift:1071 */
 "%lld words · ⌥ hides changes · ⌘C copies" = "%lld words · ⌥ hides changes · ⌘C copies";
 
-/* PanelViews.swift:1054 */
+/* PanelViews.swift:1070 */
 "%lld words · ⌥ shows changes · ⌘C copies" = "%lld words · ⌥ shows changes · ⌘C copies";
 
 /* ReplyContext.swift:43 */
@@ -228,7 +228,7 @@
 /* Diff.swift:194 */
 "1 change: %@. Result: %@" = "1 change: %@. Result: %@";
 
-/* PanelViews.swift:603 */
+/* PanelViews.swift:612 */
 "1 example of your voice" = "1 example of your voice";
 
 /* Proofread.swift:24 */
@@ -246,7 +246,7 @@
 /* EnglishCoachViews.swift:1334 */
 "1 time in 30 days, in %@ · from the built-in guide and your own drafts" = "1 time in 30 days, in %@ · from the built-in guide and your own drafts";
 
-/* PanelViews.swift:308, ReplyContext.swift:44 */
+/* PanelViews.swift:317, ReplyContext.swift:44 */
 "1 word" = "1 word";
 
 /* ReplyContext.swift:43 */
@@ -351,19 +351,19 @@
 /* Diff.swift:188 */
 "added %@" = "added %@";
 
-/* Key hint: ⌘R writes new takes · PanelViews.swift:815, PanelViews.swift:905 */
+/* Key hint: ⌘R writes new takes · PanelViews.swift:824, PanelViews.swift:918 */
 "again" = "again";
 
 /* EnglishCoach.swift:85 */
 "Agreement" = "Agreement";
 
-/* PanelViews.swift:479 */
+/* PanelViews.swift:488 */
 "All presets" = "All presets";
 
 /* EnglishCoachViews.swift:934 */
 "All presets that write English (%lld)" = "All presets that write English (%lld)";
 
-/* PanelModel.swift:463 */
+/* PanelModel.swift:468 */
 "all takes %@" = "all takes %@";
 
 /* Onboarding.swift:14 */
@@ -471,19 +471,19 @@
 /* ChatGPTEngineViews.swift:94 */
 "Asks the model for a one-word answer, using a little of your plan" = "Asks the model for a one-word answer, using a little of your plan";
 
-/* PanelViews.swift:606 */
+/* PanelViews.swift:615 */
 "auto-picked in %@" = "auto-picked in %@";
 
-/* Things a preset should avoid · PanelViews.swift:580, PresetGalleryView.swift:183, PresetsTab.swift:535 */
+/* Things a preset should avoid · PanelViews.swift:589, PresetGalleryView.swift:183, PresetsTab.swift:535 */
 "Avoid" = "Avoid";
 
 /* EnglishCoachViews.swift:752, OnboardingView.swift:60 */
 "Back" = "Back";
 
-/* Key hint: esc goes back · PanelViews.swift:852, PanelViews.swift:912 */
+/* Key hint: esc goes back · PanelViews.swift:861, PanelViews.swift:928 */
 "back" = "back";
 
-/* PanelViews.swift:373 */
+/* PanelViews.swift:382 */
 "Back to the preset's takes, model and effort" = "Back to the preset's takes, model and effort";
 
 /* ChatGPTEngine.swift:120, ChatGPTEngine.swift:195 */
@@ -543,7 +543,7 @@
 /* Store.swift:207 */
 "Center of the screen" = "Center of the screen";
 
-/* PanelViews.swift:636 */
+/* PanelViews.swift:645 */
 "Change engine…" = "Change engine…";
 
 /* OnboardingView.swift:668 */
@@ -552,7 +552,7 @@
 /* Setup.swift:727 */
 "Change shortcut" = "Change shortcut";
 
-/* PanelViews.swift:354 */
+/* PanelViews.swift:363 */
 "Changed for this run. ⌘K" = "Changed for this run. ⌘K";
 
 /* Diff.swift:186 */
@@ -561,7 +561,7 @@
 /* Diff.swift:186 */
 "changed spacing" = "changed spacing";
 
-/* Key hint: ⌥ shows each take's changes · PanelViews.swift:908 */
+/* Key hint: ⌥ shows each take's changes · PanelViews.swift:921 */
 "changes" = "changes";
 
 /* ChatGPTEngine.swift:168 */
@@ -609,7 +609,10 @@
 /* AppDelegate.swift:267 */
 "Check for Updates…" = "Check for Updates…";
 
-/* Proofread.swift:103 */
+/* Proofread.swift:105 */
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing.";
+
+/* Proofread.swift:107 */
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Paste it as it is, or go back and keep writing." = "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Paste it as it is, or go back and keep writing.";
 
 /* EngineTab.swift:117 */
@@ -627,7 +630,7 @@
 /* GeneralTab.swift:99 */
 "Check…" = "Check…";
 
-/* PanelViews.swift:449 */
+/* PanelViews.swift:458 */
 "choose" = "choose";
 
 /* PresetsTab.swift:29 */
@@ -762,7 +765,7 @@
 /* GeneralTab.swift:48 */
 "Clipboard" = "Clipboard";
 
-/* Key hint: esc closes the note · DictationViews.swift:54, DictationViews.swift:64, PanelViews.swift:46 */
+/* Key hint: esc closes the note · DictationViews.swift:54, DictationViews.swift:64, PanelViews.swift:55 */
 "close" = "close";
 
 /* Setup.swift:561 */
@@ -783,7 +786,7 @@
 /* PresetsTab.swift:592 */
 "Color %@" = "Color %@";
 
-/* PanelViews.swift:321 */
+/* PanelViews.swift:330 */
 "Command D. Speak your draft. Speech is turned into text on this Mac." = "Command D. Speak your draft. Speech is turned into text on this Mac.";
 
 /* ReplyContextView.swift:84 */
@@ -792,7 +795,7 @@
 /* ReplyContextView.swift:136 */
 "Command J. Shift Command V uses the clipboard." = "Command J. Shift Command V uses the clipboard.";
 
-/* PanelViews.swift:356 */
+/* PanelViews.swift:365 */
 "Command K" = "Command K";
 
 /* EnglishCoachViews.swift:104 */
@@ -819,7 +822,7 @@
 /* ChatGPTEngineViews.swift:39, OnboardingModel.swift:381 */
 "Continue with ChatGPT" = "Continue with ChatGPT";
 
-/* PanelViews.swift:252 */
+/* PanelViews.swift:261 */
 "Control 1 to 5: number of takes" = "Control 1 to 5: number of takes";
 
 /* LocalEngineViews.swift:186 */
@@ -828,7 +831,7 @@
 /* ReplyContext.swift:52 */
 "copied just now" = "copied just now";
 
-/* PanelController.swift:391 */
+/* PanelController.swift:335, PanelController.swift:396 */
 "Copied take %lld" = "Copied take %lld";
 
 /* OnboardingView.swift:309 */
@@ -840,8 +843,11 @@
 /* AppDelegate.swift:362 */
 "Copy" = "Copy";
 
-/* Key hint: ⌘C copies the take · PanelViews.swift:910 */
+/* Key hint: ⌘C copies the take · PanelViews.swift:925 */
 "copy" = "copy";
+
+/* PanelViews.swift:898 */
+"Copy original" = "Copy original";
 
 /* SystemShortcuts.swift:17 */
 "Copy picture of screen to the clipboard" = "Copy picture of screen to the clipboard";
@@ -852,7 +858,7 @@
 /* HistoryTab.swift:141 */
 "Copy take" = "Copy take";
 
-/* HistoryTab.swift:142 */
+/* HistoryTab.swift:142, PanelViews.swift:898 */
 "Copy take %lld" = "Copy take %lld";
 
 /* LocalEngineViews.swift:186 */
@@ -867,7 +873,7 @@
 /* InstantMode.swift:92 */
 "Couldn't confirm the text box in %@, so nothing was pasted." = "Couldn't confirm the text box in %@, so nothing was pasted.";
 
-/* PanelController.swift:383 */
+/* PanelController.swift:388 */
 "Couldn't confirm the text box in %@. Take %lld is on the clipboard: press ⌘V" = "Couldn't confirm the text box in %@. Take %lld is on the clipboard: press ⌘V";
 
 /* AppLocation.swift:36 */
@@ -876,7 +882,7 @@
 /* ClaudeCodeEngine.swift:40 */
 "Couldn't find the `claude` command. Install Claude Code, or switch to an API key in Settings › Model." = "Couldn't find the `claude` command. Install Claude Code, or switch to an API key in Settings › Model.";
 
-/* PanelController.swift:381 */
+/* PanelController.swift:386 */
 "Couldn't get back to %@. Take %lld is on the clipboard: press ⌘V" = "Couldn't get back to %@. Take %lld is on the clipboard: press ⌘V";
 
 /* InstantMode.swift:93 */
@@ -921,7 +927,7 @@
 /* PresetsTab.swift:306 */
 "couldn't read %@, which were reset" = "couldn't read %@, which were reset";
 
-/* PanelModel.swift:147 */
+/* PanelModel.swift:152 */
 "Couldn't read the field" = "Couldn't read the field";
 
 /* ToneCheck.swift:145 */
@@ -951,7 +957,7 @@
 /* EngineTab.swift:55 */
 "Defaults for new presets" = "Defaults for new presets";
 
-/* PanelViews.swift:375 */
+/* PanelViews.swift:384 */
 "Defaults…" = "Defaults…";
 
 /* PresetsTab.swift:168 */
@@ -978,7 +984,7 @@
 /* EnglishCoachViews.swift:656 */
 "Details" = "Details";
 
-/* DictationViews.swift:101, DictationViews.swift:106, PanelViews.swift:316, PanelViews.swift:320 */
+/* DictationViews.swift:101, DictationViews.swift:106, PanelViews.swift:325, PanelViews.swift:329 */
 "Dictate" = "Dictate";
 
 /* DictationViews.swift:185 */
@@ -999,7 +1005,7 @@
 /* ToneCheckViews.swift:72 */
 "Dismiss the tone read" = "Dismiss the tone read";
 
-/* Things a preset should do · PanelViews.swift:574, PresetGalleryView.swift:177, PresetsTab.swift:532 */
+/* Things a preset should do · PanelViews.swift:583, PresetGalleryView.swift:177, PresetsTab.swift:532 */
 "Do" = "Do";
 
 /* EnglishCoachViews.swift:227, StatusPopover.swift:222 */
@@ -1053,25 +1059,25 @@
 /* AppDelegate.swift:357, EnglishCoachViews.swift:895 */
 "Edit" = "Edit";
 
-/* PanelViews.swift:813 */
+/* PanelViews.swift:822 */
 "edit" = "edit";
 
-/* PanelViews.swift:675, PanelViews.swift:814 */
+/* PanelViews.swift:684, PanelViews.swift:823 */
 "Edit draft" = "Edit draft";
 
-/* PanelViews.swift:525 */
+/* PanelViews.swift:534 */
 "Edit presets" = "Edit presets";
 
 /* AppDelegate.swift:250 */
 "Edit Presets…" = "Edit Presets…";
 
-/* PanelController.swift:407 */
+/* PanelController.swift:412 */
 "Edit presets…" = "Edit presets…";
 
 /* EnglishCoachViews.swift:1030, EnglishCoachViews.swift:1041 */
 "Edit…" = "Edit…";
 
-/* PanelViews.swift:381, PanelViews.swift:407 */
+/* PanelViews.swift:390, PanelViews.swift:416 */
 "Effort" = "Effort";
 
 /* PresetsTab.swift:353 */
@@ -1107,7 +1113,7 @@
 /* AppDelegate.swift:313 */
 "English Coach: on · 1 lesson ready" = "English Coach: on · 1 lesson ready";
 
-/* PanelController.swift:408 */
+/* PanelController.swift:413 */
 "English coach…" = "English coach…";
 
 /* EnglishCoachViews.swift:1300 */
@@ -1155,7 +1161,7 @@
 /* PresetGallery.swift:277 */
 "Fewer words, nothing lost." = "Fewer words, nothing lost.";
 
-/* PanelViews.swift:442 */
+/* PanelViews.swift:451 */
 "Filter presets…" = "Filter presets…";
 
 /* AppDelegate.swift:225 */
@@ -1179,13 +1185,13 @@
 /* EnglishCoachViews.swift:1054 */
 "First language" = "First language";
 
-/* PanelModel.swift:463 */
+/* PanelModel.swift:468 */
 "first words %@" = "first words %@";
 
 /* EngineTab.swift:68 */
 "First words after %.1f s" = "First words after %.1f s";
 
-/* Proofread.swift:131 */
+/* Proofread.swift:137 */
 "Fix mistakes only and keep my words. Takes open with each fix marked, and say so when there's nothing to fix." = "Fix mistakes only and keep my words. Takes open with each fix marked, and say so when there's nothing to fix.";
 
 /* EnglishCoach.swift:176 */
@@ -1224,13 +1230,13 @@
 /* ReplyContext.swift:51 */
 "from the clipboard" = "from the clipboard";
 
-/* PanelModel.swift:143 */
+/* PanelModel.swift:148 */
 "From the field" = "From the field";
 
 /* EnglishCoachViews.swift:1245 */
 "From your drafts" = "From your drafts";
 
-/* PanelModel.swift:139 */
+/* PanelModel.swift:144 */
 "From your selection" = "From your selection";
 
 /* PresetGalleryView.swift:93 */
@@ -1284,7 +1290,7 @@
 /* EnglishCoachViews.swift:93 */
 "Hide" = "Hide";
 
-/* Key hint: holding ⌥ shows each take without its changes marked · PanelViews.swift:907 */
+/* Key hint: holding ⌥ shows each take without its changes marked · PanelViews.swift:920 */
 "hide changes" = "hide changes";
 
 /* EnglishCoachViews.swift:656 */
@@ -1308,7 +1314,7 @@
 /* HistoryTab.swift:34 */
 "History is off." = "History is off.";
 
-/* PanelController.swift:409 */
+/* PanelController.swift:414 */
 "History…" = "History…";
 
 /* GeneralTab.swift:24, Setup.swift:721 */
@@ -1377,10 +1383,10 @@
 /* PresetsTab.swift:374 */
 "instruction shortened" = "instruction shortened";
 
-/* PanelViews.swift:977 */
+/* PanelViews.swift:993 */
 "Instruction: %@" = "Instruction: %@";
 
-/* PanelViews.swift:37 */
+/* PanelViews.swift:45 */
 "Into %@" = "Into %@";
 
 /* ClaudeCodeEngine.swift:236 */
@@ -1536,10 +1542,10 @@
 /* HotKeyChoice.swift:83, HotKeyChoice.swift:84 */
 "macOS: %@" = "macOS: %@";
 
-/* PanelViews.swift:389 */
+/* PanelViews.swift:398 */
 "Manage" = "Manage";
 
-/* PanelViews.swift:391 */
+/* PanelViews.swift:400 */
 "Manage ChatGPT plan usage" = "Manage ChatGPT plan usage";
 
 /* ChatGPTEngineViews.swift:123, Engine.swift:87 */
@@ -1572,16 +1578,16 @@
 /* DictationViews.swift:72 */
 "Microphone access is off. Turn on Takes in Privacy & Security › Microphone, then press ⌘D." = "Microphone access is off. Turn on Takes in Privacy & Security › Microphone, then press ⌘D.";
 
-/* Proofread.swift:130 */
+/* Proofread.swift:136 */
 "Minimal edits" = "Minimal edits";
 
 /* SystemShortcuts.swift:12 */
 "Mission Control" = "Mission Control";
 
-/* AppDelegate.swift:288, ChatGPTEngineViews.swift:87, LocalEngineViews.swift:119, PanelViews.swift:379, PanelViews.swift:406, ProviderEngineViews.swift:119, ProviderEngineViews.swift:318, SettingsWindow.swift:22 */
+/* AppDelegate.swift:288, ChatGPTEngineViews.swift:87, LocalEngineViews.swift:119, PanelViews.swift:388, PanelViews.swift:415, ProviderEngineViews.swift:119, ProviderEngineViews.swift:318, SettingsWindow.swift:22 */
 "Model" = "Model";
 
-/* PanelController.swift:408 */
+/* PanelController.swift:413 */
 "Model and defaults…" = "Model and defaults…";
 
 /* ProviderEngineViews.swift:143, ProviderEngineViews.swift:144, ProviderEngineViews.swift:331, ProviderEngineViews.swift:332 */
@@ -1605,13 +1611,13 @@
 /* PresetGallery.swift:178 */
 "More direct" = "More direct";
 
-/* PanelViews.swift:835 */
+/* PanelViews.swift:844 */
 "More like take %lld" = "More like take %lld";
 
 /* PresetsTab.swift:88 */
 "More preset actions" = "More preset actions";
 
-/* Key hint: arrows move between takes · PanelViews.swift:901 */
+/* Key hint: arrows move between takes · PanelViews.swift:914 */
 "move" = "move";
 
 /* PresetsTab.swift:132 */
@@ -1650,7 +1656,7 @@
 /* PresetsTab.swift:131 */
 "Move up" = "Move up";
 
-/* PanelViews.swift:447, PresetGalleryView.swift:54 */
+/* PanelViews.swift:456, PresetGalleryView.swift:54 */
 "move ·" = "move ·";
 
 /* GeneralTab.swift:62 */
@@ -1674,7 +1680,7 @@
 /* EnglishCoachViews.swift:505 */
 "Never more than one nudge per paste" = "Never more than one nudge per paste";
 
-/* PanelViews.swift:519, PresetsTab.swift:67, PresetsTab.swift:68, Store.swift:741 */
+/* PanelViews.swift:528, PresetsTab.swift:67, PresetsTab.swift:68, Store.swift:741 */
 "New preset" = "New preset";
 
 /* Store.swift:203 */
@@ -1704,7 +1710,7 @@
 /* Diff.swift:182 */
 "No changes. %@" = "No changes. %@";
 
-/* PanelViews.swift:428 */
+/* PanelViews.swift:437 */
 "No draft yet" = "No draft yet";
 
 /* EnglishCoachViews.swift:1294 */
@@ -1734,7 +1740,7 @@
 /* DictationViews.swift:81 */
 "No on-device speech for %@ yet. Add it in Keyboard › Dictation, or pick another language in Settings." = "No on-device speech for %@ yet. Add it in Keyboard › Dictation, or pick another language in Settings.";
 
-/* PanelViews.swift:484 */
+/* PanelViews.swift:493 */
 "No preset matches “%@”." = "No preset matches “%@”.";
 
 /* PresetsTab.swift:406 */
@@ -1751,6 +1757,9 @@
 
 /* EngineTab.swift:75 */
 "No server of ours, no tracking; logs never contain your text." = "No server of ours, no tracking; logs never contain your text.";
+
+/* PanelModel.swift:142 */
+"No text box. Takes are copied" = "No text box. Takes are copied";
 
 /* StatusPopover.swift:134 */
 "No window needed." = "No window needed.";
@@ -1809,7 +1818,7 @@
 /* InstantMode.swift:89 */
 "Nothing was pasted. %@" = "Nothing was pasted. %@";
 
-/* PanelModel.swift:142 */
+/* PanelModel.swift:147 */
 "Nothing was selected" = "Nothing was selected";
 
 /* EnglishCoachViews.swift:990 */
@@ -1965,16 +1974,16 @@
 /* PresetGalleryView.swift:234 */
 "Opens the preset gallery in Settings" = "Opens the preset gallery in Settings";
 
-/* PanelViews.swift:184, PanelViews.swift:202 */
+/* PanelViews.swift:193, PanelViews.swift:211 */
 "Opens the preset list. Tab." = "Opens the preset list. Tab.";
 
-/* Key hint: the preset's own hotkey opens Takes on it · PanelViews.swift:290 */
+/* Key hint: the preset's own hotkey opens Takes on it · PanelViews.swift:299 */
 "opens this preset" = "opens this preset";
 
-/* PanelViews.swift:631 */
+/* PanelViews.swift:640 */
 "Opens your account's usage page in the browser" = "Opens your account's usage page in the browser";
 
-/* PanelViews.swift:392 */
+/* PanelViews.swift:401 */
 "Opens your ChatGPT usage settings in the browser" = "Opens your ChatGPT usage settings in the browser";
 
 /* EngineTab.swift:77 */
@@ -1983,7 +1992,7 @@
 /* PerTakeInstructions.swift:73 */
 "Optional" = "Optional";
 
-/* Key hint: ⌘K opens the run options · PanelViews.swift:246 */
+/* Key hint: ⌘K opens the run options · PanelViews.swift:255 */
 "options" = "options";
 
 /* PresetsTab.swift:644 */
@@ -2013,10 +2022,10 @@
 /* ReplyContextView.swift:93 */
 "Paste or type the message you're answering. It's sent as context, never rewritten." = "Paste or type the message you're answering. It's sent as context, never rewritten.";
 
-/* PanelViews.swift:888 */
+/* PanelViews.swift:900 */
 "Paste original" = "Paste original";
 
-/* PanelViews.swift:888 */
+/* PanelViews.swift:900 */
 "Paste take %lld" = "Paste take %lld";
 
 /* APIEngine.swift:167 */
@@ -2037,10 +2046,10 @@
 /* InstantModeViews.swift:98 */
 "Pasted" = "Pasted";
 
-/* PanelController.swift:353 */
+/* PanelController.swift:358 */
 "Pasted take %lld" = "Pasted take %lld";
 
-/* PanelController.swift:352 */
+/* PanelController.swift:357 */
 "Pasted take %lld · your clipboard is back" = "Pasted take %lld · your clipboard is back";
 
 /* EnglishCoachViews.swift:622 */
@@ -2106,16 +2115,16 @@
 /* PresetGalleryView.swift:202 */
 "Picked automatically in %@." = "Picked automatically in %@.";
 
-/* PanelViews.swift:475 */
+/* PanelViews.swift:484 */
 "Picked for %@" = "Picked for %@";
 
-/* PanelViews.swift:182 */
+/* PanelViews.swift:191 */
 "Picked for %@. Tab shows every preset." = "Picked for %@. Tab shows every preset.";
 
 /* PresetGallery.swift:281 */
 "Plain words for people outside your field." = "Plain words for people outside your field.";
 
-/* Run options: the ChatGPT plan in use · PanelViews.swift:387, PanelViews.swift:407 */
+/* Run options: the ChatGPT plan in use · PanelViews.swift:396, PanelViews.swift:416 */
 "Plan" = "Plan";
 
 /* ChatGPTEngine.swift:510, ChatGPTEngineViews.swift:12 */
@@ -2130,10 +2139,10 @@
 /* ChatGPTEngineViews.swift:14 */
 "Plus or Pro" = "Plus or Pro";
 
-/* PanelViews.swift:601 */
+/* PanelViews.swift:610 */
 "Plus your %lld voice rules" = "Plus your %lld voice rules";
 
-/* PanelViews.swift:601 */
+/* PanelViews.swift:610 */
 "Plus your 1 voice rule" = "Plus your 1 voice rule";
 
 /* PresetGallery.swift:279 */
@@ -2163,19 +2172,19 @@
 /* PresetGalleryView.swift:246, PresetGalleryView.swift:31 */
 "Preset gallery" = "Preset gallery";
 
-/* PanelViews.swift:183 */
+/* PanelViews.swift:192 */
 "Preset: %@" = "Preset: %@";
 
 /* AppDelegate.swift:238, AppDelegate.swift:239, SettingsWindow.swift:19 */
 "Presets" = "Presets";
 
-/* Key hint: Tab opens the preset list · PanelViews.swift:245 */
+/* Key hint: Tab opens the preset list · PanelViews.swift:254 */
 "presets" = "presets";
 
 /* WritingTab.swift:58 */
 "Presets can reply in any of these, and Browse presets offers a translate preset for each." = "Presets can reply in any of these, and Browse presets offers a translate preset for each.";
 
-/* PanelViews.swift:292 */
+/* PanelViews.swift:301 */
 "Press %@ in any app to start on “%@”." = "Press %@ in any app to start on “%@”.";
 
 /* OnboardingView.swift:736 */
@@ -2259,10 +2268,10 @@
 /* ReplyContextView.swift:114 */
 "Reference only" = "Reference only";
 
-/* PanelViews.swift:831 */
+/* PanelViews.swift:840 */
 "Refine take %lld: warmer, drop the second ask, add a thanks…" = "Refine take %lld: warmer, drop the second ask, add a thanks…";
 
-/* PanelViews.swift:817 */
+/* PanelViews.swift:826 */
 "Regenerate" = "Regenerate";
 
 /* EnglishCoach.swift:111 */
@@ -2322,7 +2331,7 @@
 /* StatusPopover.swift:234 */
 "Report…" = "Report…";
 
-/* PanelViews.swift:372 */
+/* PanelViews.swift:381 */
 "Reset" = "Reset";
 
 /* AppLanguage.swift:109 */
@@ -2349,13 +2358,13 @@
 /* HistoryTab.swift:56 */
 "Run log" = "Run log";
 
-/* PanelViews.swift:248, PanelViews.swift:401 */
+/* PanelViews.swift:257, PanelViews.swift:410 */
 "Run options" = "Run options";
 
-/* PanelViews.swift:355 */
+/* PanelViews.swift:364 */
 "Run options: %@" = "Run options: %@";
 
-/* PanelViews.swift:355 */
+/* PanelViews.swift:364 */
 "Run options: %@, changed for this run" = "Run options: %@, changed for this run";
 
 /* PresetsTab.swift:750 */
@@ -2460,13 +2469,13 @@
 /* ClaudeInstaller.swift:24 */
 "Setting up Claude Code…" = "Setting up Claude Code…";
 
-/* EnglishCoachViews.swift:1024, PanelViews.swift:45 */
+/* EnglishCoachViews.swift:1024, PanelViews.swift:54 */
 "Settings" = "Settings";
 
-/* PanelViews.swift:44 */
+/* PanelViews.swift:53 */
 "Settings (⌘,)" = "Settings (⌘,)";
 
-/* PanelViews.swift:376 */
+/* PanelViews.swift:385 */
 "Settings for new presets" = "Settings for new presets";
 
 /* AppDelegate.swift:262, AppDelegate.swift:350, StatusPopover.swift:159 */
@@ -2529,7 +2538,7 @@
 /* ChatGPTAuth.swift:585, ChatGPTAuth.swift:636 */
 "Sign in to ChatGPT in Settings › Model." = "Sign in to ChatGPT in Settings › Model.";
 
-/* PanelViews.swift:670, Setup.swift:408 */
+/* PanelViews.swift:679, Setup.swift:408 */
 "Sign in to Claude" = "Sign in to Claude";
 
 /* Setup.swift:689 */
@@ -2709,22 +2718,22 @@
 /* GeneralTab.swift:56 */
 "System" = "System";
 
-/* PanelViews.swift:182 */
+/* PanelViews.swift:191 */
 "Tab shows every preset." = "Tab shows every preset.";
 
 /* PerTakeInstructions.swift:51 */
 "Take %@" = "Take %@";
 
-/* HistoryTab.swift:126, PanelViews.swift:1048, PresetsTab.swift:757 */
+/* HistoryTab.swift:126, PanelViews.swift:1064, PresetsTab.swift:757 */
 "TAKE %lld" = "TAKE %lld";
 
-/* PanelViews.swift:1048 */
+/* PanelViews.swift:1064 */
 "TAKE %lld · CHANGES" = "TAKE %lld · CHANGES";
 
-/* PanelViews.swift:1046 */
+/* PanelViews.swift:1062 */
 "TAKE %lld · CUT SHORT" = "TAKE %lld · CUT SHORT";
 
-/* PanelViews.swift:1047 */
+/* PanelViews.swift:1063 */
 "TAKE %lld · WRITING" = "TAKE %lld · WRITING";
 
 /* The hotkey is already used by something else · OnboardingView.swift:670 */
@@ -2733,10 +2742,10 @@
 /* Setup.swift:722 */
 "Taken: %@" = "Taken: %@";
 
-/* Run options: number of takes · EngineTab.swift:56, PanelViews.swift:366, PanelViews.swift:406 */
+/* Run options: number of takes · EngineTab.swift:56, PanelViews.swift:375, PanelViews.swift:415 */
 "Takes" = "Takes";
 
-/* Key hint: ⌃1–5 sets the number of takes · PanelViews.swift:250 */
+/* Key hint: ⌃1–5 sets the number of takes · PanelViews.swift:259 */
 "takes" = "takes";
 
 /* OnboardingView.swift:290 */
@@ -2787,7 +2796,7 @@
 /* EngineTab.swift:206 */
 "Takes deletes it from your keychain. You'll need to paste it again to write with it." = "Takes deletes it from your keychain. You'll need to paste it again to write with it.";
 
-/* PanelModel.swift:146 */
+/* PanelModel.swift:151 */
 "Takes doesn't read password fields" = "Takes doesn't read password fields";
 
 /* ClaudeInstaller.swift:52 */
@@ -2895,7 +2904,7 @@
 /* EngineTab.swift:56, PresetsTab.swift:542 */
 "Takes · Model · Effort" = "Takes · Model · Effort";
 
-/* PanelViews.swift:354 */
+/* PanelViews.swift:363 */
 "Takes, model and effort, from the preset. ⌘K" = "Takes, model and effort, from the preset. ⌘K";
 
 /* Setup.swift:417 */
@@ -2961,7 +2970,7 @@
 /* ClaudeInstaller.swift:131 */
 "The download took too long, so Takes stopped it. Check your internet connection, then try again." = "The download took too long, so Takes stopped it. Check your internet connection, then try again.";
 
-/* PanelModel.swift:143 */
+/* PanelModel.swift:148 */
 "The field was empty" = "The field was empty";
 
 /* PanelModel.swift:129 */
@@ -2991,7 +3000,7 @@
 /* InstantMode.swift:90 */
 "The model sent back an empty take. Nothing was pasted." = "The model sent back an empty take. Nothing was pasted.";
 
-/* PanelViews.swift:1007 */
+/* PanelViews.swift:1023 */
 "The model stopped before the end, so this take can't be pasted." = "The model stopped before the end, so this take can't be pasted.";
 
 /* LocalEngineViews.swift:240 */
@@ -3027,7 +3036,7 @@
 /* InstantMode.swift:33 */
 "The text box in %@ has too much text to rewrite at once. Select the part you want and try again." = "The text box in %@ has too much text to rewrite at once. Select the part you want and try again.";
 
-/* PanelModel.swift:145 */
+/* PanelModel.swift:150 */
 "The text is too long. Select part of it first" = "The text is too long. Select part of it first";
 
 /* ClaudeInstaller.swift:145 */
@@ -3063,7 +3072,7 @@
 /* EngineTab.swift:128, OnboardingView.swift:537 */
 "This takes about a minute. Then Terminal opens so you can sign in." = "This takes about a minute. Then Terminal opens so you can sign in.";
 
-/* PanelController.swift:384 */
+/* PanelController.swift:389 */
 "This text can't be edited. Take %lld is on the clipboard: press ⌘V" = "This text can't be edited. Take %lld is on the clipboard: press ⌘V";
 
 /* ClaudeCodeEngine.swift:315 */
@@ -3086,6 +3095,9 @@
 
 /* OnboardingView.swift:153 */
 "to do" = "to do";
+
+/* PanelViews.swift:41 */
+"To the clipboard" = "To the clipboard";
 
 /* EnglishCoachViews.swift:1061 */
 "Tokens this month" = "Tokens this month";
@@ -3117,7 +3129,7 @@
 /* PresetGallery.swift:266 */
 "Translate to %@" = "Translate to %@";
 
-/* ChatGPTEngineViews.swift:64, PanelViews.swift:632, PanelViews.swift:634, PanelViews.swift:671, PanelViews.swift:673 */
+/* ChatGPTEngineViews.swift:64, PanelViews.swift:641, PanelViews.swift:643, PanelViews.swift:680, PanelViews.swift:682 */
 "Try again" = "Try again";
 
 /* Engine.swift:97 */
@@ -3321,10 +3333,10 @@
 /* ChatGPTEngineViews.swift:114, LocalEngineViews.swift:149, ProviderEngineViews.swift:180 */
 "Works. Answered in %.1f s." = "Works. Answered in %.1f s.";
 
-/* PanelViews.swift:232 */
+/* PanelViews.swift:241 */
 "Write %lld takes" = "Write %lld takes";
 
-/* PanelViews.swift:232 */
+/* PanelViews.swift:241 */
 "Write 1 take" = "Write 1 take";
 
 /* EnglishCoachViews.swift:991 */
@@ -3345,16 +3357,16 @@
 /* Key hint: ↵ writes the takes · DictationViews.swift:30 */
 "write takes" = "write takes";
 
-/* PanelViews.swift:124 */
+/* PanelViews.swift:133 */
 "Write what you want to say…" = "Write what you want to say…";
 
-/* Key hint: the preset's own hotkey writes and pastes right away · PanelViews.swift:289 */
+/* Key hint: the preset's own hotkey writes and pastes right away · PanelViews.swift:298 */
 "writes with this preset" = "writes with this preset";
 
 /* SettingsWindow.swift:20 */
 "Writing" = "Writing";
 
-/* PanelController.swift:407 */
+/* PanelController.swift:412 */
 "Writing rules…" = "Writing rules…";
 
 /* InstantModeViews.swift:34 */
@@ -3366,7 +3378,7 @@
 /* PresetsTab.swift:750 */
 "Writing…" = "Writing…";
 
-/* PanelViews.swift:874 */
+/* PanelViews.swift:883 */
 "Writing… %.1f s" = "Writing… %.1f s";
 
 /* PresetGalleryView.swift:205 */
@@ -3420,7 +3432,7 @@
 /* APIEngine.swift:143 */
 "Your Anthropic key hit its rate limit. %@" = "Your Anthropic key hit its rate limit. %@";
 
-/* EngineTab.swift:34, OnboardingView.swift:451, PanelViews.swift:388 */
+/* EngineTab.swift:34, OnboardingView.swift:451, PanelViews.swift:397 */
 "Your ChatGPT plan" = "Your ChatGPT plan";
 
 /* ChatGPTEngine.swift:150 */

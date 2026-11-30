@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "輸入網站位址，例如 mail.google.com。";
 "Notion page" = "Notion 頁面";
 "Clear, scannable writing for a page." = "為頁面寫的清晰、易於瀏覽的文字。";
+"Copy original" = "拷貝原文";
+"No text box. Takes are copied" = "沒有文字框。版本會被拷貝";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "已檢查拼字、語法、標點和大小寫，並保留了你的縮寫。可以直接拷貝，也可以返回繼續寫。";
+"To the clipboard" = "到剪貼板";

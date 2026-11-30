@@ -76,6 +76,7 @@ Takes only ever reads a real text box (text area, text field, search or combo bo
 
 - **Password fields** (`AXSecureTextField`) are never read, copied from or selected in. The panel says "Takes doesn't read password fields".
 - **Long text.** A text box over 10,000 characters is never prefilled. When it reports its text or length through accessibility it is never selected with ⌘A either; one that can't be read that way is copied first (⌘A ⌘C), found too long and discarded, and the selection is undone. The panel says "The text is too long. Select part of it first", and "Write and paste right away" shows a message instead of writing. A selection reported through accessibility has no length limit.
+- **No text box.** When the keyboard is in something that takes no text (a list, a window, a page with nothing focused) or Takes itself is in front, the panel still opens, empty, so you can write the draft in it. The line under the draft says "No text box. Takes are copied", and choosing a take copies it instead of pasting, with no keys sent. An app that can't say what has the keyboard isn't counted as having no text box: it keeps the paste at the caret.
 - **An app that stops answering.** Every question to an app has a 0.5 s timeout, and finding the focused box and reading it get 1.5 s each, so a hung app costs a summon about 2 seconds at most. Keys (⌘A ⌘C) go only to an app that's still answering.
 
 ### Pasting

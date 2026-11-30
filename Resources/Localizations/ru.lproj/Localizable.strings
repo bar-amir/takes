@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Введите адрес сайта, например mail.google.com.";
 "Notion page" = "Страница в Notion";
 "Clear, scannable writing for a page." = "Ясный текст для страницы, который легко просмотреть.";
+"Copy original" = "Скопировать оригинал";
+"No text box. Takes are copied" = "Нет текстового поля. Варианты копируются";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Проверены орфография, грамматика, пунктуация и заглавные буквы, ваши сокращения сохранены. Скопируйте как есть или вернитесь к тексту.";
+"To the clipboard" = "В буфер обмена";

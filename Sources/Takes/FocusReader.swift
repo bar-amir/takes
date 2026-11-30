@@ -17,8 +17,8 @@ struct FocusSnapshot {
     var element: AXUIElement? = nil
     /// How the text was read, for the focus log.
     var method = ""
-    /// False when the text is known to take no typing (a selection on a web page). A take can't be pasted there,
-    /// so it's left on the clipboard instead.
+    /// False when the text is known to take no typing (a selection on a web page), or when nothing that takes text
+    /// has the keyboard (`noTextBox`). A take can't be pasted there, so it's copied instead.
     var editable = true
     /// The draft with its formatting, as Markdown, when the app's own copy of it had any (`FormattedDraft`). Takes
     /// written from it are Markdown too, and are pasted back formatted.
@@ -29,6 +29,10 @@ struct FocusSnapshot {
 
     /// `method` when "Start with: the selection" found nothing selected. The box itself wasn't read.
     static let noSelection = "no selection"
+
+    /// Nothing that takes text had the keyboard: the draft is written in the panel, and the take is copied.
+    /// An app that can't say what has the keyboard isn't counted: its text box may be there, unseen.
+    var noTextBox: Bool { source == .none && !editable }
 
     /// The same text box once a take has replaced everything in it, so a later paste checks for the take.
     func holding(_ text: String) -> FocusSnapshot {
@@ -49,8 +53,9 @@ enum FocusReader {
     static func snapshot(prefill: Prefill, allowCopy: Bool = true) -> FocusSnapshot {
         let app = NSWorkspace.shared.frontmostApplication
         guard let app, isTrusted(prompt: false), app.bundleIdentifier != Bundle.main.bundleIdentifier else {
+            // Nothing to paste into (Takes itself in front, or no app): the draft is written in the panel and the take copied.
             let snapshot = FocusSnapshot(app: app, text: "", source: .none, caretRect: nil,
-                                         method: isTrusted(prompt: false) ? "no app" : "no Accessibility access")
+                                         method: isTrusted(prompt: false) ? "no app" : "no Accessibility access", editable: false)
             FocusLog.append(snapshot, role: "-")
             return snapshot
         }
@@ -144,7 +149,7 @@ enum FocusReader {
         // Only real text boxes are ever read or copied from, never a page or a document around them.
         let textBox = Self.textRoles.contains(role)
         if prefill == .empty {
-            return result("", editable ? .field : .none, caret, "prefill off")
+            return result("", editable ? .field : .none, caret, "prefill off", editable: editable)
         }
 
         /// Adds the draft's formatting, from the app's own copy, in an app whose text boxes hold it. A one-line
@@ -169,11 +174,13 @@ enum FocusReader {
             switch textBox && keysAllowed() ? copyFromApp(selectAll: false, element: element) : .nothing {
             case .text(let copied): return result(copied, .selection, caret, "copy selection")
             case .tooLong: return result("", .tooLong, caret, "too long (copy selection)")
-            case .nothing: return result("", editable ? .field : .none, caret, FocusSnapshot.noSelection)
+            case .nothing: return result("", editable ? .field : .none, caret, FocusSnapshot.noSelection, editable: editable)
             }
         }
 
-        guard textBox || editable else { return result("", .none, caret, "not a text field") }
+        // Not a text box (a list, a window, a web page with nothing focused): the panel still opens to write in,
+        // and the take is copied, since a paste there would type into whatever is under the keyboard.
+        guard textBox || editable else { return result("", .none, caret, "not a text field", editable: false) }
         switch afterRead(readText(element), textBox: textBox) {
         case .use(let text, let method):
             return withFormatting(result(text, .field, caret, method))

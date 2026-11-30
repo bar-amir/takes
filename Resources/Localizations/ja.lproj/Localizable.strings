@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "サイトのアドレスを入力します（例：mail.google.com）。";
 "Notion page" = "Notion ページ";
 "Clear, scannable writing for a page." = "ページ向けの、明快で拾い読みしやすい文章。";
+"Copy original" = "元の文をコピー";
+"No text box. Takes are copied" = "テキスト欄がありません。案はコピーされます";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "スペル、文法、句読点、大文字を確認し、略語はそのまま残しました。このままコピーするか、戻って書き続けてください。";
+"To the clipboard" = "クリップボードへ";

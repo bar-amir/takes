@@ -132,8 +132,24 @@ extension Snapshot {
             model.previewAppURL = AppGlyph.url(forBundleID: "com.tinyspeck.slackmacgap")
             return model
         }
+        // Opened with no text box in use: the draft is written in the panel, and the takes are copied.
+        func noTextBox() -> PanelModel {
+            let model = PanelModel()
+            model.reset(focus: FocusSnapshot(app: nil, text: "", source: .none, caretRect: nil, method: "not a text field", editable: false),
+                        presetID: store.presets.first?.id)
+            model.previewAppName = "Finder"
+            model.previewAppURL = AppGlyph.url(forBundleID: "com.apple.finder")
+            return model
+        }
         let unreadBoxes = [("1b-compose-too-long", unread(.tooLong)), ("1c-compose-password", unread(.secure)),
-                           ("1d-compose-nothing-selected", unread(.field, method: FocusSnapshot.noSelection))]
+                           ("1d-compose-nothing-selected", unread(.field, method: FocusSnapshot.noSelection)),
+                           ("1e-compose-no-text-box", noTextBox())]
+        let copied = noTextBox()
+        copied.draft = draft
+        copied.screen = .takes
+        copied.sourceDraft = draft
+        copied.takes = takes
+        copied.timing = "first words 1.6 s · all takes 3.9 s"
 
         for (dark, suffix) in [(false, "light"), (true, "dark")] {
             func write<V: View>(_ view: V, _ size: CGSize, _ name: String) {
@@ -148,7 +164,8 @@ extension Snapshot {
             for (name, model) in unreadBoxes { write(PanelRootView(model: model), compose720, name) }
             for (name, model) in [("4-takes-coach-collapsed", collapsed), ("5-takes-coach-expanded", expanded),
                                   ("6-takes-coach-checking", checking), ("7-takes-changes-option-held", changes),
-                                  ("8-takes-coach-invitation", invited), ("8b-takes-per-take-instructions", perTake)] + limits + ends {
+                                  ("8-takes-coach-invitation", invited), ("8b-takes-per-take-instructions", perTake),
+                                  ("8c-takes-no-text-box", copied)] + limits + ends {
                 write(PanelRootView(model: model), CGSize(width: 1060, height: fittedHeight(model)), name)
             }
             write(toast.padding(20).frame(width: 820, height: 140).background(Color(hex: dark ? "#3A3A3F" : "#E9E7E1")),

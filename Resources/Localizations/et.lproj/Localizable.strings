@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Sisesta saidi aadress, näiteks mail.google.com.";
 "Notion page" = "Notioni leht";
 "Clear, scannable writing for a page." = "Selge ja kergesti silmitsetav tekst lehele.";
+"Copy original" = "Kopeeri originaal";
+"No text box. Takes are copied" = "Tekstivälja pole. Variandid kopeeritakse";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Õigekiri, grammatika, kirjavahemärgid ja suurtähed on kontrollitud, teie lühendid jäid alles. Kopeerige see nii või minge tagasi ja kirjutage edasi.";
+"To the clipboard" = "Lõikelauale";
