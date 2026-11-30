@@ -31,7 +31,10 @@ Copies you build yourself never check for updates.
 | Presets, gallery and options | `Store.swift`, `PresetsTab.swift`, `PresetGallery*.swift`, `PresetOptions.swift` |
 | Features | `Proofread.swift`, `PerTakeInstructions.swift`, `Diff.swift`, `InstantMode*.swift`, `ReplyContext*.swift`, `ToneCheck*.swift`, `Dictation*.swift` |
 | Setup and onboarding | `Setup.swift`, `Onboarding*.swift`, `SystemShortcuts.swift` |
-| Settings | `SettingsWindow.swift` (window, toolbar tabs), `SettingsForm.swift` (grouped form parts), `GeneralTab.swift`, `PresetsTab.swift`, `WritingTab.swift`, `EngineTab.swift` (Model), `HistoryTab.swift`, `LocalEngineViews.swift`, `ProviderEngineViews.swift`, `ChatGPTEngineViews.swift` |
+| Opening screen and installing Claude Code | `OpeningScreen.swift`, `ClaudeInstaller.swift` |
+| English coach | `EnglishCoach.swift`, `EnglishCoachViews.swift`, `CoachInvitation.swift` |
+| Menu bar, About, updates and crash reports | `AppDelegate.swift`, `StatusPopover.swift`, `MenuBarPin.swift`, `AboutWindow.swift`, `Updater.swift`, `CrashReports.swift`, `ReportProblem.swift`, `AppLocation.swift` (moving to Applications), `LaunchAtLogin.swift` |
+| Settings | `SettingsWindow.swift` (window, toolbar tabs), `SettingsForm.swift` (grouped form parts), `GeneralTab.swift`, `PresetsTab.swift`, `WritingTab.swift`, `EnglishCoachViews.swift` (Coach), `EngineTab.swift` (Model), `HistoryTab.swift`, `LocalEngineViews.swift`, `ProviderEngineViews.swift`, `ChatGPTEngineViews.swift` |
 | Screenshots | `Snapshot*.swift` |
 | Speed tests | `Bench.swift`, `ToneBench.swift`, `RunLog.swift` |
 
