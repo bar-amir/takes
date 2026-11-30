@@ -1145,3 +1145,12 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "εκδοχές";
+"Prompt for AI" = "Prompt για ΤΝ";
+"Casual message" = "Χαλαρό μήνυμα";
+"Work chat" = "Συνομιλία εργασίας";
+"A rough ask into a clear prompt." = "Ένα πρόχειρο αίτημα σε σαφές prompt.";
+"Short and warm, the way you text." = "Σύντομο και ζεστό, όπως γράφετε μηνύματα.";
+"Add" = "Προσθήκη";
+"Website…" = "Ιστότοπος…";
+"Pick this preset on a website" = "Επιλογή αυτού του προτύπου σε ιστότοπο";
+"Type the site's address, like mail.google.com." = "Πληκτρολογήστε τη διεύθυνση, π.χ. mail.google.com.";

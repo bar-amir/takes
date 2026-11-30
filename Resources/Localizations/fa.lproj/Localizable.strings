@@ -1145,3 +1145,12 @@
 
 /* Key hint: ⌃1–5 sets the number of takes */
 "takes" = "نسخه‌ها";
+"Prompt for AI" = "پرامپت برای هوش مصنوعی";
+"Casual message" = "پیام خودمانی";
+"Work chat" = "گفتگوی کاری";
+"A rough ask into a clear prompt." = "یک درخواست خام به پرامپتی روشن.";
+"Short and warm, the way you text." = "کوتاه و گرم، همان‌طور که پیام می‌دهید.";
+"Add" = "افزودن";
+"Website…" = "وب‌سایت…";
+"Pick this preset on a website" = "انتخاب این پیش‌تنظیم در یک وب‌سایت";
+"Type the site's address, like mail.google.com." = "نشانی سایت را بنویسید، مثل mail.google.com.";
