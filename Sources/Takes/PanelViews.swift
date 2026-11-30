@@ -222,8 +222,9 @@ struct ComposeView: View {
         HStack {
             // The preset's own hotkey goes first to make room when the footer is tight.
             ViewThatFits(in: .horizontal) {
-                footerHints(withPresetHotKey: true)
-                footerHints(withPresetHotKey: false)
+                footerHints(withPresetHotKey: true, withTakeCount: true)
+                footerHints(withPresetHotKey: false, withTakeCount: true)
+                footerHints(withPresetHotKey: false, withTakeCount: false)
             }
             Spacer(minLength: Spacing.item)
             Button(action: model.generate) {
@@ -239,12 +240,17 @@ struct ComposeView: View {
         .padding(.vertical, Spacing.bar)
     }
 
-    private func footerHints(withPresetHotKey: Bool) -> some View {
+    private func footerHints(withPresetHotKey: Bool, withTakeCount: Bool) -> some View {
         HStack(spacing: Spacing.section) {
             KeyHint(keys: ["⇥"], label: String(localized: "presets", comment: "Key hint: Tab opens the preset list"))
             Button { toggleOptions() } label: { KeyHint(keys: ["⌘", "K"], label: String(localized: "options", comment: "Key hint: ⌘K opens the run options")) }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Run options")
+            if withTakeCount {
+                KeyHint(keys: ["⌃", "1–5"], label: String(localized: "takes", comment: "Key hint: ⌃1–5 sets the number of takes"))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Control 1 to 5: number of takes")
+            }
             ToneReadHint(model: model)
             if withPresetHotKey { PresetHotKeyHint(model: model) }
         }
@@ -259,6 +265,10 @@ struct ComposeView: View {
         ZStack {
             ForEach(1...9, id: \.self) { number in
                 ShortcutButton(key: KeyEquivalent(Character("\(number)"))) { model.choose(number: number) }
+            }
+            // ⌃, since ⌘ + digit picks a preset. With "Switch to Desktop N" turned on, macOS takes ⌃1–5 first.
+            ForEach(1...5, id: \.self) { number in
+                ShortcutButton(key: KeyEquivalent(Character("\(number)")), modifiers: .control) { model.chooseTakeCount(number) }
             }
             ShortcutButton(key: "k") { toggleOptions() }
             ShortcutButton(key: ",") { model.onOpenSettings(.presets, false) }
@@ -355,6 +365,7 @@ private struct RunOptionsPopover: View {
         VStack(alignment: .leading, spacing: Spacing.item) {
             row(String(localized: "Takes", comment: "Run options: number of takes")) {
                 NumberSegments(selection: $model.takeCount)
+                    .help("⌃1–5")
                 Spacer(minLength: Spacing.item)
                 // Changed values show on the chip in Ink; this puts them back.
                 if model.isOverridden {
@@ -956,6 +967,15 @@ private struct TakeCard: View {
                     Text(verbatim: "\u{200E}⌘\(index + 1)").font(.mono(10.5)).foregroundStyle(Theme.tertiaryText)
                 }
             }
+            if let instruction = ownInstruction {
+                Text(instruction)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(Theme.secondaryText)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .padding(.top, -4)
+                    .accessibilityLabel(String(localized: "Instruction: \(instruction)"))
+            }
 
             Group {
                 if let shown {
@@ -1012,6 +1032,13 @@ private struct TakeCard: View {
         .help(tooltip(finished: finished, fixCount: changes?.fixCount))
         // Never diffs in `body`, and never while the take is being written, so streaming doesn't queue work.
         .task(id: wanted) { if let wanted { await cache.load(wanted) } }
+    }
+
+    /// The preset's instruction for this take, when it has one of its own.
+    private var ownInstruction: String? {
+        guard index < model.takeInstructions.count else { return nil }
+        let text = model.takeInstructions[index]
+        return text.isEmpty ? nil : text
     }
 
     private func label(finished: Bool, cutShort: Bool, showChanges: Bool) -> String {

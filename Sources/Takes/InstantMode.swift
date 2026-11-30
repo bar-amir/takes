@@ -246,6 +246,8 @@ final class InstantModeController {
     init(panel: PanelController) {
         self.panel = panel
         panel.onTakingKeyboard = { [weak self] in self?.panelTakesOver() }
+        // Once the user closes the result toast, the hotkey starts a new run instead of opening this one.
+        toast.onUserDismiss = { [weak self] in self?.last = nil }
     }
 
     /// Handles a preset hotkey when the preset writes right away. Returns false to open the panel as usual.

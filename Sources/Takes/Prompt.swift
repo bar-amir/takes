@@ -22,7 +22,10 @@ enum PromptBuilder {
     /// be pasted back formatted.
     static let keepFormatting = "The draft is formatted with Markdown: **bold**, _italic_, ~~strikethrough~~, `code`, [links](address), \"- \" and \"1. \" list items, \"> \" quotes and ``` code blocks. Write every version in the same Markdown, keeping that formatting wherever the same words or structure remain. Use no other Markdown, such as headings or tables."
 
-    static func system(preset: Preset, takes: Int, rules: [VoiceRule], hasContext: Bool = false, formatted: Bool = false) -> String {
+    /// `fresh` is false when reworking a take (refine, more like), which leaves out per-take instructions.
+    static func system(
+        preset: Preset, takes: Int, rules: [VoiceRule], hasContext: Bool = false, formatted: Bool = false, fresh: Bool = true
+    ) -> String {
         var lines = [
             preset.isMinimalEdits ? "You proofread a draft message the user is about to send." : "You rewrite a draft message the user is about to send.",
             takes == 1
@@ -59,6 +62,7 @@ enum PromptBuilder {
             lines.append("Always follow these rules:")
             lines += active.map { "- \($0.text)" }
         }
+        if fresh { lines += PerTakePrompt.lines(preset.instructions(forTakes: takes)) }
 
         let examples = preset.examples.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         if !examples.isEmpty {
@@ -101,5 +105,13 @@ enum PromptBuilder {
             Write \(versions) close to the chosen version in tone, length and structure, each still different from it.
             """
         }
+    }
+}
+
+extension PromptBuilder.Mode {
+    /// A first run from the draft, rather than reworking a take. Only a first run uses per-take instructions.
+    var isFresh: Bool {
+        if case .fresh = self { return true }
+        return false
     }
 }

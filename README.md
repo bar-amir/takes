@@ -42,14 +42,14 @@ brew install --cask bar-amir/tap/takes
 ## Features
 
 - **Works where you type.** Slack, Mail, Messages, Notes, browsers, the Claude app. Takes reads only the focused text box, never a password field, and only when you press the hotkey.
-- **Presets that sound like you.** Instructions, Do and Avoid rules, up to five examples of your writing, a reply language, and the apps where each preset is picked automatically. Start from a gallery of ready-made ones.
+- **Presets that sound like you.** Instructions (one per take if you like), Do and Avoid rules, up to five examples of your writing, a reply language, and the apps where each preset is picked automatically. Start from a gallery of ready-made ones.
 - **Compare, don't gamble.** 1 to 5 takes at once, with a word-level view of what changed (hold ⌥), a refine box ("warmer", "drop the second ask") and "More like take 2".
 - **Proofread.** Fixes spelling, grammar and punctuation, keeps your words, and marks every fix. When nothing needs fixing, it says so.
 - **Write and paste right away.** Give a preset its own hotkey and it writes and pastes one take with no panel. ⌘Z undoes it.
 - **Context and tone.** Add the message you're replying to, as reference only. Each take gets a short note on how it may come across.
 - **English coach.** Optional, for people who write in English as a second language. It spots the mistakes your takes fix, notices the ones you repeat and turns them into short lessons built from your own sentences. Off until you turn it on.
 - **Dictation.** Speak a draft with ⌘D. Speech is recognised on your Mac and never leaves it.
-- **Any language.** Reply in any language, with a "Translate to …" preset for each one you write in.
+- **Any language.** Reply in any language, with a "Translate to …" preset for each one you write in. Takes's own menus and screens are translated into 47 languages besides English and follow your Mac's language (System Settings › General › Language & Region).
 - **Keyboard first.** Everything has a shortcut. See the [full reference](docs/usage.md).
 
 ## Install
