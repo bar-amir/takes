@@ -36,7 +36,9 @@ extension Snapshot {
             write(PanelRootView(model: opened), size: CGSize(width: 720, height: openedHeight), appearance: scheme,
                   to: folder.appendingPathComponent("7-instant-open-in-takes-\(name).png"))
             for (index, (label, state)) in toasts.enumerated() {
-                let view = InstantToast(state: state).padding(24).frame(width: 760, height: 120).background(Theme.surface)
+                // The × shows on the toasts a click dismisses: all but "Writing…".
+                let view = ToastHover(content: InstantToast(state: state), onHover: { _ in },
+                                      onClick: state.hideAfter == nil ? nil : {}).padding(24).frame(width: 760, height: 120).background(Theme.surface)
                 write(view, size: CGSize(width: 760, height: 120), appearance: scheme,
                       to: folder.appendingPathComponent("7-instant-toast-\(index + 1)-\(label)-\(name).png"))
             }
