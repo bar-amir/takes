@@ -79,6 +79,8 @@ final class OnboardingModel: ObservableObject {
     }
     @Published var practiceText = Onboarding.sampleDraft
     @Published var practiceStage = PracticeStage.write
+    /// The panel open on the practice box has moved on to writing takes: ↵ was pressed (step 2 of 3).
+    @Published var practiceWrote = false
     /// A step that has just become true, shown with its check for a moment before moving on.
     @Published var justPassed: OnboardingStep?
 
@@ -587,12 +589,19 @@ final class OnboardingModel: ObservableObject {
     func startPractice() {
         guard step == .practice, practiceStage != .panelOpen else { return }
         practiceStage = .panelOpen
+        practiceWrote = false
         openPractice(practiceText, practiceBoxFrame(), { [weak self] take in
             self?.practicePasted(take)
         }, { [weak self] in
             guard let self, self.practiceStage == .panelOpen else { return }
             self.practiceStage = .write
         })
+    }
+
+    /// The panel on the practice box started writing takes.
+    func practiceWroteTakes() {
+        guard step == .practice, practiceStage == .panelOpen else { return }
+        practiceWrote = true
     }
 
     func practicePasted(_ take: String) {

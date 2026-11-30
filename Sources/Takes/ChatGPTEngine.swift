@@ -464,8 +464,21 @@ final class ChatGPTModels: ObservableObject {
     /// Snapshots set the state by hand and keep it.
     var frozen = false
 
+    /// The list being fetched, so a second caller waits for it instead of reading an empty list.
+    private var inFlight: Task<Void, Never>?
+
+    /// Asks OpenAI for the list. A call while one is under way waits for that one: setup's status check would
+    /// otherwise find no model picked yet and show "Pick a model" until the list arrived.
     func refresh() async {
-        guard !frozen, ChatGPTSignIn.shared.canUsePlan, !checking else { return }
+        if let inFlight { return await inFlight.value }
+        guard !frozen, ChatGPTSignIn.shared.canUsePlan else { return }
+        let task = Task { @MainActor in await self.fetch() }
+        inFlight = task
+        await task.value
+        inFlight = nil
+    }
+
+    private func fetch() async {
         checking = true
         let result = await ChatGPTEngine().models()
         guard !frozen else { return }

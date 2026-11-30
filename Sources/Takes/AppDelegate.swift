@@ -61,6 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         OnboardingWindowController.shared.openPractice = { [weak self] text, frame, arrange, paste, cancel in
             self?.panel.summonPractice(text: text, boxFrame: frame, arrange: arrange, paste: paste, cancel: cancel)
         }
+        panel.onPracticeTakes = { OnboardingWindowController.shared.model?.practiceWroteTakes() }
         // Onboarding's last step hands off to the menu bar: point at the real icon.
         OnboardingWindowController.shared.onFinished = { [weak self] in self?.showStatusPopover(.welcome) }
         let popover = StatusPopoverController.shared

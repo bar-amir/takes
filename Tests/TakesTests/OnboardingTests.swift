@@ -334,6 +334,19 @@ final class OnboardingPracticeTests: XCTestCase {
         XCTAssertEqual(model.step, .done)
     }
 
+    func testStepTwoTicksWhenTheTakesStart() {
+        let (model, panel) = practiceModel()
+        model.practiceWroteTakes()
+        XCTAssertFalse(model.practiceWrote, "No panel open yet")
+        model.startPractice()
+        XCTAssertFalse(model.practiceWrote)
+        model.practiceWroteTakes() // ↵ in the panel
+        XCTAssertTrue(model.practiceWrote)
+        panel.cancel?()
+        model.startPractice() // opened again: back on step 2
+        XCTAssertFalse(model.practiceWrote)
+    }
+
     func testClosingThePanelGoesBackToWriting() {
         let (model, panel) = practiceModel()
         model.practiceText = "my own draft"
