@@ -134,7 +134,12 @@ final class PanelModel: ObservableObject {
     /// The website the text box is on, when it's on a web page.
     var appSite: String? { focus?.site }
 
+    /// Whether choosing a take copies it instead of pasting: no text box had the keyboard, or its text can't be edited.
+    var copiesTakes: Bool { PanelController.pasteAction(for: focus) == .copyOnly }
+
     var sourceLabel: String {
+        // Opened with nothing to type into: the panel is where the draft is written.
+        if focus?.noTextBox == true { return String(localized: "No text box. Takes are copied") }
         switch focus?.source {
         case .selection: return String(localized: "From your selection")
         case .field:
@@ -154,7 +159,7 @@ final class PanelModel: ObservableObject {
     /// something is written here: "0 words" would read as an empty box.
     var showsWordCount: Bool {
         guard draft.isEmpty else { return true }
-        return focus?.source != .tooLong && focus?.source != .secure
+        return focus?.source != .tooLong && focus?.source != .secure && focus?.noTextBox != true
     }
 
     var isOverridden: Bool {

@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "साइट का पता लिखें, जैसे mail.google.com।";
 "Notion page" = "Notion पेज";
 "Clear, scannable writing for a page." = "पेज के लिए साफ़ और आसानी से पढ़ा जाने वाला लेखन।";
+"Copy original" = "मूल कॉपी करें";
+"No text box. Takes are copied" = "कोई टेक्स्ट बॉक्स नहीं। विकल्प कॉपी किए जाते हैं";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "वर्तनी, व्याकरण, विराम-चिह्न और कैपिटल अक्षर जाँचे, और आपके संक्षिप्त रूप वैसे ही रखे। इसे जैसा है वैसा कॉपी करें, या वापस जाकर लिखते रहें।";
+"To the clipboard" = "क्लिपबोर्ड पर";

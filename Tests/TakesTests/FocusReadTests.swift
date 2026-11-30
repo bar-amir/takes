@@ -182,6 +182,18 @@ final class FocusReadTests: XCTestCase {
         XCTAssertTrue(keys.isEmpty)
     }
 
+    func testNoTextBoxOpensToCopy() {
+        // A list, a window or a page with nothing focused: nothing that takes text has the keyboard.
+        app.values[kAXRoleAttribute] = "AXList"
+        app.settable = [kAXValueAttribute: false, kAXSelectedTextAttribute: false]
+        let snapshot = read()
+        XCTAssertEqual(snapshot.source, .none)
+        XCTAssertTrue(snapshot.noTextBox)
+        XCTAssertFalse(snapshot.editable)
+        XCTAssertTrue(keys.isEmpty)
+        XCTAssertEqual(PanelController.pasteAction(for: snapshot), .copyOnly)
+    }
+
     func testStartWithTheSelectionAndNothingSelectedIsNotAnEmptyBox() {
         app.values[kAXRoleAttribute] = "AXTextArea"
         app.values[kAXValueAttribute] = "text that was not selected"

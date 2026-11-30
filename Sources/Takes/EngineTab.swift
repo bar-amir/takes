@@ -7,7 +7,7 @@ struct ModelTab: View {
     @ObservedObject var store = Store.shared
     @State private var status: ClaudeCodeEngine.Status?
     @State private var keyInput = ""
-    @State private var hasKey = Keychain.apiKey != nil
+    @State private var hasKey = Keychain.hasAPIKey
     /// Anthropic is being asked about the key just pasted.
     @State private var checkingKey = false
     /// What saving the key found; nil when it was saved and works.
@@ -206,7 +206,7 @@ struct ModelTab: View {
                                              message: String(localized: "Takes deletes it from your keychain. You'll need to paste it again to write with it."),
                                              button: String(localized: "Remove Key")) else { return }
                     keySave = Keychain.setAPIKey(nil) ? nil : .notRemoved
-                    hasKey = Keychain.apiKey != nil
+                    hasKey = Keychain.hasAPIKey
                     Task { await SetupMonitor.shared.refreshEngine() }
                 }
                 .buttonStyle(DestructiveButtonStyle(height: 26))
@@ -244,7 +244,7 @@ struct ModelTab: View {
             checkingKey = false
             keySave = result
             if result != .notSaved { keyInput = "" }
-            hasKey = Keychain.apiKey != nil
+            hasKey = Keychain.hasAPIKey
             await SetupMonitor.shared.refreshEngine()
         }
     }

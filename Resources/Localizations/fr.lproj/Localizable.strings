@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Saisissez l’adresse du site, par exemple mail.google.com.";
 "Notion page" = "Page Notion";
 "Clear, scannable writing for a page." = "Un texte clair et facile à parcourir pour une page.";
+"Copy original" = "Copier l’original";
+"No text box. Takes are copied" = "Aucun champ de texte. Les variantes sont copiées";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Orthographe, grammaire, ponctuation et majuscules vérifiées, vos abréviations conservées. Copiez-le tel quel ou revenez en arrière pour continuer à écrire.";
+"To the clipboard" = "Dans le presse-papiers";

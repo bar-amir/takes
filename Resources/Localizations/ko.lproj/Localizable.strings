@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "사이트 주소를 입력하세요(예: mail.google.com).";
 "Notion page" = "Notion 페이지";
 "Clear, scannable writing for a page." = "페이지에 맞게 명확하고 훑어보기 쉬운 글.";
+"Copy original" = "원문 복사";
+"No text box. Takes are copied" = "텍스트 상자가 없습니다. 버전은 복사됩니다";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "철자, 문법, 문장 부호, 대문자를 확인했고 줄임말은 그대로 두었습니다. 그대로 복사하거나 돌아가서 계속 작성하세요.";
+"To the clipboard" = "클립보드로";

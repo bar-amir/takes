@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Zadajte adresu webu, napríklad mail.google.com.";
 "Notion page" = "Stránka v Notione";
 "Clear, scannable writing for a page." = "Jasný a prehľadný text pre stránku.";
+"Copy original" = "Kopírovať originál";
+"No text box. Takes are copied" = "Žiadne textové pole. Verzie sa skopírujú";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Pravopis, gramatika, interpunkcia a veľké písmená sú skontrolované a vaše skratky zostali. Skopírujte text tak, ako je, alebo sa vráťte a píšte ďalej.";
+"To the clipboard" = "Do schránky";

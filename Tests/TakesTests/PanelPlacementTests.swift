@@ -76,6 +76,53 @@ final class PanelPlacementTests: XCTestCase {
         XCTAssertLessThan(covered.height, box.height, "should leave part of the box visible")
     }
 
+    func testCaretReportedAwayFromItsBoxIsIgnored() {
+        // Some web apps report a stale caret far from the box: keeping both clear would block most of the screen.
+        let field = CGRect(x: 300, y: 40, width: 900, height: 90)
+        let caret = CGRect(x: 1500, y: 900, width: 2, height: 18)
+        XCTAssertEqual(PanelPlacement.keepClear(caret: caret, field: field, visible: visible), field)
+    }
+
+    func testCaretJustOutsideItsBoxIsKept() {
+        let field = CGRect(x: 300, y: 40, width: 900, height: 90)
+        let caret = CGRect(x: 310, y: 130, width: 2, height: 18)
+        XCTAssertEqual(PanelPlacement.keepClear(caret: caret, field: field, visible: visible), field.union(caret))
+    }
+
+    func testComposeOpensOnTheSideTheTakesWillFit() {
+        // Room above the box for the short compose screen but not for the takes: both go below, so the panel
+        // doesn't jump from above the box to below it when the takes arrive.
+        let box = CGRect(x: 300, y: 600, width: 900, height: 90)
+        let compose = CGSize(width: 720, height: 200)
+        XCTAssertEqual(PanelPlacement.place(size: compose, keepClear: box, in: visible).side, .above)
+        let side = PanelPlacement.side(planned: panel, keepClear: box, in: visible)
+        XCTAssertEqual(side, .below)
+        let composeFrame = CGRect(origin: PanelPlacement.place(size: compose, keepClear: box, in: visible, prefer: side).origin, size: compose)
+        let takesFrame = CGRect(origin: PanelPlacement.place(size: panel, keepClear: box, in: visible, prefer: side).origin, size: panel)
+        XCTAssertEqual(composeFrame.maxY, box.minY - PanelPlacement.gap)
+        XCTAssertEqual(takesFrame.maxY, box.minY - PanelPlacement.gap)
+    }
+
+    func testPreferredSideThatDoesNotFitIsSkipped() {
+        let box = CGRect(x: 300, y: 40, width: 900, height: 90)
+        let placed = PanelPlacement.place(size: panel, keepClear: box, in: visible, prefer: .below)
+        XCTAssertEqual(placed.side, .above)
+        XCTAssertFalse(CGRect(origin: placed.origin, size: panel).intersects(box))
+    }
+
+    func testDraggedPanelKeepsItsTopLeftCorner() {
+        let dragged = CGRect(x: 200, y: 600, width: 720, height: 200)
+        let origin = PanelPlacement.keepingTopLeft(dragged, size: panel, in: visible)
+        XCTAssertEqual(origin.x, dragged.minX)
+        XCTAssertEqual(origin.y + panel.height, dragged.maxY)
+    }
+
+    func testDraggedPanelStaysOnScreenWhenItGrows() {
+        let dragged = CGRect(x: 1500, y: 100, width: 200, height: 200)
+        let origin = PanelPlacement.keepingTopLeft(dragged, size: panel, in: visible)
+        XCTAssertTrue(visible.contains(CGRect(origin: origin, size: panel)))
+    }
+
     func testChosenSpotIsUsedWhenItIsClear() {
         let box = CGRect(x: 300, y: 40, width: 900, height: 90)
         let origin = PanelPlacement.origin(for: .topRight, size: panel, keepClear: box, in: visible)

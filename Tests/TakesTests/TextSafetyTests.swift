@@ -125,6 +125,22 @@ final class TextSafetyTests: XCTestCase {
         XCTAssertEqual(message, "This text can't be edited. Take 2 is on the clipboard: press ⌘V")
     }
 
+    func testWithNoTextBoxTheTakeIsCopied() {
+        let none = FocusSnapshot(app: nil, text: "", source: .none, caretRect: nil, method: "not a text field", editable: false)
+        XCTAssertTrue(none.noTextBox)
+        XCTAssertEqual(PanelController.pasteAction(for: none), .copyOnly)
+        XCTAssertEqual(InstantMode.start(text: "", source: .none, editable: false), .openPanel)
+        let model = PanelModel()
+        model.refreshModels = { _ in }
+        model.reset(focus: none, presetID: nil)
+        XCTAssertTrue(model.copiesTakes)
+        XCTAssertEqual(model.sourceLabel, "No text box. Takes are copied")
+        // An app that can't say what has the keyboard may still have a text box there: it keeps the paste.
+        let unknown = FocusSnapshot(app: nil, text: "", source: .none, caretRect: nil, method: "no focused element")
+        XCTAssertFalse(unknown.noTextBox)
+        XCTAssertEqual(PanelController.pasteAction(for: unknown), .paste(replaceAll: false))
+    }
+
     func testInstantModeOpensThePanelForReadOnlyText() {
         XCTAssertEqual(InstantMode.start(text: "from a web page", source: .selection, editable: false), .openPanel)
         XCTAssertEqual(InstantMode.start(text: "from a text box", source: .selection, editable: true), .write(draft: "from a text box", replaceAll: false))
