@@ -22,9 +22,13 @@ enum PromptBuilder {
     /// be pasted back formatted.
     static let keepFormatting = "The draft is formatted with Markdown: **bold**, _italic_, ~~strikethrough~~, `code`, [links](address), \"- \" and \"1. \" list items, \"> \" quotes and ``` code blocks. Write every version in the same Markdown, keeping that formatting wherever the same words or structure remain. Use no other Markdown, such as headings or tables."
 
+    /// A plain draft for an app that shows Markdown's lists and styles (Notion): the takes may use them where they help.
+    static let mayFormat = "The message is pasted into a page that shows formatting, so where it helps the reader you may use Markdown: **bold**, _italic_, `code`, [links](address), \"- \" and \"1. \" list items and \"> \" quotes. Use no other Markdown, such as headings or tables, and keep a short message as plain sentences."
+
     /// `fresh` is false when reworking a take (refine, more like), which leaves out per-take instructions.
     static func system(
-        preset: Preset, takes: Int, rules: [VoiceRule], hasContext: Bool = false, formatted: Bool = false, fresh: Bool = true
+        preset: Preset, takes: Int, rules: [VoiceRule], hasContext: Bool = false, formatted: Bool = false, markdown: Bool = false,
+        fresh: Bool = true
     ) -> String {
         var lines = [
             preset.isMinimalEdits ? "You proofread a draft message the user is about to send." : "You rewrite a draft message the user is about to send.",
@@ -43,7 +47,7 @@ enum PromptBuilder {
         if !preset.avoid.isEmpty { lines.append("Avoid: " + preset.avoid.joined(separator: "; ")) }
         if preset.isMinimalEdits { lines += Proofread.rules } else { lines.append(Self.cleanWriting) }
         lines.append(Self.keepMentions)
-        if formatted { lines.append(Self.keepFormatting) }
+        if formatted { lines.append(Self.keepFormatting) } else if markdown { lines.append(Self.mayFormat) }
 
         switch preset.language {
         case .sameAsDraft: lines.append("Write in the language of the draft; a draft that mixes languages stays mixed.")

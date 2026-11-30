@@ -190,6 +190,33 @@ final class MarkdownTests: XCTestCase {
         XCTAssertFalse(PromptBuilder.system(preset: preset, takes: 2, rules: []).contains(PromptBuilder.keepFormatting))
     }
 
+    /// Notion turns a pasted list into its own blocks, but a Notion box reads as one plain block, so takes there may
+    /// use Markdown from a plain draft too. Only Notion: other apps get Markdown only when the draft had it.
+    func testNotionTakesMayUseMarkdownFromAPlainDraft() {
+        XCTAssertTrue(RichText.takesMarkdown(bundleID: "notion.id", site: nil))
+        XCTAssertTrue(RichText.takesMarkdown(bundleID: "notion.id", site: "app.notion.com"))
+        XCTAssertTrue(RichText.takesMarkdown(bundleID: "com.google.Chrome", site: "www.notion.so"))
+        XCTAssertTrue(RichText.takesMarkdown(bundleID: "com.apple.Safari", site: "notion.com"))
+        XCTAssertFalse(RichText.takesMarkdown(bundleID: "com.google.Chrome", site: "mail.google.com"))
+        XCTAssertFalse(RichText.takesMarkdown(bundleID: "com.google.Chrome", site: "notnotion.so"))
+        XCTAssertFalse(RichText.takesMarkdown(bundleID: "com.tinyspeck.slackmacgap", site: "app.notion.com"), "not a browser")
+        XCTAssertFalse(RichText.takesMarkdown(bundleID: "com.apple.mail", site: nil))
+        XCTAssertFalse(RichText.takesMarkdown(bundleID: nil, site: "notion.so"))
+    }
+
+    func testThePromptLetsAPlainNotionDraftUseMarkdown() {
+        let preset = PresetGallery.notion
+        let plain = PromptBuilder.system(preset: preset, takes: 3, rules: [], markdown: true)
+        XCTAssertTrue(plain.contains(PromptBuilder.mayFormat))
+        XCTAssertFalse(plain.contains(PromptBuilder.keepFormatting))
+        let formatted = PromptBuilder.system(preset: preset, takes: 3, rules: [], formatted: true, markdown: true)
+        XCTAssertTrue(formatted.contains(PromptBuilder.keepFormatting), "a formatted draft keeps its own formatting")
+        XCTAssertFalse(formatted.contains(PromptBuilder.mayFormat))
+        XCTAssertFalse(PromptBuilder.system(preset: preset, takes: 3, rules: []).contains(PromptBuilder.mayFormat))
+        XCTAssertFalse(InstantMode.request(preset: preset, draft: "x", rules: []).system.contains(PromptBuilder.mayFormat))
+        XCTAssertTrue(InstantMode.request(preset: preset, draft: "x", rules: [], markdown: true).system.contains(PromptBuilder.mayFormat))
+    }
+
     func testABoxHoldingATakeInMarkdownHoldsItsPlainText() {
         var focus = FocusSnapshot(app: nil, text: "draft", source: .field, caretRect: nil)
         focus.formatted = "**draft**"

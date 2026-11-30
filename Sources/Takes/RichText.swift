@@ -25,6 +25,18 @@ enum RichText {
         return bundleIDs.contains(bundleID)
     }
 
+    /// Apps whose pages turn a pasted list or style into their own blocks, so takes there may use Markdown even
+    /// when the draft was plain (one Notion block reads as plain text): the Notion app, and Notion in a browser.
+    static let markdownApps: Set<String> = ["notion.id"]
+    static let markdownSites = ["notion.so", "notion.com"]
+
+    static func takesMarkdown(bundleID: String?, site: String?) -> Bool {
+        guard let bundleID else { return false }
+        if markdownApps.contains(bundleID) { return true }
+        guard bundleIDs.contains(bundleID), let site = site?.lowercased() else { return false }
+        return markdownSites.contains { site == $0 || site.hasSuffix("." + $0) }
+    }
+
     /// What a stretch of text is besides its characters. A link's address is kept as the app wrote it.
     struct Style: Equatable {
         var link: String?
@@ -628,7 +640,7 @@ enum KeptFormatting {
     /// copied). A take written in Markdown (`FocusSnapshot.formatted`) also brings its own styles and lines. Slack
     /// gets only its own format. Nil when the take has nothing to mark.
     static func formatted(_ take: String, copied pasteboard: NSPasteboard?, target: FocusSnapshot?) -> Formatted? {
-        if target?.formatted != nil {
+        if target?.writesMarkdown == true {
             let lines = Markdown.parse(take)
             let slackCopy = pasteboard?.data(forType: ChromiumCustomData.type).flatMap { ChromiumCustomData.decode($0)[SlackText.format] }
             if SlackText.applies(to: target) || slackCopy != nil {

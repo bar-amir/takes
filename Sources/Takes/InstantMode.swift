@@ -103,8 +103,10 @@ enum InstantMode {
     }
 
     /// `model` is the one the current engine runs (a local model with the local engine); nil uses the preset's.
-    static func request(preset: Preset, draft: String, rules: [VoiceRule], model: String? = nil, formatted: Bool = false) -> EngineRequest {
-        EngineRequest(system: PromptBuilder.system(preset: preset, takes: 1, rules: rules, formatted: formatted),
+    static func request(
+        preset: Preset, draft: String, rules: [VoiceRule], model: String? = nil, formatted: Bool = false, markdown: Bool = false
+    ) -> EngineRequest {
+        EngineRequest(system: PromptBuilder.system(preset: preset, takes: 1, rules: rules, formatted: formatted, markdown: markdown),
                       user: PromptBuilder.user(draft: draft, mode: .fresh, takes: 1),
                       takes: 1, model: model ?? preset.model, effort: preset.effort)
     }
@@ -312,7 +314,8 @@ final class InstantModeController {
         listenForEscape()
 
         let request = InstantMode.request(preset: preset, draft: draft, rules: store.settings.voiceRules,
-                                          model: store.settings.runModel(for: preset), formatted: focus.formatted != nil)
+                                          model: store.settings.runModel(for: preset), formatted: focus.formatted != nil,
+                                          markdown: focus.writesMarkdown)
         runTask = Task {
             let outcome = await run.run(request)
             guard self.run === run else { return }
