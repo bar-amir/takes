@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Andika anwani ya tovuti, kama mail.google.com.";
 "Notion page" = "Ukurasa wa Notion";
 "Clear, scannable writing for a page." = "Maandishi wazi, rahisi kupitia, kwa ukurasa.";
+"Copy original" = "Nakili asili";
+"No text box. Takes are copied" = "Hakuna kisanduku cha maandishi. Matoleo yatanakiliwa";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Imekagua tahajia, sarufi, alama za uakifishaji na herufi kubwa, na kubakiza vifupisho vyako. Linakili kama lilivyo, au rudi uendelee kuandika.";
+"To the clipboard" = "Kwenye ubao wa kunakili";

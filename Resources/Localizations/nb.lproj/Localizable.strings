@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Skriv adressen til nettstedet, for eksempel mail.google.com.";
 "Notion page" = "Notion-side";
 "Clear, scannable writing for a page." = "Klar tekst for en side, lett å skumlese.";
+"Copy original" = "Kopier original";
+"No text box. Takes are copied" = "Ingen tekstboks. Versjonene kopieres";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Sjekket staving, grammatikk, tegnsetting og store bokstaver og beholdt forkortelsene dine. Kopier teksten som den er, eller gå tilbake og skriv videre.";
+"To the clipboard" = "Til utklippstavlen";

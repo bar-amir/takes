@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "พิมพ์ที่อยู่ของเว็บไซต์ เช่น mail.google.com";
 "Notion page" = "หน้า Notion";
 "Clear, scannable writing for a page." = "งานเขียนชัดเจน อ่านผ่านง่าย สำหรับหน้าเพจ";
+"Copy original" = "คัดลอกต้นฉบับ";
+"No text box. Takes are copied" = "ไม่มีช่องข้อความ ระบบจะคัดลอกแต่ละแบบ";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "ตรวจการสะกด ไวยากรณ์ เครื่องหมายวรรคตอน และตัวพิมพ์ใหญ่แล้ว โดยคงคำย่อของคุณไว้ คัดลอกได้เลย หรือกลับไปเขียนต่อ";
+"To the clipboard" = "ไปยังคลิปบอร์ด";

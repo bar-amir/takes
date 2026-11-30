@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Vnesite naslov spletnega mesta, npr. mail.google.com.";
 "Notion page" = "Stran v Notionu";
 "Clear, scannable writing for a page." = "Jasno in pregledno besedilo za stran.";
+"Copy original" = "Kopiraj izvirnik";
+"No text box. Takes are copied" = "Ni besedilnega polja. Različice se kopirajo";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Preverjeni so črkovanje, slovnica, ločila in velike začetnice, vaše okrajšave so ostale. Kopirajte besedilo, kot je, ali se vrnite in pišite naprej.";
+"To the clipboard" = "V odložišče";

@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "I-type ang address ng site, gaya ng mail.google.com.";
 "Notion page" = "Pahina sa Notion";
 "Clear, scannable writing for a page." = "Malinaw at madaling basahing sulat para sa isang pahina.";
+"Copy original" = "Kopyahin ang orihinal";
+"No text box. Takes are copied" = "Walang text box. Kinokopya ang mga bersyon";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Sinuri ang spelling, grammar, bantas at malalaking titik, at pinanatili ang shorthand mo. Kopyahin ito nang ganito, o bumalik at magpatuloy sa pagsulat.";
+"To the clipboard" = "Sa clipboard";

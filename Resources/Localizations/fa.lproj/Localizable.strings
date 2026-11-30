@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "نشانی سایت را بنویسید، مثل mail.google.com.";
 "Notion page" = "صفحهٔ Notion";
 "Clear, scannable writing for a page." = "نوشته‌ای روشن و خوش‌خوان برای یک صفحه.";
+"Copy original" = "کپی متن اصلی";
+"No text box. Takes are copied" = "کادر متنی نیست. نسخه‌ها کپی می‌شوند";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "املا، دستور، نشانه‌گذاری و حروف بزرگ بررسی شد و اختصارهای شما حفظ شد. همین‌طور کپی‌اش کنید، یا برگردید و به نوشتن ادامه دهید.";
+"To the clipboard" = "به کلیپ‌بورد";

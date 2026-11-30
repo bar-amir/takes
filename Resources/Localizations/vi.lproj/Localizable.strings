@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Nhập địa chỉ trang, ví dụ mail.google.com.";
 "Notion page" = "Trang Notion";
 "Clear, scannable writing for a page." = "Văn bản rõ ràng, dễ đọc lướt cho một trang.";
+"Copy original" = "Sao chép bản gốc";
+"No text box. Takes are copied" = "Không có ô văn bản. Các phương án sẽ được sao chép";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Đã kiểm tra chính tả, ngữ pháp, dấu câu và chữ hoa, giữ nguyên cách viết tắt của bạn. Sao chép nguyên như vậy, hoặc quay lại viết tiếp.";
+"To the clipboard" = "Vào bảng nhớ tạm";

@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Πληκτρολογήστε τη διεύθυνση, π.χ. mail.google.com.";
 "Notion page" = "Σελίδα Notion";
 "Clear, scannable writing for a page." = "Σαφές κείμενο για σελίδα, εύκολο στο διάβασμα.";
+"Copy original" = "Αντιγραφή αρχικού";
+"No text box. Takes are copied" = "Δεν υπάρχει πλαίσιο κειμένου. Οι εκδοχές αντιγράφονται";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Ελέγχθηκαν ορθογραφία, γραμματική, στίξη και κεφαλαία, και διατηρήθηκαν οι συντομογραφίες σας. Αντιγράψτε το όπως είναι ή επιστρέψτε για να συνεχίσετε να γράφετε.";
+"To the clipboard" = "Στο πρόχειρο";

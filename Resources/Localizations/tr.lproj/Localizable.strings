@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Sitenin adresini yazın, örneğin mail.google.com.";
 "Notion page" = "Notion sayfası";
 "Clear, scannable writing for a page." = "Bir sayfa için açık, kolay göz gezdirilen metin.";
+"Copy original" = "Orijinali kopyala";
+"No text box. Takes are copied" = "Metin kutusu yok. Öneriler kopyalanır";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Yazım, dil bilgisi, noktalama ve büyük harfler kontrol edildi; kısaltmalarınız korundu. Olduğu gibi kopyalayın ya da geri dönüp yazmaya devam edin.";
+"To the clipboard" = "Panoya";

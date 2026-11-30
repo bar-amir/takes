@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Írd be a webhely címét, például mail.google.com.";
 "Notion page" = "Notion-oldal";
 "Clear, scannable writing for a page." = "Világos, könnyen átfutható szöveg egy oldalra.";
+"Copy original" = "Eredeti másolása";
+"No text box. Takes are copied" = "Nincs szövegmező. A változatok másolásra kerülnek";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Ellenőrizte a helyesírást, nyelvtant, írásjeleket és nagybetűket, és megtartotta a rövidítéseit. Másolja így, vagy menjen vissza, és írjon tovább.";
+"To the clipboard" = "A vágólapra";

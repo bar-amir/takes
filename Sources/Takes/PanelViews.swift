@@ -33,9 +33,18 @@ private struct PanelHeader: View {
 
     var body: some View {
         HStack(spacing: Spacing.inner) {
-            AppGlyph(appURL: model.appURL)
-            Text("Into \(Text(model.displayAppName).fontWeight(.semibold).foregroundStyle(Theme.text))").foregroundStyle(Theme.secondaryText)
-                .font(.system(size: 13))
+            if model.focus?.noTextBox == true {
+                // Nothing to paste into: the take goes to the clipboard, so the header doesn't name an app.
+                Image(systemName: "doc.on.clipboard").font(.system(size: 15)).foregroundStyle(Theme.secondaryText)
+                    .frame(width: 24, height: 24)
+                    .accessibilityHidden(true)
+                Text("To the clipboard").fontWeight(.semibold).foregroundStyle(Theme.text)
+                    .font(.system(size: 13))
+            } else {
+                AppGlyph(appURL: model.appURL)
+                Text("Into \(Text(model.displayAppName).fontWeight(.semibold).foregroundStyle(Theme.text))").foregroundStyle(Theme.secondaryText)
+                    .font(.system(size: 13))
+            }
             Spacer()
             Button { model.onOpenSettings(.presets, false) } label: {
                 Image(systemName: "gearshape").font(.system(size: 14))
@@ -885,7 +894,11 @@ struct TakesView: View {
                 if model.noFixesFound { model.pasteOriginal() } else { paste(model.selected) }
             } label: {
                 HStack(spacing: Spacing.item) {
-                    Text(model.noFixesFound ? "Paste original" : "Paste take \(model.selected + 1)")
+                    if model.copiesTakes {
+                        Text(model.noFixesFound ? "Copy original" : "Copy take \(model.selected + 1)")
+                    } else {
+                        Text(model.noFixesFound ? "Paste original" : "Paste take \(model.selected + 1)")
+                    }
                     Text("↵").font(.system(size: 12)).opacity(0.85)
                 }
             }
@@ -907,7 +920,10 @@ struct TakesView: View {
             let hide = String(localized: "hide changes", comment: "Key hint: holding ⌥ shows each take without its changes marked")
             let show = String(localized: "changes", comment: "Key hint: ⌥ shows each take's changes")
             hints.append(KeyHint(keys: ["⌥"], label: model.showsFixes ? hide : show))
-            hints.append(KeyHint(keys: ["⌘", "C"], label: String(localized: "copy", comment: "Key hint: ⌘C copies the take")))
+            // When ↵ copies already, a ⌘C hint would only repeat the button.
+            if !model.copiesTakes {
+                hints.append(KeyHint(keys: ["⌘", "C"], label: String(localized: "copy", comment: "Key hint: ⌘C copies the take")))
+            }
         }
         hints.append(KeyHint(keys: ["esc"], label: String(localized: "back", comment: "Key hint: esc goes back")))
         let shown = Array(hints.prefix(count))

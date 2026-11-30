@@ -330,6 +330,11 @@ final class PanelController {
         guard case .paste(let replaceAll) = Self.pasteAction(for: focus) else {
             // ⌘V would change nothing there, so no keys are sent and the toast doesn't claim a paste.
             putOnClipboard(model.takesAreMarkdown ? Markdown.plain(text) : text)
+            if focus?.noTextBox == true {
+                // Written in the panel with no text box to go back to: copying is what the button said it would do.
+                toast.show(message: String(localized: "Copied take \(number)"), showUndo: false, near: caretRect, onSaveExample: nil)
+                return
+            }
             toast.show(message: Self.notPastedMessage(.readOnly, app: app, number: number), showUndo: false, near: caretRect,
                        notDone: true, onSaveExample: nil)
             return
@@ -360,7 +365,7 @@ final class PanelController {
 
     /// What choosing a take does, from what was read when the panel opened.
     enum PasteAction: Equatable {
-        /// The text can't be edited: the take is left on the clipboard.
+        /// The text can't be edited, or no text box had the keyboard: the take is left on the clipboard.
         case copyOnly
         /// `replaceAll` (⌘A ⌘V) only for a text box whose whole text was read. One that was empty, too long to
         /// read, or not read at all gets the take at the caret (⌘V).

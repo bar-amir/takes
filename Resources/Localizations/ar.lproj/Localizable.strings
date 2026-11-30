@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "اكتب عنوان الموقع، مثل mail.google.com.";
 "Notion page" = "صفحة Notion";
 "Clear, scannable writing for a page." = "كتابة واضحة وسهلة التصفح لصفحة.";
+"Copy original" = "نسخ الأصل";
+"No text box. Takes are copied" = "لا يوجد مربع نص. تُنسخ الصيغ";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "تم فحص الإملاء والقواعد وعلامات الترقيم والأحرف الكبيرة، مع الإبقاء على اختصاراتك. انسخها كما هي، أو ارجع وتابع الكتابة.";
+"To the clipboard" = "إلى الحافظة";

@@ -1160,3 +1160,7 @@
 "Type the site's address, like mail.google.com." = "Kirjoita sivuston osoite, esimerkiksi mail.google.com.";
 "Notion page" = "Notion-sivu";
 "Clear, scannable writing for a page." = "Selkeää, helposti silmäiltävää tekstiä sivulle.";
+"Copy original" = "Kopioi alkuperäinen";
+"No text box. Takes are copied" = "Ei tekstikenttää. Versiot kopioidaan";
+"Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Oikeinkirjoitus, kielioppi, välimerkit ja isot kirjaimet tarkistettu, lyhenteesi säilytetty. Kopioi se sellaisenaan tai palaa kirjoittamaan.";
+"To the clipboard" = "Leikepöydälle";
