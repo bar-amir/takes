@@ -342,10 +342,16 @@ final class SetupMonitor: ObservableObject {
         }
     }
 
+    /// Opens the Accessibility pane only. macOS's own prompt isn't shown: it opened on top of Settings at the same
+    /// time. Asking for the focused app instead is enough for macOS to list Takes there, switched off.
     func requestAccessibility() {
-        // Shows macOS's own prompt, which offers to open the right Settings pane.
-        _ = FocusReader.isTrusted(prompt: true)
+        FocusReader.registerForAccessibility()
         openAccessibilitySettings()
+    }
+
+    /// macOS's own prompt, which adds Takes to the list: for when it isn't there.
+    func promptAccessibility() {
+        _ = FocusReader.isTrusted(prompt: true)
     }
 
     func openAccessibilitySettings() {

@@ -778,6 +778,8 @@
 "Show run log" = "הצג את יומן ההפעלות";
 "Show Spotlight search" = "הצג חיפוש Spotlight";
 "Show Takes in Finder" = "הצג את Takes ב-Finder";
+"Takes isn't in the list" = "‏Takes לא מופיע ברשימה";
+"Asks macOS to add Takes to the Accessibility list" = "מבקש מ-macOS להוסיף את Takes לרשימת הנגישות";
 "Show tone" = "הצג טון";
 "Sign in again" = "התחבר שוב";
 "Sign in to ChatGPT again in Settings › Model." = "התחבר שוב ל-ChatGPT בהגדרות › מודל.";

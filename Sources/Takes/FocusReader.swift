@@ -49,6 +49,13 @@ enum FocusReader {
         return AXIsProcessTrustedWithOptions(options)
     }
 
+    /// Asks the system for the focused app, without macOS's prompt. Without access it's refused, but macOS then
+    /// lists Takes in Privacy & Security › Accessibility, switched off.
+    static func registerForAccessibility() {
+        var value: CFTypeRef?
+        _ = AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedApplicationAttribute as CFString, &value)
+    }
+
     /// `allowCopy: false` never sends ⌘A/⌘C, for the `--focus-test` dry run.
     static func snapshot(prefill: Prefill, allowCopy: Bool = true) -> FocusSnapshot {
         let app = NSWorkspace.shared.frontmostApplication
