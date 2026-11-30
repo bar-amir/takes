@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "की सहेजी गई, पर जाँची नहीं गई। %@";
 "Key saved. Looking up %@'s models…" = "की सहेजी गई। %@ के मॉडल ढूँढ रहे हैं…";
 "Keyboard Settings" = "कीबोर्ड सेटिंग्स";
-"Language" = "भाषा";
+"App language" = "ऐप की भाषा";
+"Language you speak" = "जिस भाषा में आप बोलते हैं";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "मेनू और स्क्रीन। सिस्टम सेटिंग्स › सामान्य › भाषा और क्षेत्र में भी सेट होती है।";
+"Restart now" = "अभी रीस्टार्ट करें";
+"Takes switches to %@ when it restarts." = "रीस्टार्ट होने पर Takes %@ में बदल जाएगा।";
 "Languages you write in" = "जिन भाषाओं में आप लिखते हैं";
 "Last run" = "पिछला रन";
 "Latest: “%@” → “%@” · %@, %@" = "नवीनतम: “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,17 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "यह “Takes खोलें” की हॉटकी भी है; दोनों में से एक ही चल सकती है।";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Claude Code का यह संस्करण Takes के लिए बहुत पुराना है। इसे अपडेट करें (टर्मिनल में `claude update` चलाएँ), या सेटिंग्स › मॉडल में कोई दूसरा इंजन चुनें।";
 "Too old (%@)" = "बहुत पुराना (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "विकल्प";
+"Prompt for AI" = "एआई के लिए प्रॉम्प्ट";
+"Casual message" = "अनौपचारिक संदेश";
+"Work chat" = "काम की चैट";
+"A rough ask into a clear prompt." = "अधूरी माँग से साफ़ प्रॉम्प्ट।";
+"Short and warm, the way you text." = "छोटा और आत्मीय, जैसे आप मैसेज करते हैं।";
+"Add" = "जोड़ें";
+"Website…" = "वेबसाइट…";
+"Pick this preset on a website" = "किसी वेबसाइट पर यह प्रीसेट चुनें";
+"Type the site's address, like mail.google.com." = "साइट का पता लिखें, जैसे mail.google.com।";
+"Notion page" = "Notion पेज";
+"Clear, scannable writing for a page." = "पेज के लिए साफ़ और आसानी से पढ़ा जाने वाला लेखन।";

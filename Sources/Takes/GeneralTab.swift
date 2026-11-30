@@ -2,7 +2,7 @@ import AVFoundation
 import AppKit
 import SwiftUI
 
-/// Settings › General: how the panel opens, the clipboard, dictation and what macOS has allowed.
+/// Settings › General: how the panel opens, the clipboard, dictation, the app's language and what macOS has allowed.
 struct GeneralTab: View {
     @ObservedObject var store = Store.shared
     @ObservedObject var monitor = SetupMonitor.shared
@@ -54,6 +54,8 @@ struct GeneralTab: View {
             DictationSettings()
 
             FormSection(header: String(localized: "System")) {
+                AppLanguageRow()
+                FormDivider()
                 FormToggle(String(localized: "Open Takes when I log in"), isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin))
                 FormDivider()
                 FormToggle(String(localized: "Keep the menu bar icon visible"),

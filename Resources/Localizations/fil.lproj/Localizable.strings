@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Na-save ang key, pero hindi ito natingnan. %@";
 "Key saved. Looking up %@'s models…" = "Na-save ang key. Hinahanap ang mga modelo ng %@…";
 "Keyboard Settings" = "Keyboard Settings";
-"Language" = "Wika";
+"App language" = "Wika ng app";
+"Language you speak" = "Wikang sinasalita mo";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Mga menu at screen. Maitatakda rin sa System Settings › General › Language & Region.";
+"Restart now" = "I-restart ngayon";
+"Takes switches to %@ when it restarts." = "Lilipat ang Takes sa %@ kapag nag-restart ito.";
 "Languages you write in" = "Mga wikang ginagamit mo sa pagsulat";
 "Last run" = "Huling takbo";
 "Latest: “%@” → “%@” · %@, %@" = "Pinakabago: “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,17 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Ito rin ang hotkey ng Buksan ang Takes; isa lang sa kanila ang puwedeng gumana.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Masyadong luma ang bersyong ito ng Claude Code para sa Takes. I-update ito (patakbuhin ang `claude update` sa Terminal), o pumili ng ibang engine sa Settings › Modelo.";
 "Too old (%@)" = "Masyadong luma (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "mga bersyon";
+"Prompt for AI" = "Prompt para sa AI";
+"Casual message" = "Kaswal na mensahe";
+"Work chat" = "Work chat";
+"A rough ask into a clear prompt." = "Malabong hiling, ginawang malinaw na prompt.";
+"Short and warm, the way you text." = "Maikli at magiliw, gaya ng pag-text mo.";
+"Add" = "Idagdag";
+"Website…" = "Website…";
+"Pick this preset on a website" = "Piliin ang preset na ito sa isang website";
+"Type the site's address, like mail.google.com." = "I-type ang address ng site, gaya ng mail.google.com.";
+"Notion page" = "Pahina sa Notion";
+"Clear, scannable writing for a page." = "Malinaw at madaling basahing sulat para sa isang pahina.";

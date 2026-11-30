@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Atslēga saglabāta, bet nav pārbaudīta. %@";
 "Key saved. Looking up %@'s models…" = "Atslēga saglabāta. Meklē %@ modeļus…";
 "Keyboard Settings" = "Tastatūras iestatījumi";
-"Language" = "Valoda";
+"App language" = "Lietotnes valoda";
+"Language you speak" = "Valoda, kurā runājat";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Izvēlnes un ekrāni. Iestatāma arī sadaļā Sistēmas iestatījumi › Vispārīgi › Valoda un reģions.";
+"Restart now" = "Restartēt tagad";
+"Takes switches to %@ when it restarts." = "Pēc restartēšanas Takes pārslēgsies uz: %@.";
 "Languages you write in" = "Valodas, kurās rakstāt";
 "Last run" = "Pēdējā palaišana";
 "Latest: “%@” → “%@” · %@, %@" = "Jaunākais: “%@” → “%@” · %@, %@";
@@ -1142,3 +1146,17 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Šis ir arī Atvērt Takes īsinājumtaustiņš; nostrādāt var tikai viens no tiem.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Šī Claude Code versija ir pārāk veca priekš Takes. Atjauniniet to (lietotnē Terminal palaidiet `claude update`) vai izvēlieties citu dzinēju sadaļā Iestatījumi › Modelis.";
 "Too old (%@)" = "Pārāk vecs (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "varianti";
+"Prompt for AI" = "Uzvedne MI";
+"Casual message" = "Brīva ziņa";
+"Work chat" = "Darba čats";
+"A rough ask into a clear prompt." = "Aptuvens lūgums skaidrā uzvednē.";
+"Short and warm, the way you text." = "Īsi un sirsnīgi, kā rakstāt ziņās.";
+"Add" = "Pievienot";
+"Website…" = "Vietne…";
+"Pick this preset on a website" = "Izvēlēties šo sagatavi vietnē";
+"Type the site's address, like mail.google.com." = "Ierakstiet vietnes adresi, piemēram, mail.google.com.";
+"Notion page" = "Notion lapa";
+"Clear, scannable writing for a page." = "Skaidrs, viegli pārskatāms teksts lapai.";

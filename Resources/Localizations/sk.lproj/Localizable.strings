@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Kľúč je uložený, ale nebol skontrolovaný. %@";
 "Key saved. Looking up %@'s models…" = "Kľúč je uložený. Hľadajú sa modely %@…";
 "Keyboard Settings" = "Nastavenia klávesnice";
-"Language" = "Jazyk";
+"App language" = "Jazyk aplikácie";
+"Language you speak" = "Jazyk, ktorým hovoríte";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Ponuky a obrazovky. Nastavuje sa aj v Systémových nastaveniach › Všeobecné › Jazyk a oblasť.";
+"Restart now" = "Reštartovať";
+"Takes switches to %@ when it restarts." = "Po reštarte sa Takes prepne do jazyka %@.";
 "Languages you write in" = "Jazyky, v ktorých píšete";
 "Last run" = "Posledné spustenie";
 "Latest: “%@” → “%@” · %@, %@" = "Posledné: „%@“ → „%@“ · %@, %@";
@@ -1142,3 +1146,17 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Toto je aj skratka Otvoriť Takes; spustiť sa môže len jedna z nich.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Táto verzia Claude Code je pre Takes príliš stará. Aktualizujte ju (spustite `claude update` v Termináli) alebo vyberte iný nástroj v okne Nastavenia › Model.";
 "Too old (%@)" = "Príliš starý (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "verzie";
+"Prompt for AI" = "Prompt pre AI";
+"Casual message" = "Neformálna správa";
+"Work chat" = "Pracovný chat";
+"A rough ask into a clear prompt." = "Hrubé zadanie na jasný prompt.";
+"Short and warm, the way you text." = "Krátko a srdečne, ako píšete správy.";
+"Add" = "Pridať";
+"Website…" = "Web…";
+"Pick this preset on a website" = "Vyberať túto predvoľbu na webe";
+"Type the site's address, like mail.google.com." = "Zadajte adresu webu, napríklad mail.google.com.";
+"Notion page" = "Stránka v Notione";
+"Clear, scannable writing for a page." = "Jasný a prehľadný text pre stránku.";

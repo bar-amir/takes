@@ -329,7 +329,7 @@ final class PanelController {
         close()
         guard case .paste(let replaceAll) = Self.pasteAction(for: focus) else {
             // ⌘V would change nothing there, so no keys are sent and the toast doesn't claim a paste.
-            putOnClipboard(text)
+            putOnClipboard(model.takesAreMarkdown ? Markdown.plain(text) : text)
             toast.show(message: Self.notPastedMessage(.readOnly, app: app, number: number), showUndo: false, near: caretRect,
                        notDone: true, onSaveExample: nil)
             return
@@ -386,7 +386,7 @@ final class PanelController {
     }
 
     private func copy(index: Int, text: String) {
-        putOnClipboard(text)
+        putOnClipboard(model.takesAreMarkdown ? Markdown.plain(text) : text)
         close()
         toast.show(message: String(localized: "Copied take \(index + 1)"), showUndo: false, near: caretRect, onSaveExample: nil)
     }

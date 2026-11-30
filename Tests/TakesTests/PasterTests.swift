@@ -58,11 +58,11 @@ final class PasterTests: XCTestCase {
 
     private func paste(
         _ env: Paster.Environment, text: String = "Thursday works for me.", replaceAll: Bool = true,
-        restore: Bool = true, keepTake: Bool = true
+        restore: Bool = true, keepTake: Bool = true, into box: FocusSnapshot? = nil
     ) async -> Paster.Outcome {
         await withCheckedContinuation { continuation in
             Paster.paste(
-                text, into: target, replaceAll: replaceAll, restoreClipboard: restore, keepTakeIfFieldChanged: keepTake,
+                text, into: box ?? target, replaceAll: replaceAll, restoreClipboard: restore, keepTakeIfFieldChanged: keepTake,
                 cancelled: { [unowned self] in cancelled }, environment: env
             ) { continuation.resume(returning: $0) }
         }
@@ -211,6 +211,167 @@ final class PasterTests: XCTestCase {
         let outcome = await paste(environment(confirm: callOffDuringTheCheck))
         XCTAssertEqual(outcome, .cancelled)
         XCTAssertTrue(keys.isEmpty)
+    }
+
+    // MARK: A text box that keeps mentions and links (Slack)
+
+    private let slackDraft = FocusSnapshot(app: nil, text: "@evan can u look at the doc", source: .field, caretRect: nil)
+    private let slackTake = "@Evan, could you take a look at the doc?"
+
+    /// What Slack's own ⌘C leaves on the clipboard for that draft: its text, and the same in Slack's format.
+    private func slackCopies() {
+        let delta =
+            #"{"ops":[{"insert":"@evan","attributes":{"slackmention":{"id":"U1EVAN","label":"@evan"}}},{"insert":" can u look at "},"#
+            + #"{"insert":"the doc","attributes":{"link":"https://example.com/doc"}}]}"#
+        pasteboard.clearContents()
+        pasteboard.setString(slackDraft.text, forType: .string)
+        pasteboard.setData(ChromiumCustomData.encode([SlackText.format: delta]), forType: ChromiumCustomData.type)
+    }
+
+    /// An app whose text box keeps formatting; `copy` is what its ⌘C does to the clipboard.
+    private func slackEnvironment(copy: @escaping () -> Void) -> Paster.Environment {
+        var env = environment()
+        env.keepsFormatting = { _ in true }
+        env.copyWait = 0.05
+        // Wide enough that a copy landing 0.1 s after ⌘C is still inside it on a busy CI runner.
+        env.lateWait = 0.6
+        env.press = { [unowned self] key in
+            keys.append(Int(key))
+            if Int(key) == kVK_ANSI_C { copy() }
+        }
+        return env
+    }
+
+    private func pastedFormat() -> String? {
+        pasteboard.data(forType: ChromiumCustomData.type).flatMap { ChromiumCustomData.decode($0)[SlackText.format] }
+    }
+
+    func testAPasteIntoSlackCopiesWhatItReplacesAndKeepsTheMention() async throws {
+        let outcome = await paste(slackEnvironment { [unowned self] in slackCopies() }, text: slackTake, into: slackDraft)
+        XCTAssertEqual(outcome, .pasted)
+        XCTAssertEqual(keys, [kVK_ANSI_A, kVK_ANSI_C, kVK_ANSI_V])
+        XCTAssertEqual(pasteboard.string(forType: .string), slackTake, "the take, not the draft that was copied")
+        let format = try XCTUnwrap(pastedFormat())
+        XCTAssertTrue(format.contains("U1EVAN"), "the mention is still that person")
+        XCTAssertTrue(format.contains("example.com"), "the link still has its address")
+        XCTAssertEqual(notes, ["paste sent\twhat the check found\tformatting kept"])
+        XCTAssertFalse(notes.joined().contains("evan"), "the log never holds text")
+    }
+
+    func testTheUsersClipboardComesBackAfterAPasteIntoSlack() async {
+        _ = await paste(slackEnvironment { [unowned self] in slackCopies() }, text: slackTake, into: slackDraft)
+        await settle()
+        XCTAssertEqual(pasteboard.string(forType: .string), "what the user copied")
+        XCTAssertNil(pasteboard.data(forType: ChromiumCustomData.type))
+        XCTAssertEqual(ownWrites, [.take, .takeAgain, .putBack])
+    }
+
+    /// A ⌘V behind a ⌘C the app hasn't handled yet would paste what that copy holds: the user's own text.
+    func testACopyThatNeverLandsSendsNoPasteAndLeavesTheTake() async {
+        let outcome = await paste(slackEnvironment {}, text: slackTake, into: slackDraft)
+        XCTAssertEqual(outcome, .fieldChanged)
+        XCTAssertEqual(keys, [kVK_ANSI_A, kVK_ANSI_C])
+        XCTAssertEqual(pasteboard.string(forType: .string), slackTake, "the take is there to paste by hand")
+        XCTAssertEqual(notes, ["paste not sent\tcopy didn't land"])
+    }
+
+    func testALateCopyIsCoveredWithTheTake() async {
+        let env = slackEnvironment { [unowned self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [unowned self] in slackCopies() }
+        }
+        let outcome = await paste(env, text: slackTake, into: slackDraft)
+        XCTAssertEqual(outcome, .fieldChanged)
+        XCTAssertEqual(keys, [kVK_ANSI_A, kVK_ANSI_C])
+        XCTAssertEqual(pasteboard.string(forType: .string), slackTake, "not the draft the late copy put there")
+    }
+
+    func testALateCopyGivesBackTheUsersClipboardWhenTheCallerSaysNothingWasPasted() async {
+        let env = slackEnvironment { [unowned self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [unowned self] in slackCopies() }
+        }
+        _ = await paste(env, text: slackTake, keepTake: false, into: slackDraft)
+        XCTAssertEqual(pasteboard.string(forType: .string), "what the user copied")
+    }
+
+    func testATakeThatKeptNothingIsPastedPlainNotTheCopiedDraft() async {
+        let take = "Could you review the document?"
+        _ = await paste(slackEnvironment { [unowned self] in slackCopies() }, text: take, into: slackDraft)
+        XCTAssertEqual(pasteboard.string(forType: .string), take)
+        XCTAssertNil(pastedFormat())
+    }
+
+    func testASelectionInSlackIsCopiedWithoutSelectingAll() async {
+        let selection = FocusSnapshot(app: nil, text: slackDraft.text, source: .selection, caretRect: nil)
+        _ = await paste(slackEnvironment { [unowned self] in slackCopies() }, text: slackTake, replaceAll: false, into: selection)
+        XCTAssertEqual(keys, [kVK_ANSI_C, kVK_ANSI_V])
+        XCTAssertNotNil(pastedFormat())
+    }
+
+    func testAnEmptySlackBoxHasNothingToCopy() async {
+        let empty = FocusSnapshot(app: nil, text: "", source: .field, caretRect: nil)
+        _ = await paste(slackEnvironment { XCTFail("nothing to copy") }, text: slackTake, replaceAll: false, into: empty)
+        XCTAssertEqual(keys, [kVK_ANSI_V])
+    }
+
+    func testSomethingCopiedBeforeTheKeysIsNotCopiedOver() async {
+        var env = slackEnvironment { XCTFail("the clipboard is the user's again") }
+        env.confirm = { [unowned self] _, _ in
+            // Copied while the paste waited for the text box.
+            pasteboard.clearContents()
+            pasteboard.setString("copied meanwhile", forType: .string)
+            return true
+        }
+        _ = await paste(env, text: slackTake, into: slackDraft)
+        XCTAssertEqual(keys, [kVK_ANSI_A, kVK_ANSI_V])
+        XCTAssertEqual(pasteboard.string(forType: .string), "copied meanwhile")
+    }
+
+    // MARK: A text box that keeps links and styles as HTML (mail, docs, a browser)
+
+    func testAPasteIntoARichTextBoxKeepsTheLinkAsHTML() async throws {
+        let draft = FocusSnapshot(app: nil, text: "pls check the doc before 5", source: .field, caretRect: nil)
+        let env = slackEnvironment { [unowned self] in
+            pasteboard.clearContents()
+            pasteboard.setString(draft.text, forType: .string)
+            pasteboard.setString(#"<meta charset="utf-8">pls check <a href="https://example.com/doc">the doc</a> before 5"#, forType: .html)
+        }
+        let take = "Could you check the doc before 5?"
+        let outcome = await paste(env, text: take, into: draft)
+        XCTAssertEqual(outcome, .pasted)
+        XCTAssertEqual(keys, [kVK_ANSI_A, kVK_ANSI_C, kVK_ANSI_V])
+        XCTAssertEqual(pasteboard.string(forType: .string), take)
+        let html = try XCTUnwrap(pasteboard.string(forType: .html))
+        XCTAssertTrue(html.contains(#"<a href="https://example.com/doc">the doc</a>"#))
+        XCTAssertNil(pastedFormat(), "no Slack format for an app that isn't Slack")
+        XCTAssertEqual(notes, ["paste sent\twhat the check found\tformatting kept"])
+        await settle()
+        XCTAssertEqual(pasteboard.string(forType: .string), "what the user copied")
+        XCTAssertNil(pasteboard.string(forType: .html))
+    }
+
+    func testAPlainCopyFromARichTextBoxPastesThePlainTake() async {
+        let draft = FocusSnapshot(app: nil, text: "pls check the doc", source: .field, caretRect: nil)
+        let env = slackEnvironment { [unowned self] in
+            pasteboard.clearContents()
+            pasteboard.setString(draft.text, forType: .string)
+        }
+        _ = await paste(env, text: "Could you check the doc?", into: draft)
+        XCTAssertEqual(pasteboard.string(forType: .string), "Could you check the doc?")
+        XCTAssertNil(pasteboard.string(forType: .html))
+        XCTAssertEqual(notes, ["paste sent\twhat the check found"])
+    }
+
+    func testATakeInMarkdownIsPastedFormattedWithItsPlainTextBesideIt() async throws {
+        var draft = FocusSnapshot(app: nil, text: "one\ntwo", source: .field, caretRect: nil)
+        draft.formatted = "- one\n- two"
+        var env = environment()
+        env.keepsFormatting = { _ in false }
+        let outcome = await paste(env, text: "- **One**\n- Two", into: draft)
+        XCTAssertEqual(outcome, .pasted)
+        XCTAssertEqual(keys, [kVK_ANSI_A, kVK_ANSI_V])
+        XCTAssertEqual(pasteboard.string(forType: .string), "• One\n• Two")
+        let html = try XCTUnwrap(pasteboard.string(forType: .html))
+        XCTAssertTrue(html.contains("<ul><li><b>One</b></li><li>Two</li></ul>"))
     }
 
     // MARK: The user's clipboard

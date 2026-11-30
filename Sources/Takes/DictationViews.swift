@@ -186,7 +186,7 @@ struct DictationSettings: View {
                     footer: String(localized: "Speech is turned into text on this Mac and the audio never leaves it, so only languages your Mac can do on its own are listed.")) {
             FormRow(String(localized: "Speak your draft in the panel")) { Kbd("⌘D") }
             FormDivider()
-            FormRow(String(localized: "Language")) {
+            FormRow(String(localized: "Language you speak")) {
                 MenuPicker(options: [(value: "", title: String(localized: "Same as macOS · \(Dictation.displayName(Locale.current))"))]
                                + languages.map { (value: $0.id, title: $0.name) },
                            selection: $store.settings.dictationLanguage)

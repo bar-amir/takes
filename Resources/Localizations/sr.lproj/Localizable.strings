@@ -433,7 +433,11 @@
 "Key saved, but not checked. %@" = "Кључ је сачуван, али није проверен. %@";
 "Key saved. Looking up %@'s models…" = "Кључ је сачуван. Тражим моделе сервиса %@…";
 "Keyboard Settings" = "Подешавања тастатуре";
-"Language" = "Језик";
+"App language" = "Језик апликације";
+"Language you speak" = "Језик којим говорите";
+"Menus and screens. Also set in System Settings › General › Language & Region." = "Менији и екрани. Подешава се и у Подешавањима система › Опште › Језик и регион.";
+"Restart now" = "Поново покрени";
+"Takes switches to %@ when it restarts." = "Takes ће после поновног покретања прећи на %@.";
 "Languages you write in" = "Језици на којима пишете";
 "Last run" = "Последње покретање";
 "Latest: “%@” → “%@” · %@, %@" = "Последње: „%@” → „%@” · %@, %@";
@@ -1142,3 +1146,17 @@
 "This is the Open Takes hotkey too; only one of them can fire." = "Ово је и пречица за Отвори Takes; само једна од њих може да се активира.";
 "This version of Claude Code is too old for Takes. Update it (run `claude update` in Terminal), or pick another engine in Settings › Model." = "Ова верзија Claude Code-а је престара за Takes. Ажурирајте је (покрените `claude update` у Терминалу) или изаберите други сервис у Подешавањима › Модел.";
 "Too old (%@)" = "Престаро (%@)";
+
+/* Key hint: ⌃1–5 sets the number of takes */
+"takes" = "варијанте";
+"Prompt for AI" = "Упит за AI";
+"Casual message" = "Опуштена порука";
+"Work chat" = "Пословни чет";
+"A rough ask into a clear prompt." = "Груба замисао у јасан упит.";
+"Short and warm, the way you text." = "Кратко и топло, као када се дописујете.";
+"Add" = "Додај";
+"Website…" = "Веб-сајт…";
+"Pick this preset on a website" = "Изабери овај шаблон на веб-сајту";
+"Type the site's address, like mail.google.com." = "Унесите адресу сајта, нпр. mail.google.com.";
+"Notion page" = "Страница у Notion-у";
+"Clear, scannable writing for a page." = "Јасан и прегледан текст за страницу.";

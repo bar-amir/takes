@@ -10,7 +10,7 @@ Include:
 
 - what you found and what an attacker could do with it;
 - how to reproduce it (steps, a proof of concept, or a draft or file that triggers it);
-- the Takes version (Takes menu › About), the macOS version, and the engine you used.
+- the Takes version (menu-bar icon › About Takes), the macOS version, and the engine you used.
 
 If the problem affects Sign in with ChatGPT (the "Your ChatGPT plan" engine), we also report it to OpenAI promptly, as its [Sign in with ChatGPT terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) require, through OpenAI's [coordinated vulnerability disclosure policy](https://openai.com/policies/coordinated-vulnerability-disclosure-policy/). You're welcome to report it there yourself too. A problem in Claude Code, Sparkle, Ollama, LM Studio or a provider's API belongs with that project; tell us too if it affects Takes users.
 
@@ -48,7 +48,7 @@ Research done in good faith under this policy is welcome: we won't take legal ac
 
 ## Supported versions
 
-Only the latest release gets security fixes. Automatic updates (Takes menu › Check for Updates…) keep you on it.
+Only the latest release gets security fixes. Automatic updates (menu-bar icon › Check for Updates…) keep you on it.
 
 ## How releases are protected
 
