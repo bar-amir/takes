@@ -129,6 +129,8 @@ final class PanelModel: ObservableObject {
     var displayAppName: String { previewAppName ?? focus?.app?.localizedName ?? String(localized: "the focused app") }
     var appURL: URL? { previewAppName != nil ? previewAppURL : focus?.app?.bundleURL }
     var appBundleID: String? { focus?.app?.bundleIdentifier }
+    /// Whether the takes are written in Markdown, from a draft read with its formatting.
+    var takesAreMarkdown: Bool { focus?.formatted != nil }
     /// The website the text box is on, when it's on a web page.
     var appSite: String? { focus?.site }
 
@@ -382,11 +384,21 @@ final class PanelModel: ObservableObject {
     }
 
     private func run(_ mode: PromptBuilder.Mode) {
-        let draft = self.draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        var draft = self.draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !draft.isEmpty else { return }
+        // The draft as read, with its formatting: the model gets it as Markdown. Once it is edited here, only
+        // the plain text is known, and the takes are plain again.
+        if let formatted = focus?.formatted {
+            if draft == (focus?.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines) {
+                draft = formatted
+            } else {
+                focus?.formatted = nil
+            }
+        }
         var request = EngineRequest(
             system: PromptBuilder.system(preset: preset, takes: takeCount, rules: store.settings.voiceRules,
-                                         hasContext: promptContext != nil, fresh: mode.isFresh),
+                                         hasContext: promptContext != nil, formatted: focus?.formatted != nil,
+                                         fresh: mode.isFresh),
             user: PromptBuilder.user(draft: draft, mode: mode, takes: takeCount, context: promptContext),
             takes: takeCount, model: modelID, effort: effort)
         let engine = makeEngine(store.settings)

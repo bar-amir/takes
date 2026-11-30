@@ -20,6 +20,9 @@ struct FocusSnapshot {
     /// False when the text is known to take no typing (a selection on a web page). A take can't be pasted there,
     /// so it's left on the clipboard instead.
     var editable = true
+    /// The draft with its formatting, as Markdown, when the app's own copy of it had any (`FormattedDraft`). Takes
+    /// written from it are Markdown too, and are pasted back formatted.
+    var formatted: String? = nil
     /// The website the text box is on ("mail.google.com"), when it's on a web page, so a preset can be picked for it.
     /// Only the host is kept, and it's never logged.
     var site: String? = nil
@@ -29,8 +32,10 @@ struct FocusSnapshot {
 
     /// The same text box once a take has replaced everything in it, so a later paste checks for the take.
     func holding(_ text: String) -> FocusSnapshot {
-        FocusSnapshot(app: app, text: text, source: source, caretRect: caretRect, element: element, method: method, editable: editable,
-                      site: site)
+        // A take written in Markdown is in the box as its plain text.
+        let held = formatted != nil ? Markdown.plain(text) : text
+        return FocusSnapshot(app: app, text: held, source: source, caretRect: caretRect, element: element, method: method, editable: editable,
+                             site: site)
     }
 }
 
@@ -142,10 +147,22 @@ enum FocusReader {
             return result("", editable ? .field : .none, caret, "prefill off")
         }
 
+        /// Adds the draft's formatting, from the app's own copy, in an app whose text boxes hold it. A one-line
+        /// field holds none, and isn't copied from.
+        func withFormatting(_ read: (FocusSnapshot, role: String)) -> (FocusSnapshot, role: String) {
+            guard read.0.editable, role != (kAXTextFieldRole as String), KeptFormatting.applies(to: read.0), keysAllowed(),
+                let markdown = formatting(of: read.0.text, selection: read.0.source == .selection, element: element, app: app)
+            else { return read }
+            var snapshot = read.0
+            snapshot.formatted = markdown
+            snapshot.method += " + formatting"
+            return (snapshot, read.role)
+        }
+
         if let selected: String = copy(element, kAXSelectedTextAttribute), !selected.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             // A selection in text that can't be edited (a web page) is still worth rewriting, but the take
             // can't go back there.
-            return result(selected, .selection, caret, "AXSelectedText", editable: !isReadOnly(element, role: role))
+            return withFormatting(result(selected, .selection, caret, "AXSelectedText", editable: !isReadOnly(element, role: role)))
         }
         if prefill == .selectionOnly {
             // Some apps don't report selections; ⌘C without ⌘A copies only what's selected.
@@ -159,7 +176,7 @@ enum FocusReader {
         guard textBox || editable else { return result("", .none, caret, "not a text field") }
         switch afterRead(readText(element), textBox: textBox) {
         case .use(let text, let method):
-            return result(text, .field, caret, method)
+            return withFormatting(result(text, .field, caret, method))
         case .tooLong(let method):
             // Known to be over the limit: it is never selected and copied, and never passes for an empty box.
             return result("", .tooLong, caret, method)
@@ -522,7 +539,23 @@ enum FocusReader {
     /// Copies from the frontmost app with ⌘C (after ⌘A when `selectAll`), then restores the clipboard.
     /// The ⌘A is undone every time, so the box is left as it was found, whether or not the copy is used: text
     /// left selected is replaced by the next key typed there. A paste that replaces everything sends its own ⌘A.
-    private static func copyFromApp(selectAll: Bool, element: AXUIElement) -> Copied {
+    /// The draft's formatting as Markdown, from the app's own copy of the box (⌘A ⌘C) or of the selection (⌘C).
+    /// Nil when the copy has none, or isn't the text that was read.
+    private static func formatting(of text: String, selection: Bool, element: AXUIElement, app: NSRunningApplication?) -> String? {
+        var lines: [Markdown.Line]?
+        let types: [NSPasteboard.PasteboardType] =
+            app?.bundleIdentifier == SlackText.bundleID ? [ChromiumCustomData.type] : [.html, .rtf]
+        let copied = copyFromApp(selectAll: !selection, element: element) { pasteboard in
+            // A copy lands one type at a time, the plain text first: give the app's own format a moment to follow.
+            let written = Date().addingTimeInterval(0.05)
+            while pasteboard.availableType(from: types) == nil && Date() < written { Thread.sleep(forTimeInterval: 0.005) }
+            lines = FormattedDraft.lines(copied: pasteboard)
+        }
+        guard case .text = copied else { return nil }
+        return FormattedDraft.markdown(lines, matching: text)
+    }
+
+    private static func copyFromApp(selectAll: Bool, element: AXUIElement, reading: ((NSPasteboard) -> Void)? = nil) -> Copied {
         let env = copyEnvironment
         let pasteboard = env.pasteboard
         // A restore Takes still owes (the last paste's, or an earlier late copy's) goes first: what is saved
@@ -540,6 +573,7 @@ enum FocusReader {
         let arrived = pasteboard.changeCount != before
         var text: String?
         if arrived {
+            reading?(pasteboard)
             let copyCount = pasteboard.changeCount
             text = pasteboard.string(forType: .string)
             // Put the clipboard back only while it still holds this copy.

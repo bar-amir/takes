@@ -79,6 +79,18 @@ final class SlackTextTests: XCTestCase {
             [mention("@Evan", id: "U1"), plain(", the doc is ready. Thanks "), mention("@Evan", id: "U1"), plain("!")] as NSArray)
     }
 
+    func testAFullNameMentionIsKeptWhenTheTakeUsesTheFirstName() {
+        let draft = [mention("@Moshe Levi", id: "U1"), plain(" "), mention("@Matan", id: "U2"), plain(" agree?")]
+        XCTAssertEqual(
+            ops("Agree @Moshe @Matan?", from: draft),
+            [plain("Agree "), mention("@Moshe Levi", id: "U1"), plain(" "), mention("@Matan", id: "U2"), plain("?")] as NSArray)
+    }
+
+    func testAFirstNameTwoPeopleShareIsNotGuessed() {
+        let draft = [mention("@Moshe Levi", id: "U1"), plain(" "), mention("@Moshe Cohen", id: "U2"), plain(" agree?")]
+        XCTAssertNil(ops("Agree @Moshe?", from: draft))
+    }
+
     func testALinkIsGivenOutOnlyAsOftenAsTheDraftHadIt() {
         let take = "Click here, not here."
         XCTAssertEqual(

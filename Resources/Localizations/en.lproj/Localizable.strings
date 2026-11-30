@@ -27,7 +27,7 @@
 /* EnglishCoachViews.swift:625 */
 " · “close the light” → “turn off the light” · 4th time" = " · “close the light” → “turn off the light” · 4th time";
 
-/* Seconds · PanelModel.swift:450, PanelViews.swift:873 */
+/* Seconds · PanelModel.swift:462, PanelViews.swift:873 */
 "%.1f s" = "%.1f s";
 
 /* ChatGPTEngine.swift:182 */
@@ -204,10 +204,10 @@
 /* PanelViews.swift:308, ReplyContext.swift:44 */
 "%lld words" = "%lld words";
 
-/* PanelViews.swift:1051 */
+/* PanelViews.swift:1055 */
 "%lld words · ⌥ hides changes · ⌘C copies" = "%lld words · ⌥ hides changes · ⌘C copies";
 
-/* PanelViews.swift:1050 */
+/* PanelViews.swift:1054 */
 "%lld words · ⌥ shows changes · ⌘C copies" = "%lld words · ⌥ shows changes · ⌘C copies";
 
 /* ReplyContext.swift:43 */
@@ -363,7 +363,7 @@
 /* EnglishCoachViews.swift:934 */
 "All presets that write English (%lld)" = "All presets that write English (%lld)";
 
-/* PanelModel.swift:451 */
+/* PanelModel.swift:463 */
 "all takes %@" = "all takes %@";
 
 /* Onboarding.swift:14 */
@@ -921,7 +921,7 @@
 /* PresetsTab.swift:306 */
 "couldn't read %@, which were reset" = "couldn't read %@, which were reset";
 
-/* PanelModel.swift:145 */
+/* PanelModel.swift:147 */
 "Couldn't read the field" = "Couldn't read the field";
 
 /* ToneCheck.swift:145 */
@@ -1179,7 +1179,7 @@
 /* EnglishCoachViews.swift:1054 */
 "First language" = "First language";
 
-/* PanelModel.swift:451 */
+/* PanelModel.swift:463 */
 "first words %@" = "first words %@";
 
 /* EngineTab.swift:68 */
@@ -1224,13 +1224,13 @@
 /* ReplyContext.swift:51 */
 "from the clipboard" = "from the clipboard";
 
-/* PanelModel.swift:141 */
+/* PanelModel.swift:143 */
 "From the field" = "From the field";
 
 /* EnglishCoachViews.swift:1245 */
 "From your drafts" = "From your drafts";
 
-/* PanelModel.swift:137 */
+/* PanelModel.swift:139 */
 "From your selection" = "From your selection";
 
 /* PresetGalleryView.swift:93 */
@@ -1809,7 +1809,7 @@
 /* InstantMode.swift:89 */
 "Nothing was pasted. %@" = "Nothing was pasted. %@";
 
-/* PanelModel.swift:140 */
+/* PanelModel.swift:142 */
 "Nothing was selected" = "Nothing was selected";
 
 /* EnglishCoachViews.swift:990 */
@@ -2715,16 +2715,16 @@
 /* PerTakeInstructions.swift:51 */
 "Take %@" = "Take %@";
 
-/* HistoryTab.swift:126, PanelViews.swift:1044, PresetsTab.swift:757 */
+/* HistoryTab.swift:126, PanelViews.swift:1048, PresetsTab.swift:757 */
 "TAKE %lld" = "TAKE %lld";
 
-/* PanelViews.swift:1044 */
+/* PanelViews.swift:1048 */
 "TAKE %lld · CHANGES" = "TAKE %lld · CHANGES";
 
-/* PanelViews.swift:1042 */
+/* PanelViews.swift:1046 */
 "TAKE %lld · CUT SHORT" = "TAKE %lld · CUT SHORT";
 
-/* PanelViews.swift:1043 */
+/* PanelViews.swift:1047 */
 "TAKE %lld · WRITING" = "TAKE %lld · WRITING";
 
 /* The hotkey is already used by something else · OnboardingView.swift:670 */
@@ -2787,7 +2787,7 @@
 /* EngineTab.swift:206 */
 "Takes deletes it from your keychain. You'll need to paste it again to write with it." = "Takes deletes it from your keychain. You'll need to paste it again to write with it.";
 
-/* PanelModel.swift:144 */
+/* PanelModel.swift:146 */
 "Takes doesn't read password fields" = "Takes doesn't read password fields";
 
 /* ClaudeInstaller.swift:52 */
@@ -2961,7 +2961,7 @@
 /* ClaudeInstaller.swift:131 */
 "The download took too long, so Takes stopped it. Check your internet connection, then try again." = "The download took too long, so Takes stopped it. Check your internet connection, then try again.";
 
-/* PanelModel.swift:141 */
+/* PanelModel.swift:143 */
 "The field was empty" = "The field was empty";
 
 /* PanelModel.swift:129 */
@@ -2991,7 +2991,7 @@
 /* InstantMode.swift:90 */
 "The model sent back an empty take. Nothing was pasted." = "The model sent back an empty take. Nothing was pasted.";
 
-/* PanelViews.swift:1003 */
+/* PanelViews.swift:1007 */
 "The model stopped before the end, so this take can't be pasted." = "The model stopped before the end, so this take can't be pasted.";
 
 /* LocalEngineViews.swift:240 */
@@ -3027,7 +3027,7 @@
 /* InstantMode.swift:33 */
 "The text box in %@ has too much text to rewrite at once. Select the part you want and try again." = "The text box in %@ has too much text to rewrite at once. Select the part you want and try again.";
 
-/* PanelModel.swift:143 */
+/* PanelModel.swift:145 */
 "The text is too long. Select part of it first" = "The text is too long. Select part of it first";
 
 /* ClaudeInstaller.swift:145 */
