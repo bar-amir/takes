@@ -752,6 +752,9 @@ enum FocusLog {
         write("\(target?.app?.bundleIdentifier ?? "?")\t\(entry)")
     }
 
+    /// A line of the panel's own, such as where the landing ring went. Numbers and states only, never text.
+    static func note(_ entry: String) { write(entry) }
+
     private static func write(_ entry: String) {
         let url = url
         let line = "\(ISO8601DateFormatter().string(from: Date()))\t\(entry)\n"

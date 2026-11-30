@@ -72,12 +72,25 @@ enum Motion {
     static let standard: Double = 0.18
     static let slow: Double = 0.24
     /// Stagger between takes appearing.
-    static let stagger: Double = 0.12
+    static let stagger: Double = 0.06
+    /// A pressed button sinks a little and springs back.
+    static let press = Animation.spring(response: 0.2, dampingFraction: 0.6)
+    /// Takes landing: a spring with a little overshoot, so the cards bounce into place.
+    static let bouncy = Animation.spring(response: 0.42, dampingFraction: 0.68)
 
     static var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
     /// The given animation, or a plain short fade when Reduce Motion is on.
     static func animation(_ animation: Animation = spring) -> Animation {
         reduceMotion ? .easeOut(duration: quick) : animation
+    }
+}
+
+/// A light tap on a Force Touch trackpad when a run starts or a take is pasted. macOS plays it only while a finger
+/// is on the trackpad, so a keyboard user feels nothing.
+@MainActor
+enum Haptics {
+    static func tap() {
+        NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
     }
 }

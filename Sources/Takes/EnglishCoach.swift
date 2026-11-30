@@ -422,8 +422,12 @@ final class CoachRun: ObservableObject {
         }
     }
 
+    /// Whether the last `commit` brought a pattern to its lesson (`CoachStore.reachesLesson`).
+    private(set) var lessonReached = false
+
     /// Saves what the check found for the pasted draft, and returns the nudge to show, if any.
     func commit() -> String? {
+        lessonReached = false
         switch state {
         case .idle: return nil
         case .checking:
@@ -434,7 +438,9 @@ final class CoachRun: ObservableObject {
             let store = CoachStore.shared
             store.record(result, words: WordCounter.count(draft), app: appName)
             state = .idle
-            return store.nudge(for: result.findings, settings: Store.shared.settings.coach)
+            let settings = Store.shared.settings.coach
+            lessonReached = store.reachesLesson(for: result.findings, settings: settings)
+            return store.nudge(for: result.findings, settings: settings)
         }
     }
 
@@ -685,14 +691,25 @@ final class CoachStore: ObservableObject {
 
     /// The line after paste, or nil. At most one per paste.
     func nudge(for findings: [CoachCheck.Finding], settings: CoachSettings) -> String? {
-        guard settings.nudges != .off else { return nil }
-        let candidates = findings.filter { settings.nudges == .anyRepeat || settings.focus.contains($0.pattern) }
-        let ranked = candidates.map { ($0, sightings($0.pattern).count) }.filter { $0.1 >= 2 }.sorted { $0.1 > $1.1 }
-        guard let (finding, count) = ranked.first else { return nil }
+        guard let (finding, count) = nudged(findings, settings: settings) else { return nil }
         let wrong = finding.wrong, right = finding.right, nth = Self.ordinal(count)
         return count >= Self.lessonAt
             ? String(localized: "“\(wrong)” → “\(right)” · \(nth) time this month · lesson ready")
             : String(localized: "“\(wrong)” → “\(right)” · \(nth) time this month")
+    }
+
+    /// Whether the nudge is for a pattern seen exactly `lessonAt` times this month: the paste that makes its lesson
+    /// ready, once, not every paste after it.
+    func reachesLesson(for findings: [CoachCheck.Finding], settings: CoachSettings) -> Bool {
+        nudged(findings, settings: settings)?.1 == Self.lessonAt
+    }
+
+    /// The finding a nudge is about, with its sightings this month: the most repeated one the settings nudge for.
+    private func nudged(_ findings: [CoachCheck.Finding], settings: CoachSettings) -> (CoachCheck.Finding, Int)? {
+        guard settings.nudges != .off else { return nil }
+        let candidates = findings.filter { settings.nudges == .anyRepeat || settings.focus.contains($0.pattern) }
+        let ranked = candidates.map { ($0, sightings($0.pattern).count) }.filter { $0.1 >= 2 }.sorted { $0.1 > $1.1 }
+        return ranked.first
     }
 
     /// "4th", in the language the app is shown in ("4.", "4e").

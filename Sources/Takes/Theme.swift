@@ -78,6 +78,9 @@ struct PrimaryButtonStyle: ButtonStyle {
             .background(RoundedRectangle(cornerRadius: 9).fill(Theme.accent.opacity(configuration.isPressed ? 0.82 : 1)))
             .opacity(isEnabled ? 1 : 0.45)
             .contentShape(Rectangle())
+            // Sinks 6% while held and springs back on release. Reduce Motion: the colour change alone.
+            .scaleEffect(configuration.isPressed && !Motion.reduceMotion ? 0.94 : 1)
+            .animation(Motion.press, value: configuration.isPressed)
     }
 }
 

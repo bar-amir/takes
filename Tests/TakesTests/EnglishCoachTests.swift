@@ -180,6 +180,23 @@ final class EnglishCoachTests: XCTestCase {
         XCTAssertNil(store.nudge(for: first, settings: coach))
     }
 
+    func testLessonIsReachedOnceAtItsCount() {
+        let store = CoachStore(data: CoachData())
+        var coach = CoachSettings()
+        coach.focus = ["conditionals"]
+        let found = [finding("conditionals")]
+        for _ in 1..<CoachStore.lessonAt {
+            store.record(.init(findings: found), words: 20, app: "Slack")
+            XCTAssertFalse(store.reachesLesson(for: found, settings: coach))
+        }
+        store.record(.init(findings: found), words: 20, app: "Slack")
+        XCTAssertTrue(store.reachesLesson(for: found, settings: coach), "the paste that makes the lesson ready")
+        store.record(.init(findings: found), words: 20, app: "Slack")
+        XCTAssertFalse(store.reachesLesson(for: found, settings: coach), "only once")
+        coach.nudges = .off
+        XCTAssertFalse(store.reachesLesson(for: found, settings: coach))
+    }
+
     func testOrdinals() {
         XCTAssertEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 101].map(CoachStore.ordinal),
                        ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "101st"])

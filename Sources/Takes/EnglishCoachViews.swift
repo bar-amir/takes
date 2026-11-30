@@ -18,6 +18,9 @@ struct CoachStrip: View {
     @ObservedObject var run: CoachRun
     @Environment(\.layoutDirection) private var layoutDirection
     @State private var picked = 0
+    /// The note count on the collapsed line. It rolls up to the real count when the notes arrive, and down when
+    /// one is marked "Not a mistake".
+    @State private var shownNotes = 0
 
     var body: some View {
         Group {
@@ -75,8 +78,9 @@ struct CoachStrip: View {
             HStack(spacing: Spacing.item) {
                 HStack(spacing: 0) {
                     Text("Coach").font(.system(size: 13, weight: .bold))
-                    Text(Self.summary(notes: n, showsTop: top != nil && !model.coachExpanded))
+                    Text(Self.summary(notes: n == 0 ? 0 : max(shownNotes, 1), showsTop: top != nil && !model.coachExpanded))
                         .font(.system(size: 13)).foregroundStyle(Theme.controlText)
+                        .contentTransition(.numericText(value: Double(shownNotes)))
                         // A right-to-left line drops the summary's trailing space before the fix.
                         .padding(.trailing, layoutDirection == .rightToLeft && top != nil && !model.coachExpanded ? 4 : 0)
                     if let top, !model.coachExpanded {
@@ -100,6 +104,12 @@ struct CoachStrip: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .onAppear {
+            // From 1, so the line never says "a tip" for a moment on its way to the count.
+            shownNotes = min(n, 1)
+            withAnimation(Motion.animation(.easeOut(duration: Motion.slow))) { shownNotes = n }
+        }
+        .onChange(of: n) { withAnimation(Motion.animation(.easeOut(duration: Motion.slow))) { shownNotes = n } }
         .accessibilityLabel(model.coachExpanded ? Text("Hide the coach's notes") : Text("Show all \(n) coach notes"))
         .accessibilityHint("Command semicolon")
     }
@@ -164,13 +174,18 @@ struct CoachStrip: View {
 
 /// The coach's "checking" state: a soft highlight sweeping across a bar. Still under Reduce Motion.
 struct CoachShimmer: View {
+    var base = Theme.border
+    var highlight = Theme.surface.opacity(0.9)
+    var duration = 1.1
+    /// Lets lines start apart, so the sweep runs down a card rather than across all its lines at once.
+    var delay = 0.0
     @State private var phase: CGFloat = -1
 
     var body: some View {
         GeometryReader { geo in
-            Capsule().fill(Theme.border)
+            Capsule().fill(base)
                 .overlay {
-                    LinearGradient(colors: [.clear, Theme.surface.opacity(0.9), .clear], startPoint: .leading, endPoint: .trailing)
+                    LinearGradient(colors: [.clear, highlight, .clear], startPoint: .leading, endPoint: .trailing)
                         .frame(width: geo.size.width * 0.5)
                         .offset(x: phase * geo.size.width)
                 }
@@ -178,7 +193,7 @@ struct CoachShimmer: View {
         }
         .onAppear {
             guard !Motion.reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: false)) { phase = 1.2 }
+            withAnimation(.easeInOut(duration: duration).repeatForever(autoreverses: false).delay(delay)) { phase = 1.2 }
         }
         .accessibilityHidden(true)
     }

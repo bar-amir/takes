@@ -663,7 +663,7 @@ struct TakesView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            Rule()
+            Rule().overlay { if model.running { WritingSweep() } }
             DraftStrip(draft: model.sourceDraft, run: model.coach)
             Rule()
 
@@ -959,6 +959,12 @@ private struct TakeCard: View {
     @ObservedObject var cache: ChangesCache
     let index: Int
     let ring: Namespace.ID
+    /// False until the card is on screen, so the cards come in one after another as the takes screen opens.
+    @State private var arrived = false
+    /// Set for a moment when the take is whole: the card pops and its border flashes.
+    @State private var landed = false
+    /// The border's breath while the take is being written.
+    @State private var breathing = false
 
     var body: some View {
         let isSelected = model.selected == index
@@ -1004,11 +1010,14 @@ private struct TakeCard: View {
                         Text(model.takes[index])
                     }
                 } else {
+                    // Lines in the shape of a take, with a highlight sweeping across them while it's being written.
                     VStack(alignment: .leading, spacing: 10) {
-                        RoundedRectangle(cornerRadius: 6).fill(Theme.border).frame(height: 12)
-                        RoundedRectangle(cornerRadius: 6).fill(Theme.border).frame(width: 120, height: 12)
+                        placeholderLine(0).frame(height: 12)
+                        placeholderLine(1).frame(height: 12)
+                        placeholderLine(2).frame(width: 120, height: 12)
                     }
                     .padding(.top, 4)
+                    .accessibilityHidden(true)
                 }
             }
             .font(.system(size: 15))
@@ -1040,14 +1049,54 @@ private struct TakeCard: View {
                     .matchedGeometryEffect(id: "ring", in: ring)
             }
         }
+        .overlay {
+            // While the take is being written its border breathes; when it's whole the border flashes once.
+            let writing = model.running && !written
+            RoundedRectangle(cornerRadius: 12)
+                .strokeBorder(Theme.accent, lineWidth: landed ? 2.5 : 1.5)
+                .opacity(landed ? 0.9 : writing ? (breathing ? 0.45 : 0.08) : 0)
+                .allowsHitTesting(false)
+        }
         .contentShape(Rectangle())
-        // Each card rises 6 pt and fades in as its first words land, 120 ms after the one before it.
-        .opacity(hasText || !model.running ? 1 : 0.55)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.cardFrames[index] = $0 }
+        // Each card rises and fades in as its first words land.
+        .opacity(hasText || !model.running ? 1 : 0.7)
         .offset(y: hasText || !model.running ? 0 : 6)
-        .animation(Motion.animation().delay(Double(index) * Motion.stagger), value: hasText)
+        .animation(Motion.animation(), value: hasText)
+        // The selected card sits a little forward; a finished take pops as it lands.
+        .scaleEffect(Motion.reduceMotion ? 1 : (landed ? 1.035 : isSelected && finished ? 1.012 : 1))
+        // As the screen opens, the cards drop in 60 ms apart: up 22 pt from 90%, with a bouncy spring.
+        // Reduce Motion: a fade.
+        .scaleEffect(arrived || Motion.reduceMotion ? 1 : 0.9)
+        .offset(y: arrived || Motion.reduceMotion ? 0 : 22)
+        .opacity(arrived ? 1 : 0)
+        .onAppear {
+            withAnimation(Motion.animation(Motion.bouncy).delay(Double(index) * Motion.stagger)) { arrived = true }
+            guard !Motion.reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { breathing = true }
+        }
+        .onChange(of: written) { _, now in
+            guard now else { return }
+            withAnimation(Motion.animation(Motion.bouncy)) { landed = true }
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(220))
+                withAnimation(Motion.animation(.easeOut(duration: Motion.slow))) { landed = false }
+            }
+        }
+        .animation(Motion.animation(Motion.bouncy), value: isSelected)
         .help(tooltip(finished: finished, fixCount: changes?.fixCount))
         // Never diffs in `body`, and never while the take is being written, so streaming doesn't queue work.
         .task(id: wanted) { if let wanted { await cache.load(wanted) } }
+    }
+
+    /// A grey line, shimmering while the run is going. Still once it stopped (an error) or under Reduce Motion.
+    @ViewBuilder private func placeholderLine(_ line: Int) -> some View {
+        if model.running {
+            CoachShimmer(base: Theme.accentSoft, highlight: Theme.accent.opacity(0.22), duration: 0.85,
+                         delay: Double(index) * 0.12 + Double(line) * 0.08)
+        } else {
+            Capsule().fill(Theme.border)
+        }
     }
 
     /// The preset's instruction for this take, when it has one of its own.
@@ -1111,6 +1160,28 @@ final class ChangesCache: ObservableObject {
         results[key] = changes
         order.append(key)
         if order.count > Self.limit { results[order.removeFirst()] = nil }
+    }
+}
+
+/// A bright band sliding along the rule under the takes header while takes are being written. Nothing under Reduce
+/// Motion.
+private struct WritingSweep: View {
+    @State private var phase: CGFloat = -0.3
+
+    var body: some View {
+        GeometryReader { geo in
+            LinearGradient(colors: [.clear, Theme.accent.opacity(0.7), .clear], startPoint: .leading, endPoint: .trailing)
+                .frame(width: geo.size.width * 0.3, height: 2)
+                .offset(x: phase * geo.size.width, y: -0.5)
+        }
+        .frame(height: 1)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .opacity(Motion.reduceMotion ? 0 : 1)
+        .onAppear {
+            guard !Motion.reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: false)) { phase = 1 }
+        }
     }
 }
 

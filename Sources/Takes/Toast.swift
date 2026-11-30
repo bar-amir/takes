@@ -21,18 +21,24 @@ final class ToastController {
     nonisolated static func pasteToastSeconds(hasCoachNote: Bool) -> TimeInterval { hasCoachNote ? 6 : 3 }
 
     /// `coachNote` is the English coach's nudge, shown as a second line with a way to its lesson.
+    /// `celebrate` marks a coach milestone (a lesson just got ready) with a small burst around the check.
+    /// `onCheck` gets the centre of the toast's check on screen, once it's laid out and placed.
     func show(message: String, showUndo: Bool, near caret: CGRect?, coachNote: String? = nil, notDone: Bool = false,
-              onSaveExample: (() -> Void)?) {
+              celebrate: Bool = false, onCheck: ((CGPoint) -> Void)? = nil, onSaveExample: (() -> Void)?) {
+        let spot = CheckSpot(onCheck: onCheck)
         let view = ToastView(message: message, showUndo: showUndo, coachNote: coachNote, notDone: notDone,
-                             onSaveExample: onSaveExample) { [weak self] in
+                             celebrate: celebrate, onCheckFrame: { spot.rect = $0 }, onSaveExample: onSaveExample) { [weak self] in
             self?.dismiss()
         }
-        present(view, near: caret, hideAfter: Self.pasteToastSeconds(hasCoachNote: coachNote != nil))
+        let frame = present(view, near: caret, hideAfter: Self.pasteToastSeconds(hasCoachNote: coachNote != nil))
+        // A turn of the run loop later, once the toast in its window has been laid out and the check's frame is final.
+        DispatchQueue.main.async { spot.frame = frame }
     }
 
     /// Shows any toast content near the caret. `hideAfter: nil` keeps it up until it's dismissed or replaced; such a
     /// toast (instant mode's "Writing…") isn't dismissed by a click either.
-    func present<V: View>(_ view: V, near caret: CGRect?, hideAfter: TimeInterval?) {
+    @discardableResult
+    func present<V: View>(_ view: V, near caret: CGRect?, hideAfter: TimeInterval?) -> CGRect {
         dismiss(animated: false)
         let clickDismisses = hideAfter != nil
         let hosting = NSHostingView(rootView: ToastHover(content: view, onHover: { [weak self] inside in self?.hover(inside) },
@@ -69,10 +75,12 @@ final class ToastController {
             panel.animator().setFrameOrigin(origin)
         }
 
-        guard let hideAfter else { return }
+        let frame = CGRect(origin: origin, size: size)
+        guard let hideAfter else { return frame }
         schedule(after: hideAfter)
         watchEscape()
         watchClicks()
+        return frame
     }
 
     func dismiss() { dismiss(animated: true) }
@@ -187,15 +195,43 @@ private struct CloseButton: View {
     }
 }
 
+/// Where the toast's check is: its frame in the toast (top left, from SwiftUI) and the toast's frame on screen,
+/// whichever comes first. Once both are known the check's centre on screen goes to `onCheck`, once.
+@MainActor
+private final class CheckSpot {
+    var onCheck: ((CGPoint) -> Void)?
+    var rect: CGRect? { didSet { fire() } }
+    var frame: CGRect? { didSet { fire() } }
+
+    init(onCheck: ((CGPoint) -> Void)?) { self.onCheck = onCheck }
+
+    private func fire() {
+        guard let rect, let frame, let onCheck else { return }
+        self.onCheck = nil
+        let centre = CGPoint(x: frame.minX + rect.midX, y: frame.minY + frame.height - rect.midY)
+        FocusLog.note("landing ring: check \(Int(rect.midX)),\(Int(rect.midY)) in toast \(Int(frame.minX)),\(Int(frame.minY)) "
+            + "\(Int(frame.width))x\(Int(frame.height)) → \(Int(centre.x)),\(Int(centre.y))")
+        onCheck(centre)
+    }
+}
+
 struct ToastView: View {
     let message: String
     let showUndo: Bool
     var coachNote: String?
     /// What the toast reports didn't happen (the take wasn't pasted): a warning mark, not the check of a paste.
     var notDone = false
+    /// A coach milestone: a burst of confetti around the check.
+    var celebrate = false
+    /// The check's frame in the toast, for the landing ring to close around.
+    var onCheckFrame: ((CGRect) -> Void)?
     let onSaveExample: (() -> Void)?
     let onDone: () -> Void
     @State private var saved = false
+    /// Bumped once the toast is up, so the check gives one small bounce.
+    @State private var pulse = 0
+    /// False until the toast is up: the check then pops in.
+    @State private var popped = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -230,6 +266,25 @@ struct ToastView: View {
             Image(systemName: notDone ? "exclamationmark.circle.fill" : "checkmark")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(notDone ? InstantToast.failure : Color(hex: "#7FD4A8"))
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onCheckFrame?($0) }
+                .symbolEffect(.bounce, value: pulse)
+                // The check pops in from small with a green halo that spreads and fades.
+                .scaleEffect(notDone || popped ? 1 : 0.3)
+                .background {
+                    if !notDone {
+                        Circle().fill(Color(hex: "#7FD4A8").opacity(popped ? 0 : 0.45))
+                            .frame(width: 26, height: 26)
+                            .scaleEffect(popped ? 1.6 : 0.4)
+                    }
+                }
+                .overlay { if celebrate && !notDone { ConfettiBurst() } }
+                .task {
+                    // The check lands as the toast finishes rising. Not for a warning, nor under Reduce Motion.
+                    guard !notDone, !Motion.reduceMotion else { popped = true; return }
+                    withAnimation(Motion.bouncy) { popped = true }
+                    try? await Task.sleep(for: .milliseconds(160))
+                    pulse += 1
+                }
             Text(message).font(.system(size: 13))
             if showUndo {
                 HStack(spacing: 4) {
@@ -255,6 +310,37 @@ struct ToastView: View {
                 .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color.white.opacity(0.3)))
                 .disabled(saved)
             }
+        }
+    }
+}
+
+/// A small burst of confetti from the toast's check: a dozen bits fly out about 22 pt and fade, in half a second.
+/// Nothing under Reduce Motion.
+struct ConfettiBurst: View {
+    @State private var out = false
+
+    private static let colors = [Color(hex: "#7FD4A8"), Color(hex: "#F3EBDD"), Color(hex: "#F2B36B"), Color(hex: "#8FB8F5")]
+    private static let count = 12
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<Self.count, id: \.self) { i in
+                let angle = Double(i) / Double(Self.count) * 2 * .pi + (i.isMultiple(of: 2) ? 0 : 0.2)
+                let distance: CGFloat = i.isMultiple(of: 3) ? 16 : 22
+                RoundedRectangle(cornerRadius: 1)
+                    .fill(Self.colors[i % Self.colors.count])
+                    .frame(width: 3, height: i.isMultiple(of: 2) ? 6 : 4)
+                    .rotationEffect(.radians(angle + (out ? 1.2 : 0)))
+                    .offset(x: out ? cos(angle) * distance : 0, y: out ? sin(angle) * distance : 0)
+                    .opacity(out ? 0 : 1)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .opacity(Motion.reduceMotion ? 0 : 1)
+        .onAppear {
+            guard !Motion.reduceMotion else { return }
+            withAnimation(.easeOut(duration: 0.5)) { out = true }
         }
     }
 }
