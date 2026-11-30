@@ -255,8 +255,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         coachItem.isEnabled = false
         modelItem.isEnabled = false
         updateStatusRows()
-        menu.addItem(coachItem)
-        menu.addItem(modelItem)
+        // These two rows outlive each menu (menuNeedsUpdate retitles them), so take them out of the last one first:
+        // AppKit throws if an item is added while it's still in another menu, and that exception, raised from a
+        // main-run-loop block, also drops the other blocks queued with it (onboarding missed Accessibility turning on).
+        Self.move([coachItem, modelItem], to: menu)
 
         menu.addItem(.separator())
         let settings = item(String(localized: "Settings…"), #selector(openPresets))
@@ -280,6 +282,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(withTitle: String(localized: "Quit Takes"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
+    }
+
+    /// Adds `items` to the end of `menu`, taking each out of the menu it's in first.
+    static func move(_ items: [NSMenuItem], to menu: NSMenu) {
+        for item in items {
+            item.menu?.removeItem(item)
+            menu.addItem(item)
+        }
     }
 
     @objc private func reportProblem() { ReportProblem.open() }
