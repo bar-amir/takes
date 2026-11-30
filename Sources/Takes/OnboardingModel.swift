@@ -682,6 +682,8 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
                 paste(take)
                 self?.restoreAfterPractice()
                 self?.window?.makeKeyAndOrderFront(nil)
+                // Out of the box, so ↵ is Continue, as the button shows. A click in the box edits the take.
+                self?.window?.makeFirstResponder(nil)
             }, {
                 cancel()
                 self?.restoreAfterPractice()
