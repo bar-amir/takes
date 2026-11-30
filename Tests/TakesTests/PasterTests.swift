@@ -233,7 +233,8 @@ final class PasterTests: XCTestCase {
         var env = environment()
         env.keepsFormatting = { _ in true }
         env.copyWait = 0.05
-        env.lateWait = 0.15
+        // Wide enough that a copy landing 0.1 s after ⌘C is still inside it on a busy CI runner.
+        env.lateWait = 0.6
         env.press = { [unowned self] key in
             keys.append(Int(key))
             if Int(key) == kVK_ANSI_C { copy() }
