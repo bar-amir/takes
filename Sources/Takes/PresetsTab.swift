@@ -7,6 +7,8 @@ import UniformTypeIdentifiers
 struct PresetsTab: View {
     @ObservedObject var state: SettingsState
     @ObservedObject var store = Store.shared
+    /// The preset being dragged to a new place in the list.
+    @State private var dragging: String?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -119,6 +121,12 @@ struct PresetsTab: View {
         // A long name is cut to one line; the whole name shows on hover.
         .help(preset.name)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        // Drag a row to reorder; the others make room as it passes over them.
+        .onDrag {
+            dragging = preset.id
+            return NSItemProvider(object: preset.id as NSString)
+        }
+        .onDrop(of: [.text], delegate: PresetRowDrop(target: preset.id, dragging: $dragging, store: store))
         .contextMenu {
             Button("Move up") { move(preset, by: -1) }.disabled(index == 0)
             Button("Move down") { move(preset, by: 1) }.disabled(index == store.presets.count - 1)
@@ -186,6 +194,25 @@ struct PresetsTab: View {
         alert.alertStyle = result.summary.imported > 0 ? .informational : .warning
         alert.addButton(withTitle: String(localized: "OK"))
         alert.runModal()
+    }
+}
+
+/// Reorders the list while a row is dragged over another, so the order on screen is the one that is saved.
+private struct PresetRowDrop: DropDelegate {
+    let target: String
+    @Binding var dragging: String?
+    let store: Store
+
+    func dropEntered(info: DropInfo) {
+        guard let dragging, dragging != target else { return }
+        withAnimation(.easeInOut(duration: 0.15)) { store.movePreset(dragging, to: target) }
+    }
+
+    func dropUpdated(info: DropInfo) -> DropProposal? { DropProposal(operation: .move) }
+
+    func performDrop(info: DropInfo) -> Bool {
+        dragging = nil
+        return true
     }
 }
 
