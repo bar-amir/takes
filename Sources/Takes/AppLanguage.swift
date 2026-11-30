@@ -41,8 +41,13 @@ enum AppLanguage {
     /// "Deutsch · German": the language's own name, then its name in the language Takes is shown in when that differs.
     static func name(_ code: String) -> String {
         let native = capitalized(Locale(identifier: code).localizedString(forIdentifier: code) ?? code)
-        let inUI = capitalized(Locale(identifier: shown ?? "en").localizedString(forIdentifier: code) ?? code)
+        let inUI = shownName(code)
         return native == inUI ? native : "\(native) · \(inUI)"
+    }
+
+    /// The language's name in the language Takes is shown in ("German" in English).
+    static func shownName(_ code: String) -> String {
+        capitalized(Locale(identifier: shown ?? "en").localizedString(forIdentifier: code) ?? code)
     }
 
     private static func capitalized(_ name: String) -> String { name.prefix(1).uppercased() + name.dropFirst() }
@@ -72,7 +77,7 @@ struct AppLanguageRow: View {
     private let available = AppLanguage.available()
 
     private var options: [(value: String, title: String)] {
-        let mac = AppLanguage.fromMac(available: available).map(AppLanguage.name) ?? "–"
+        let mac = AppLanguage.fromMac(available: available).map(AppLanguage.shownName) ?? "–"
         return [(value: "", title: String(localized: "Same as macOS · \(mac)"))]
             + available.map { (value: $0, title: AppLanguage.name($0)) }
                 .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
