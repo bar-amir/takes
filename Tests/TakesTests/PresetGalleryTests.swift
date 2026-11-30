@@ -150,6 +150,17 @@ final class StarterAppsTests: XCTestCase {
         XCTAssertEqual(preset(PresetGallery.casual.id, in: presets)?.apps.filter { !$0.isSite }.map(\.name), ["WhatsApp", "Messages"])
     }
 
+    func testNotionAddsNotionPage() {
+        let presets = starters(["notion.id"])
+        let notion = preset(PresetGallery.notion.id, in: presets)
+        XCTAssertEqual(notion?.apps.filter { !$0.isSite }.map(\.bundleID), ["notion.id"])
+        XCTAssertTrue(notion?.apps.contains { $0.siteDomains == ["notion.so", "notion.com"] } ?? false)
+        XCTAssertEqual(presets.firstIndex { $0.id == PresetGallery.notion.id }, 3, "Right after Polish email")
+        XCTAssertNil(preset(PresetGallery.notion.id, in: starters([])), "Notion web alone adds nothing")
+        let page = [notion].compactMap { $0 }
+        XCTAssertEqual(Store.pickedFirst(page, bundleID: "com.google.Chrome", site: "www.notion.so", isBrowser: { _ in true }).count, 1)
+    }
+
     /// Every Mac has Messages, so it alone doesn't add a preset to every install.
     func testMessagesAloneAddsNothing() {
         XCTAssertNil(preset(PresetGallery.casual.id, in: starters(["com.apple.MobileSMS"])))
@@ -170,7 +181,8 @@ final class StarterAppsTests: XCTestCase {
     /// The first preset that lists an app is the one picked there, so no app may be on two starters.
     func testNoAppIsOnTwoStarters() {
         let everything = Set((PresetGallery.teams + PresetGallery.emailApps + PresetGallery.promptForAI.apps
-            + PresetGallery.casual.apps + PresetGallery.slack.apps + PresetGallery.email.apps).filter { !$0.isSite }.map(\.bundleID))
+            + PresetGallery.casual.apps + PresetGallery.notion.apps + PresetGallery.slack.apps + PresetGallery.email.apps)
+            .filter { !$0.isSite }.map(\.bundleID))
         let ids = starters(everything).flatMap { $0.apps.map(\.bundleID) }
         XCTAssertEqual(ids.count, Set(ids).count)
         XCTAssertEqual(Set(ids.filter { !$0.hasPrefix(AppRef.sitePrefix) }), everything)

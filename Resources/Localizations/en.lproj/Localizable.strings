@@ -252,10 +252,10 @@
 /* ReplyContext.swift:43 */
 "1 word, trimmed" = "1 word, trimmed";
 
-/* PresetGallery.swift:265 */
+/* PresetGallery.swift:276 */
 "A clear email body, ask near the top." = "A clear email body, ask near the top.";
 
-/* PresetGallery.swift:273 */
+/* PresetGallery.swift:284 */
 "A clear no that keeps things warm." = "A clear no that keeps things warm.";
 
 /* PerTakeInstructions.swift:45 */
@@ -282,7 +282,7 @@
 /* EnglishCoachViews.swift:575 */
 "A nudge when you repeat one" = "A nudge when you repeat one";
 
-/* PresetGallery.swift:274 */
+/* PresetGallery.swift:285 */
 "A rough ask into a clear prompt." = "A rough ask into a clear prompt.";
 
 /* EnglishCoachViews.swift:682 */
@@ -741,6 +741,9 @@
 /* EnglishCoachViews.swift:1090 */
 "Clear the coach’s data?" = "Clear the coach’s data?";
 
+/* PresetGallery.swift:287 */
+"Clear, scannable writing for a page." = "Clear, scannable writing for a page.";
+
 /* OnboardingView.swift:623 */
 "Click in the box and press %@" = "Click in the box and press %@";
 
@@ -1008,7 +1011,7 @@
 /* OnboardingView.swift:151, OnboardingView.swift:648 */
 "done" = "done";
 
-/* PresetGallery.swift:272 */
+/* PresetGallery.swift:283 */
 "Done, next and blocked." = "Done, next and blocked.";
 
 /* EnglishCoachViews.swift:1264 */
@@ -1146,7 +1149,7 @@
 /* EnglishCoach.swift:150 */
 "False friends" = "False friends";
 
-/* PresetGallery.swift:266 */
+/* PresetGallery.swift:277 */
 "Fewer words, nothing lost." = "Fewer words, nothing lost.";
 
 /* PanelViews.swift:442 */
@@ -1185,7 +1188,7 @@
 /* EnglishCoach.swift:176 */
 "Fixed expressions" = "Fixed expressions";
 
-/* PresetGallery.swift:263 */
+/* PresetGallery.swift:274 */
 "Fixes mistakes only. Keeps your words." = "Fixes mistakes only. Keeps your words.";
 
 /* EnglishCoachViews.swift:1133 */
@@ -1449,7 +1452,7 @@
 /* EnglishCoachViews.swift:1130 */
 "Latest: “%@” → “%@” · %@, %@" = "Latest: “%@” → “%@” · %@, %@";
 
-/* PresetGallery.swift:264 */
+/* PresetGallery.swift:275 */
 "Lead with the answer, warm and brief." = "Lead with the answer, warm and brief.";
 
 /* EnglishCoachViews.swift:553 */
@@ -1779,7 +1782,7 @@
 /* ChatGPTAuth.swift:784 */
 "Not this sign-in" = "Not this sign-in";
 
-/* PresetGallery.swift:271 */
+/* PresetGallery.swift:282 */
 "Notes or a long thread into a short reply." = "Notes or a long thread into a short reply.";
 
 /* EnglishCoachViews.swift:568 */
@@ -1805,6 +1808,9 @@
 
 /* EnglishCoachViews.swift:990 */
 "Nothing yet" = "Nothing yet";
+
+/* PresetGallery.swift:252 */
+"Notion page" = "Notion page";
 
 /* OnboardingView.swift:648 */
 "now" = "now";
@@ -2100,7 +2106,7 @@
 /* PanelViews.swift:182 */
 "Picked for %@. Tab shows every preset." = "Picked for %@. Tab shows every preset.";
 
-/* PresetGallery.swift:270 */
+/* PresetGallery.swift:281 */
 "Plain words for people outside your field." = "Plain words for people outside your field.";
 
 /* Run options: the ChatGPT plan in use · PanelViews.swift:387, PanelViews.swift:407 */
@@ -2124,13 +2130,13 @@
 /* PanelViews.swift:601 */
 "Plus your 1 voice rule" = "Plus your 1 voice rule";
 
-/* PresetGallery.swift:268 */
+/* PresetGallery.swift:279 */
 "Point first, no hedging, still polite." = "Point first, no hedging, still polite.";
 
 /* PresetGallery.swift:153 */
 "Polish email" = "Polish email";
 
-/* PresetGallery.swift:269 */
+/* PresetGallery.swift:280 */
 "Polished for clients and leadership." = "Polished for clients and leadership.";
 
 /* OnboardingView.swift:702 */
@@ -2466,7 +2472,7 @@
 /* ReplyContextView.swift:76 */
 "Shift Command V" = "Shift Command V";
 
-/* PresetGallery.swift:275 */
+/* PresetGallery.swift:286 */
 "Short and warm, the way you text." = "Short and warm, the way you text.";
 
 /* PresetGallery.swift:165, Store.swift:61, Store.swift:861 */
@@ -3096,7 +3102,7 @@
 /* EnglishCoachViews.swift:1018 */
 "Track again" = "Track again";
 
-/* PresetGallery.swift:255 */
+/* PresetGallery.swift:266 */
 "Translate to %@" = "Translate to %@";
 
 /* ChatGPTEngineViews.swift:64, PanelViews.swift:632, PanelViews.swift:634, PanelViews.swift:671, PanelViews.swift:673 */
@@ -3219,7 +3225,7 @@
 /* ChatGPTEngineViews.swift:166, ChatGPTEngineViews.swift:45, OnboardingModel.swift:378 */
 "Waiting for the browser…" = "Waiting for the browser…";
 
-/* PresetGallery.swift:267 */
+/* PresetGallery.swift:278 */
 "Warmer, same message." = "Warmer, same message.";
 
 /* EnglishCoachViews.swift:594 */

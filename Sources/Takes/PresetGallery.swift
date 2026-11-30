@@ -4,7 +4,7 @@ import AppKit
 /// itself never changes. Fresh installs start with `starters`.
 enum PresetGallery {
     static var all: [Preset] {
-        [fitted(slack), .proofread, fitted(email), fitted(promptForAI), fitted(casual), shorter, friendlier, direct, professional,
+        [fitted(slack), .proofread, fitted(email), fitted(promptForAI), fitted(casual), fitted(notion), shorter, friendlier, direct, professional,
          explainSimply, summarize, statusUpdate, decline]
             + translations(for: Store.shared.settings.writingLanguages)
     }
@@ -13,10 +13,10 @@ enum PresetGallery {
     /// language also start with "Translate to …" for each of them.
     static var starters: [Preset] { starters(languages: Store.shared.settings.writingLanguages) }
 
-    /// The starters are tied to the common apps on this Mac (`installed`), and "Prompt for AI" and "Casual message"
-    /// are added only when one of the apps they're for is installed.
+    /// The starters are tied to the common apps on this Mac (`installed`), and "Prompt for AI", "Casual message" and
+    /// "Notion page" are added only when one of the apps they're for is installed.
     static func starters(languages: [String], installed: (String) -> Bool = InstalledApps.contains) -> [Preset] {
-        let forApps = [promptForAI, casual].map { fitted($0, installed: installed) }
+        let forApps = [promptForAI, casual, notion].map { fitted($0, installed: installed) }
             .filter { $0.apps.contains { !$0.isSite && !alwaysInstalled.contains($0.bundleID) } }
         // A rewriting preset comes first: it's the default when no preset is picked for the app.
         return [fitted(slack, installed: installed), .proofread, fitted(email, installed: installed)] + forApps
@@ -25,7 +25,7 @@ enum PresetGallery {
 
     /// A template with the apps on this Mac it's picked in. Slack and Mail stay on their presets as before; Teams and
     /// other email apps join them when installed, and the chat preset is called "Work chat" once it covers Teams too.
-    /// "Prompt for AI" and "Casual message" keep only the apps that are installed. Websites are always kept.
+    /// "Prompt for AI", "Casual message" and "Notion page" keep only the apps that are installed. Websites are always kept.
     static func fitted(_ template: Preset, installed: (String) -> Bool = InstalledApps.contains) -> Preset {
         var preset = template
         switch template.id {
@@ -36,7 +36,7 @@ enum PresetGallery {
         case email.id:
             preset.apps = template.apps.filter { !$0.isSite } + emailApps.filter { installed($0.bundleID) }
                 + template.apps.filter { $0.isSite }
-        case promptForAI.id, casual.id:
+        case promptForAI.id, casual.id, notion.id:
             preset.apps = template.apps.filter { $0.isSite || installed($0.bundleID) }
         default:
             break
@@ -248,6 +248,17 @@ enum PresetGallery {
             .site("discord.com", name: "Discord web"),
         ])
 
+    static let notion = Preset(
+        id: "gallery.notion", name: String(localized: "Notion page"), colorHex: "#0E6E8C",
+        instruction: "Rewrite my draft as clear writing for a Notion page or doc that others will read later: easy to scan, the main point first, every fact and decision I wrote. Keep my headings, lists, to-dos, bold, code and links.",
+        dos: ["The main point or decision up top", "Short paragraphs, one idea each", "Lists where I listed things"],
+        avoid: ["Headings or sections I didn't have", "Chat phrasing like \"hey\" or \"thanks!\"", "Facts, owners or dates I didn't write"],
+        length: .any,
+        apps: [
+            AppRef(bundleID: "notion.id", name: "Notion"),
+            .site("notion.so", "notion.com", name: "Notion web"),
+        ])
+
     /// English keeps the id it had when it was the only translate preset, so copies made then still show as added.
     static func translate(to code: String) -> Preset {
         let name = Languages.englishName(code)
@@ -273,6 +284,7 @@ enum PresetGallery {
         decline.id: String(localized: "A clear no that keeps things warm."),
         promptForAI.id: String(localized: "A rough ask into a clear prompt."),
         casual.id: String(localized: "Short and warm, the way you text."),
+        notion.id: String(localized: "Clear, scannable writing for a page."),
     ]
 }
 
