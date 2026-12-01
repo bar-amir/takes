@@ -9,6 +9,9 @@ import XCTest
 ///   PASTELAB:put <variant>     → puts the sample take on the clipboard in one form (see `put`)
 ///   PASTELAB:arm <label>       → records the next copy (types, HTML/RTF/Slack data, what Takes reads from it)
 ///   PASTELAB:quit              → stops
+/// The same commands, without "PASTELAB:", also come from the file ~/personal/pastelab/cmd (one per write). Those
+/// answer in ~/personal/pastelab/answer instead, and leave the user's clipboard as it was: `put` puts it back after
+/// `holdSeconds`, and an armed copy puts it back right after it is recorded.
 /// Records go to ~/personal/pastelab/log.md. Only armed copies are recorded.
 final class PasteLabTests: XCTestCase {
     static let take = """
@@ -23,6 +26,13 @@ final class PasteLabTests: XCTestCase {
     let pasteboard = NSPasteboard.general
     var ours = -1
     var armed: String?
+    /// The user's clipboard, to put back after a command from the file.
+    var saved: [NSPasteboardItem]?
+    var restoreAt: Date?
+    var fromFile = false
+    let holdSeconds: TimeInterval = 8
+    let commandURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("personal/pastelab/cmd")
+    let answerURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("personal/pastelab/answer")
     let logURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("personal/pastelab/log.md")
 
     func testPasteLab() throws {
@@ -33,6 +43,33 @@ final class PasteLabTests: XCTestCase {
         let end = Date().addingTimeInterval(3 * 60 * 60)
         while Date() < end {
             Thread.sleep(forTimeInterval: 0.1)
+            if let at = restoreAt, Date() >= at {
+                putBack()
+                last = pasteboard.changeCount
+            }
+            if let command = try? String(contentsOf: commandURL, encoding: .utf8) {
+                try? FileManager.default.removeItem(at: commandURL)
+                let line = command.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !line.isEmpty {
+                    if saved == nil { saved = Paster.snapshot(pasteboard) }
+                    fromFile = true
+                    let parts = line.split(separator: " ", maxSplits: 1).map(String.init)
+                    let argument = parts.count > 1 ? parts[1] : ""
+                    switch parts[0] {
+                    case "ping": fileAnswer("pong"); putBack()
+                    case "put":
+                        put(argument)
+                        restoreAt = Date().addingTimeInterval(holdSeconds)
+                        fileAnswer("put \(argument) until \(restoreAt!)")
+                    case "arm": armed = argument; fileAnswer("armed \(argument)")
+                    case "restore": putBack(); fileAnswer("restored")
+                    case "quit": putBack(); fileAnswer("bye"); return
+                    default: fileAnswer("error unknown command \(line)"); putBack()
+                    }
+                    last = pasteboard.changeCount
+                    if parts[0] == "put" { ours = last }
+                }
+            }
             let count = pasteboard.changeCount
             guard count != last else { continue }
             last = count
@@ -55,10 +92,33 @@ final class PasteLabTests: XCTestCase {
                 // Give a copy's later types a moment to land.
                 Thread.sleep(forTimeInterval: 0.3)
                 armed = nil
-                answer(record(label))
+                let summary = record(label)
+                if fromFile {
+                    fileAnswer(summary)
+                    putBack(afterCopy: true)
+                } else {
+                    answer(summary)
+                }
                 last = pasteboard.changeCount
             }
         }
+    }
+
+    /// Puts the user's clipboard back, as saved before the first command from the file.
+    /// Only over the lab's own clipboard: anything the user copied since stays (`afterCopy` is the armed copy).
+    func putBack(afterCopy: Bool = false) {
+        restoreAt = nil
+        fromFile = false
+        guard let items = saved else { return }
+        saved = nil
+        guard afterCopy || pasteboard.changeCount == ours else { return }
+        pasteboard.clearContents()
+        if !items.isEmpty { pasteboard.writeObjects(items) }
+        ours = pasteboard.changeCount
+    }
+
+    func fileAnswer(_ text: String) {
+        try? Data((text + "\n").utf8).write(to: answerURL)
     }
 
     func answer(_ text: String) {
