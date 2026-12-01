@@ -27,7 +27,7 @@ final class PresetGalleryButtonTests: XCTestCase {
         XCTAssertEqual(PresetGallery.addTitle(added, highlightedID: email.id), "Added")
     }
 
-    /// Space checks the highlighted row, and did nothing when the gallery opened on a starter the user already had.
+    /// ↵ adds the highlighted row, and did nothing when the gallery opened on a starter the user already had.
     func testTheGalleryOpensOnTheFirstPresetNotAddedYet() {
         let (email, summarize, shorter) = (templates[0], templates[1], templates[2])
         XCTAssertEqual(PresetGallery.firstToHighlight(templates, in: []), email.id)

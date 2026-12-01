@@ -2,7 +2,7 @@ import XCTest
 
 @testable import Takes
 
-/// Presets are dragged to a new place in Settings › Presets; the order is saved and ⌘1–9 follow it.
+/// Presets are moved up and down in Settings › Presets; the order is saved and ⌘1–9 follow it.
 final class PresetOrderTests: XCTestCase {
     private var folder: URL!
 
@@ -23,25 +23,23 @@ final class PresetOrderTests: XCTestCase {
 
     private func id(_ name: String, in store: Store) -> String { store.presets.first { $0.name == name }!.id }
 
-    func testMovingDownTakesTheTargetsPlace() {
+    func testMoveUpAndDownSwapWithTheNeighbor() {
         let store = store(["A", "B", "C", "D"])
-        store.movePreset(id("A", in: store), to: id("C", in: store))
-        XCTAssertEqual(store.presets.map(\.name), ["B", "C", "A", "D"])
+        store.movePreset(id("B", in: store), by: 1)
+        XCTAssertEqual(store.presets.map(\.name), ["A", "C", "B", "D"])
+        store.movePreset(id("D", in: store), by: -1)
+        XCTAssertEqual(store.presets.map(\.name), ["A", "C", "D", "B"])
     }
 
-    func testMovingUpTakesTheTargetsPlace() {
-        let store = store(["A", "B", "C", "D"])
-        store.movePreset(id("D", in: store), to: id("B", in: store))
-        XCTAssertEqual(store.presets.map(\.name), ["A", "D", "B", "C"])
-    }
-
-    func testOntoItselfOrAnUnknownPresetChangesNothing() {
+    func testPastEitherEndOrAnUnknownPresetChangesNothing() {
         let store = store(["A", "B", "C"])
         var changes = 0
         let watch = store.objectWillChange.sink { changes += 1 }
-        store.movePreset(id("B", in: store), to: id("B", in: store))
-        store.movePreset("missing", to: id("A", in: store))
-        store.movePreset(id("A", in: store), to: "missing")
+        store.movePreset(id("A", in: store), by: -1)
+        store.movePreset(id("C", in: store), by: 1)
+        store.movePreset(id("A", in: store), by: 2)
+        store.movePreset(id("B", in: store), by: 0)
+        store.movePreset("missing", by: 1)
         watch.cancel()
         XCTAssertEqual(store.presets.map(\.name), ["A", "B", "C"])
         XCTAssertEqual(changes, 0)
@@ -54,10 +52,10 @@ final class PresetOrderTests: XCTestCase {
         let store = store(["A", "B", "C"])
         var changes = 0
         let watch = store.objectWillChange.sink { changes += 1 }
-        store.movePreset(id("C", in: store), to: id("A", in: store))
+        store.movePreset(id("C", in: store), by: -1)
         watch.cancel()
         XCTAssertEqual(changes, 1, "one assignment, so presets.json is written once")
-        XCTAssertEqual(Store(folder: folder).presets.map(\.name), ["C", "A", "B"], "the order is there after a relaunch")
+        XCTAssertEqual(Store(folder: folder).presets.map(\.name), ["A", "C", "B"], "the order is there after a relaunch")
     }
 
     @MainActor
@@ -70,7 +68,7 @@ final class PresetOrderTests: XCTestCase {
         let model = PanelModel()
         XCTAssertEqual(model.shortcutNumber(of: first), 1)
 
-        store.movePreset(second.id, to: first.id)
+        store.movePreset(second.id, by: -1)
         XCTAssertEqual(model.shortcutNumber(of: second), 1)
         XCTAssertEqual(model.shortcutNumber(of: first), 2)
         model.choose(number: 1)

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Settings › Presets › Browse presets: ready-made presets with a preview. Check several and add them at once;
-/// each becomes the user's own copy to edit. ↑↓ move, space checks, ↵ adds, Esc closes.
+/// Settings › Presets › Browse presets: ready-made presets with a preview. Each row has an Add button, and ↵ adds
+/// the highlighted one; it becomes the user's own copy to edit. ↑↓ move, Esc closes.
 struct PresetGalleryView: View {
     @ObservedObject var store = Store.shared
     /// Called with the copies just added.
@@ -9,16 +9,15 @@ struct PresetGalleryView: View {
     var onClose: () -> Void = {}
 
     @State var highlightedID = PresetGallery.firstToHighlight(PresetGallery.all, in: Store.shared.presets)
-    @State var checked: Set<String> = []
     @FocusState private var listFocused: Bool
 
     private var templates: [Preset] { PresetGallery.all }
     private var highlighted: Preset? { templates.first { $0.id == highlightedID } }
     private func isAdded(_ template: Preset) -> Bool { PresetGallery.isAdded(template, in: store.presets) }
 
-    /// What ↵ adds: the checked presets, or else the highlighted one if it isn't added yet.
+    /// What ↵ adds: the highlighted preset, if it isn't added yet.
     private var toAdd: [Preset] {
-        PresetGallery.toAdd(templates, checked: checked, highlightedID: highlightedID) { isAdded($0) }
+        PresetGallery.toAdd(templates, checked: [], highlightedID: highlightedID) { isAdded($0) }
     }
 
     private var addTitle: String {
@@ -49,17 +48,11 @@ struct PresetGalleryView: View {
             RowDivider()
 
             HStack(spacing: Spacing.item) {
-                HStack(spacing: 3) {
-                    Kbd("↑"); Kbd("↓")
-                    Text("move ·").font(.system(size: 12)).foregroundStyle(Theme.secondaryText).padding(.horizontal, 2)
-                    Kbd("space")
-                    Text("check").font(.system(size: 12)).foregroundStyle(Theme.secondaryText).padding(.leading, 2)
-                }
                 Spacer()
                 Button(action: onClose) { HStack(spacing: 6) { Text("Cancel"); Kbd("esc") } }
                     .buttonStyle(SecondaryButtonStyle(height: 34))
                     .keyboardShortcut(.cancelAction)
-                Button(action: add) { HStack(spacing: 6) { Text(addTitle); Kbd("↵") } }
+                Button { add(toAdd) } label: { HStack(spacing: 6) { Text(addTitle); Kbd("↵") } }
                     .buttonStyle(PrimaryButtonStyle(height: 34))
                     .keyboardShortcut(.defaultAction)
                     .disabled(toAdd.isEmpty)
@@ -71,11 +64,7 @@ struct PresetGalleryView: View {
         .frame(width: 860, height: 580)
         .foregroundStyle(Theme.text)
         .background(Theme.surface)
-        .onAppear {
-            listFocused = true
-            // A sheet's window isn't key yet when it appears, so focus is asked for again once it is.
-            DispatchQueue.main.async { listFocused = true }
-        }
+        .onAppear { listFocused = true }
     }
 
     private var list: some View {
@@ -90,10 +79,10 @@ struct PresetGalleryView: View {
             .focusable()
             .focusEffectDisabled()
             .focused($listFocused)
-            .defaultFocus($listFocused, true)
             .onKeyPress(.upArrow) { move(-1, proxy); return .handled }
             .onKeyPress(.downArrow) { move(1, proxy); return .handled }
-            .onKeyPress(.space) { toggle(highlightedID); return .handled }
+            // It may open on a row further down: the first preset not added yet.
+            .onAppear { proxy.scrollTo(highlightedID, anchor: .center) }
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Gallery presets")
         }
@@ -103,14 +92,6 @@ struct PresetGalleryView: View {
         let isHighlighted = template.id == highlightedID
         let added = isAdded(template)
         return HStack(spacing: Spacing.inner) {
-            if added {
-                Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.doText)
-                    .frame(width: 16, height: 16)
-                    .accessibilityHidden(true)
-            } else {
-                Checkbox(isOn: Binding(get: { checked.contains(template.id) }, set: { _ in toggle(template.id) }),
-                         label: String(localized: "Add \(template.name)"))
-            }
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     PresetDot(hex: template.colorHex)
@@ -122,20 +103,26 @@ struct PresetGalleryView: View {
                     .font(.system(size: 12)).foregroundStyle(Theme.secondaryText).lineLimit(1)
             }
             Spacer(minLength: 4)
-            if added { Text("Added").font(.system(size: 12)).foregroundStyle(Theme.tertiaryText) }
+            if added {
+                Label("Added", systemImage: "checkmark").font(.system(size: 12)).foregroundStyle(Theme.tertiaryText)
+            } else {
+                Button("Add") { add([template]) }
+                    .buttonStyle(SecondaryButtonStyle(height: 26))
+                    .fixedSize()
+                    .accessibilityLabel(String(localized: "Add \(template.name)"))
+            }
         }
         .padding(.horizontal, Spacing.gutter / 2)
         .frame(height: 50)
         .background(RoundedRectangle(cornerRadius: 8).fill(isHighlighted ? Theme.selectedRow : .clear))
         .contentShape(Rectangle())
-        .onTapGesture(count: 2) { if !added { highlightedID = template.id; checked = []; add() } }
+        .onTapGesture(count: 2) { if !added { highlightedID = template.id; add([template]) } }
         .onTapGesture { highlightedID = template.id; listFocused = true }
         // The name and blurb are cut to one line each; the whole of both shows on hover.
         .help(Text(verbatim: "\(template.name)\n\(PresetGallery.blurb(for: template))"))
         .id(template.id)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityAddTraits(isHighlighted ? .isSelected : [])
-        .accessibilityValue(added ? "Added" : (checked.contains(template.id) ? "Checked" : ""))
     }
 
     private func move(_ delta: Int, _ proxy: ScrollViewProxy) {
@@ -145,17 +132,9 @@ struct PresetGalleryView: View {
         proxy.scrollTo(highlightedID)
     }
 
-    private func toggle(_ id: String) {
-        guard let template = templates.first(where: { $0.id == id }), !isAdded(template) else { return }
-        if checked.contains(id) { checked.remove(id) } else { checked.insert(id) }
-    }
-
-    private func add() {
-        let items = toAdd
+    private func add(_ items: [Preset]) {
         guard !items.isEmpty else { return }
-        let added = PresetGallery.add(items, to: &store.presets)
-        checked = []
-        onAdd(added)
+        onAdd(PresetGallery.add(items, to: &store.presets))
     }
 }
 

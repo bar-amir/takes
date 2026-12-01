@@ -7,14 +7,12 @@ import UniformTypeIdentifiers
 struct PresetsTab: View {
     @ObservedObject var state: SettingsState
     @ObservedObject var store = Store.shared
-    /// The preset being dragged to a new place in the list.
-    @State private var dragging: String?
 
     var body: some View {
         VStack(spacing: 0) {
             SetAsideBanner(store: store)
             HStack(spacing: 0) {
-                sidebar.frame(width: 210)
+                sidebar.frame(width: 240)
                 Rectangle().fill(Theme.formGroupBorder).frame(width: 1)
                 if let index = store.presets.firstIndex(where: { $0.id == state.selectedPresetID }) {
                     VStack(spacing: 0) {
@@ -71,6 +69,16 @@ struct PresetsTab: View {
                     .help("Delete preset…")
                     .accessibilityLabel("Delete preset")
                     .disabled(selected == nil || store.presets.count <= 1)
+                Button { if let selected { move(selected, by: -1) } } label: { Image(systemName: "chevron.up") }
+                    .buttonStyle(SourceListButtonStyle())
+                    .help("Move up")
+                    .accessibilityLabel("Move up")
+                    .disabled(!canMove(selected, by: -1))
+                Button { if let selected { move(selected, by: 1) } } label: { Image(systemName: "chevron.down") }
+                    .buttonStyle(SourceListButtonStyle())
+                    .help("Move down")
+                    .accessibilityLabel("Move down")
+                    .disabled(!canMove(selected, by: 1))
                 Menu {
                     Button("Duplicate") { if let selected { duplicate(selected) } }.disabled(selected == nil)
                     Button("Import…", action: importPresets)
@@ -99,38 +107,31 @@ struct PresetsTab: View {
 
     private func row(_ preset: Preset, index: Int) -> some View {
         let selected = preset.id == state.selectedPresetID
-        // Not a Button: on macOS a button keeps the mouse, so the row couldn't be dragged to reorder.
-        return HStack(spacing: 8) {
-            PresetDot(hex: preset.colorHex)
-            Text(preset.name.isEmpty ? String(localized: "Untitled") : preset.name)
-                .font(.system(size: 13, weight: selected ? .semibold : .regular))
-                .foregroundStyle(selected ? Theme.onAccent : Theme.text)
-                .lineLimit(1)
-            Spacer(minLength: 4)
-            if index < 9 {
-                Text(verbatim: "\u{200E}⌘\(index + 1)").font(.system(size: 11))
-                    .foregroundStyle(selected ? Theme.onAccent.opacity(0.7) : Theme.tertiaryText)
+        return Button { state.selectedPresetID = preset.id } label: {
+            HStack(spacing: 8) {
+                PresetDot(hex: preset.colorHex)
+                Text(preset.name.isEmpty ? String(localized: "Untitled") : preset.name)
+                    .font(.system(size: 13, weight: selected ? .semibold : .regular))
+                    .foregroundStyle(selected ? Theme.onAccent : Theme.text)
+                    .lineLimit(1)
+                Spacer(minLength: 4)
+                if index < 9 {
+                    Text(verbatim: "\u{200E}⌘\(index + 1)").font(.system(size: 11))
+                        .foregroundStyle(selected ? Theme.onAccent.opacity(0.7) : Theme.tertiaryText)
+                }
             }
+            .padding(.horizontal, 10)
+            .frame(height: 30)
+            .background(RoundedRectangle(cornerRadius: 7).fill(selected ? Theme.accent : .clear))
+            .contentShape(Rectangle())
         }
-        .padding(.horizontal, 10)
-        .frame(height: 30)
-        .background(RoundedRectangle(cornerRadius: 7).fill(selected ? Theme.accent : .clear))
-        .contentShape(Rectangle())
-        .onTapGesture { state.selectedPresetID = preset.id }
-        // A long name is cut to one line; the whole name shows on hover, with how to reorder.
-        .help(Text(verbatim: "\(preset.name)\n") + Text("Drag to change the order."))
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityAction { state.selectedPresetID = preset.id }
-        // Drag a row to reorder; the others make room as it passes over them.
-        .onDrag {
-            dragging = preset.id
-            return NSItemProvider(object: preset.id as NSString)
-        }
-        .onDrop(of: [.text], delegate: PresetRowDrop(target: preset.id, dragging: $dragging, store: store))
+        .buttonStyle(.plain)
+        // A long name is cut to one line; the whole name shows on hover.
+        .help(preset.name)
+        .accessibilityAddTraits(selected ? .isSelected : [])
         .contextMenu {
-            Button("Move up") { move(preset, by: -1) }.disabled(index == 0)
-            Button("Move down") { move(preset, by: 1) }.disabled(index == store.presets.count - 1)
+            Button("Move up") { move(preset, by: -1) }.disabled(!canMove(preset, by: -1))
+            Button("Move down") { move(preset, by: 1) }.disabled(!canMove(preset, by: 1))
             Divider()
             Button("Duplicate") { duplicate(preset) }
             Button("Export…") { export(preset) }
@@ -145,11 +146,12 @@ struct PresetsTab: View {
         state.selectedPresetID = preset.id
     }
 
-    private func move(_ preset: Preset, by offset: Int) {
-        guard let index = store.index(of: preset.id) else { return }
-        let target = index + offset
-        guard store.presets.indices.contains(target) else { return }
-        store.presets.swapAt(index, target)
+    /// Up or down one place. ⌘1–9 follow the new order.
+    private func move(_ preset: Preset, by offset: Int) { store.movePreset(preset.id, by: offset) }
+
+    private func canMove(_ preset: Preset?, by offset: Int) -> Bool {
+        guard let preset, let index = store.index(of: preset.id) else { return false }
+        return store.presets.indices.contains(index + offset)
     }
 
     private func duplicate(_ preset: Preset) {
@@ -195,25 +197,6 @@ struct PresetsTab: View {
         alert.alertStyle = result.summary.imported > 0 ? .informational : .warning
         alert.addButton(withTitle: String(localized: "OK"))
         alert.runModal()
-    }
-}
-
-/// Reorders the list while a row is dragged over another, so the order on screen is the one that is saved.
-private struct PresetRowDrop: DropDelegate {
-    let target: String
-    @Binding var dragging: String?
-    let store: Store
-
-    func dropEntered(info: DropInfo) {
-        guard let dragging, dragging != target else { return }
-        withAnimation(.easeInOut(duration: 0.15)) { store.movePreset(dragging, to: target) }
-    }
-
-    func dropUpdated(info: DropInfo) -> DropProposal? { DropProposal(operation: .move) }
-
-    func performDrop(info: DropInfo) -> Bool {
-        dragging = nil
-        return true
     }
 }
 
