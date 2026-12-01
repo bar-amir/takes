@@ -767,6 +767,17 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
             self?.onFinished()
         }
         model.onStepChange = { [weak self] step in self?.stepChanged(step) }
+        // Access allowed: onboarding comes to the front first, then System Settings quits. Quitting it first hands
+        // the screen to whichever app was behind it, which hid this window until the next step brought it back.
+        model.quitSystemSettings = { [weak self] in
+            guard let window = self?.window else { return SystemSettingsApp.quit() }
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 150_000_000)
+                SystemSettingsApp.quit()
+            }
+        }
         model.openPractice = { [weak self] text, frame, paste, cancel in
             self?.openPractice(text, frame, { [weak self] panel in self?.arrangeForPractice(panel: panel) }, { take in
                 paste(take)
