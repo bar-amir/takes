@@ -329,7 +329,7 @@ final class OnboardingEngineActionTests: XCTestCase {
         model.installer = ClaudeInstaller()
         model.engineStatus = .problem("x")
         let cases: [(ClaudeCodeEngine.Status.State, String)] = [
-            (.notInstalled, "Install Claude Code"), (.tooOld("2.0.24"), "Update Claude Code"), (.signedOut, "Sign in to Claude"),
+            (.notInstalled, "Quick install"), (.tooOld("2.0.24"), "Update Claude Code"), (.signedOut, "Sign in to Claude"),
             (.notAnswering, "Check again"), (.couldNotStart("no"), "Check again"), (.stillLooking, "Check again"),
         ]
         for (state, title) in cases {
