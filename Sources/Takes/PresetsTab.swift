@@ -2,8 +2,8 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings › Presets: the source list on the left (with add, remove and reorder under it; + also offers the
-/// ready-made presets), the preset as a grouped form in the middle, and "Try it" on the right.
+/// Settings › Presets: the source list on the left (with add, remove and reorder under it; + also opens the
+/// gallery of ready-made presets), the preset as a grouped form in the middle, and "Try it" on the right.
 struct PresetsTab: View {
     @ObservedObject var state: SettingsState
     @ObservedObject var store = Store.shared
@@ -15,15 +15,35 @@ struct PresetsTab: View {
                 sidebar.frame(width: 270)
                 Rectangle().fill(Theme.formGroupBorder).frame(width: 1)
                 if let preset = selected {
-                    PresetEditor(preset: binding(to: preset))
-                        .id(preset.id)
+                    VStack(spacing: 0) {
+                        if PresetGallery.isUntouchedNew(preset, blank: store.newPreset()) {
+                            GalleryHintBar { state.showGallery = true }
+                        }
+                        PresetEditor(preset: binding(to: preset))
+                            .id(preset.id)
+                    }
                 } else {
-                    Text("Choose a preset, or start from a ready-made one.").font(.system(size: 13)).foregroundStyle(Theme.secondaryText)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    VStack(spacing: 12) {
+                        Text("Choose a preset, or start from a ready-made one.").font(.system(size: 13)).foregroundStyle(Theme.secondaryText)
+                        Button("Browse presets…") { state.showGallery = true }.buttonStyle(SecondaryButtonStyle(height: 30)).fixedSize()
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
         }
         .background(Theme.formBackground)
+        .sheet(isPresented: $state.showGallery) {
+            PresetGalleryView(onAdd: galleryAdded, onClose: { state.showGallery = false })
+        }
+    }
+
+    /// Selects the new copy. A blank "New preset" the gallery was opened from gives way to it.
+    private func galleryAdded(_ added: [Preset]) {
+        if let current = store.preset(id: state.selectedPresetID), PresetGallery.isUntouchedNew(current, blank: store.newPreset()) {
+            store.presets.removeAll { $0.id == current.id }
+        }
+        state.selectedPresetID = added.first?.id ?? store.presets.first?.id
+        state.showGallery = false
     }
 
     private var selected: Preset? { store.preset(id: state.selectedPresetID) }
@@ -50,13 +70,10 @@ struct PresetsTab: View {
             }
             Rectangle().fill(Theme.formGroupBorder).frame(height: 1)
             HStack(spacing: 4) {
-                // A new preset from scratch, or a copy of a ready-made one. The same one can be added more than once.
+                // A new preset from scratch, or one from the gallery of ready-made presets.
                 Menu {
                     Button("New preset", action: addPreset)
-                    Divider()
-                    ForEach(PresetGallery.all) { template in
-                        Button(template.name) { addReadyMade(template) }
-                    }
+                    Button("Browse presets…") { state.showGallery = true }
                 } label: {
                     Image(systemName: "plus")
                 }
@@ -66,7 +83,7 @@ struct PresetsTab: View {
                 .frame(width: 26, height: 22)
                 .background(RoundedRectangle(cornerRadius: 6).fill(Theme.surface))
                 .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.controlBorder))
-                .help("Add ready-made presets")
+                .help("New preset")
                 .accessibilityLabel("New preset")
                 Button { if let selected { delete(selected) } } label: { Image(systemName: "minus") }
                     .buttonStyle(SourceListButtonStyle())
@@ -146,12 +163,6 @@ struct PresetsTab: View {
         state.selectedPresetID = preset.id
     }
 
-    private func addReadyMade(_ template: Preset) {
-        var presets = store.presets
-        let copy = PresetGallery.addCopy(of: template, to: &presets)
-        store.presets = presets
-        state.selectedPresetID = copy.id
-    }
 
     /// Up or down one place. ⌘1–9 follow the new order.
     private func move(_ preset: Preset, by offset: Int) { store.movePreset(preset.id, by: offset) }

@@ -8,6 +8,10 @@ extension Snapshot {
         for dark in [false, true] {
             let suffix = dark ? "dark" : "light"
 
+            let gallery = PresetGalleryView(highlightedID: PresetGallery.email.id)
+            render(gallery, size: CGSize(width: 860, height: 580), dark: dark,
+                   to: url.appendingPathComponent("7-gallery-\(suffix).png"))
+
             let picker = PanelModel()
             picker.reset(focus: FocusSnapshot(app: nil, text: draft, source: .field, caretRect: nil), presetID: Store.shared.presets.first?.id)
             picker.previewAppName = "Slack"
@@ -29,6 +33,9 @@ extension Snapshot {
             state.selectedPresetID = Store.shared.presets.first?.id
             render(SettingsView(state: state), size: CGSize(width: 1040, height: 660), dark: dark,
                    to: url.appendingPathComponent("7-settings-presets-\(suffix).png"))
+
+            render(GalleryHintBar {}.frame(width: 830), size: CGSize(width: 830, height: 48), dark: dark,
+                   to: url.appendingPathComponent("7-new-preset-hint-\(suffix).png"))
         }
     }
 

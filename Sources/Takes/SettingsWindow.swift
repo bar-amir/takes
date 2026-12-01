@@ -41,6 +41,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 final class SettingsState: ObservableObject {
     @Published var tab = SettingsTab.general
     @Published var selectedPresetID: String?
+    @Published var showGallery = false
     /// Where Settings › Coach is: its overview, setup or a lesson.
     @Published var coachScreen = CoachScreen.home
 }
@@ -68,7 +69,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
         window.makeKeyAndOrderFront(nil)
     }
 
-    func show(tab: SettingsTab, newPreset: Bool = false) {
+    func show(tab: SettingsTab, newPreset: Bool = false, gallery: Bool = false) {
         let store = Store.shared
         state.tab = tab
         if newPreset {
@@ -78,6 +79,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
         } else if state.selectedPresetID == nil || store.preset(id: state.selectedPresetID) == nil {
             state.selectedPresetID = store.presets.first?.id
         }
+        if gallery { state.showGallery = true }
 
         let firstShow = window == nil
         let window = self.window ?? makeWindow()

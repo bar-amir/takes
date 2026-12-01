@@ -94,7 +94,7 @@ enum PresetGallery {
         presets.contains { $0.galleryID == template.id || $0.name.caseInsensitiveCompare(template.name) == .orderedSame }
     }
 
-    /// Adds a copy of a ready-made preset from the + menu in Settings › Presets. The same one can be added again:
+    /// Adds a copy of a ready-made preset from the gallery. The same one can be added again:
     /// a second copy gets a name of its own ("Slack 2") and isn't picked automatically in any app, so it doesn't
     /// take the first one's place.
     @discardableResult
@@ -116,6 +116,12 @@ enum PresetGallery {
     /// Runs inside `Store.init`, before settings load, so it reads the Mac's languages rather than `Store.shared`.
     static func initialPresets(existingUser: Bool, languages: [String] = Languages.fromSystem()) -> [Preset] {
         existingUser ? Store.defaultPresets : starters(languages: languages).map(copy(of:))
+    }
+
+    /// A preset just made with "New" and not edited yet: the moment to suggest the gallery instead.
+    static func isUntouchedNew(_ preset: Preset, blank: Preset) -> Bool {
+        preset.name == blank.name && preset.instruction == blank.instruction && preset.dos.isEmpty
+            && preset.avoid.isEmpty && preset.examples.isEmpty && preset.galleryID == nil
     }
 
     // MARK: Templates

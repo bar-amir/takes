@@ -31,7 +31,7 @@ final class PresetGalleryTests: XCTestCase {
         XCTAssertTrue(PresetGallery.isAdded(PresetGallery.direct, in: presets), "Still added after renaming fields")
     }
 
-    /// A ready-made preset can be added again from the + menu. The second copy gets a name of its own and no apps,
+    /// A ready-made preset can be added again from the gallery. The second copy gets a name of its own and no apps,
     /// so the first one stays the one picked automatically in Slack.
     func testAddingAgainMakesANumberedCopyWithoutApps() {
         var presets: [Preset] = []
@@ -80,6 +80,15 @@ final class PresetGalleryTests: XCTestCase {
         }
         let starterIDs = Set(PresetGallery.starters.map(\.id))
         XCTAssertTrue(starterIDs.isSubset(of: Set(all.map(\.id))))
+    }
+
+    func testUntouchedNewPreset() {
+        let blank = Preset(name: "New preset", colorHex: "#2F55E0", instruction: "Rewrite my draft so it is clear and natural.")
+        var preset = blank
+        preset.id = "other"
+        XCTAssertTrue(PresetGallery.isUntouchedNew(preset, blank: blank))
+        preset.dos = ["Be brief"]
+        XCTAssertFalse(PresetGallery.isUntouchedNew(preset, blank: blank))
     }
 
     /// Presets saved before `galleryID` existed still load.
