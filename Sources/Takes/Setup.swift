@@ -359,6 +359,19 @@ final class SetupMonitor: ObservableObject {
     }
 }
 
+/// System Settings, which onboarding opens for Accessibility and closes once access is allowed.
+@MainActor
+enum SystemSettingsApp {
+    static let bundleID = "com.apple.systempreferences"
+
+    static var isRunning: Bool { !NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty }
+
+    /// Asks System Settings to quit, as ⌘Q would.
+    static func quit() {
+        NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).forEach { $0.terminate() }
+    }
+}
+
 /// When setup looks at the model again. A check can start a login shell and `claude auth status`, so it only runs
 /// while a setup, onboarding or Settings window is open, and less often each time it still fails: 5 s after the
 /// first failure, then 10, 20 and 40, then once a minute. Opening a window or changing the engine starts over.

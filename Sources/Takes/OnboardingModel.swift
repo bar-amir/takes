@@ -118,6 +118,11 @@ final class OnboardingModel: ObservableObject {
     var requestAccess: () -> Void = {}
     /// Shows macOS's own Accessibility prompt, which adds Takes to the list when it isn't there.
     var promptAccess: () -> Void = {}
+    /// Whether System Settings is open, and quits it (the app: `SystemSettingsApp`).
+    var systemSettingsRunning: () -> Bool = { false }
+    var quitSystemSettings: () -> Void = {}
+    /// Allow access opened System Settings, which wasn't open before: it's closed again once access is allowed.
+    private var openedSystemSettings = false
     /// Reads whether Accessibility access is allowed now (the app: `FocusReader.isTrusted`).
     var isTrusted: () -> Bool = { false }
     /// Asks Anthropic about a key, and saves one to the keychain; the app uses the real ones.
@@ -223,6 +228,8 @@ final class OnboardingModel: ObservableObject {
         save = { progress in if store.settings.onboarding != progress { store.settings.onboarding = progress } }
         requestAccess = { monitor.requestAccessibility() }
         promptAccess = { monitor.promptAccessibility() }
+        systemSettingsRunning = { SystemSettingsApp.isRunning }
+        quitSystemSettings = { SystemSettingsApp.quit() }
         isTrusted = { FocusReader.isTrusted(prompt: false) }
         checkAPIKey = { await APIKeyCheckCache.shared.check($0, fresh: true) }
         storeAPIKey = { Keychain.setAPIKey($0) }
@@ -358,6 +365,11 @@ final class OnboardingModel: ObservableObject {
         guard passed else { return }
         let step = flow.step
         justPassed = step
+        // Access allowed in the System Settings window this step opened: close it, so onboarding is in front.
+        if step == .accessibility, openedSystemSettings {
+            openedSystemSettings = false
+            quitSystemSettings()
+        }
         let advance = { [weak self] in
             guard let self, self.flow.step == step, self.flow.isCurrentSatisfied else { return }
             self.justPassed = nil
@@ -501,6 +513,8 @@ final class OnboardingModel: ObservableObject {
     /// "Open System Settings" on Allow access. A while later access is checked again; if that check fails, the
     /// troubleshooting (Takes listed but switched on after an update) shows. Before that it would only be in the way.
     func requestAccessibility() {
+        // Left open if the user had it open already: it may hold something of theirs.
+        if !systemSettingsRunning() { openedSystemSettings = true }
         requestAccess()
         let delay = accessibilityHelpDelay
         Task { @MainActor [weak self] in

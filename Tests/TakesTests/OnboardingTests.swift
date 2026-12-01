@@ -374,6 +374,38 @@ final class OnboardingPracticeTests: XCTestCase {
         XCTAssertTrue(model.flow.progress.skipped.contains(.practice))
     }
 
+    func testSystemSettingsClosesOnceAccessIsAllowed() {
+        let granted = OnboardingConditions(accessibility: true, engineReady: false, privacyAccepted: false, hotKeyFree: true)
+        let model = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
+        model.autoAdvanceDelay = 0
+        model.accessibilityHelpDelay = 0
+        var quits = 0
+        model.quitSystemSettings = { quits += 1 }
+        model.primary() // Open System Settings
+        model.setConditions(granted)
+        XCTAssertEqual(quits, 1)
+        XCTAssertEqual(model.step, .engine)
+
+        // System Settings was open before: it's left alone.
+        let already = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
+        already.autoAdvanceDelay = 0
+        already.accessibilityHelpDelay = 0
+        var quitsAlready = 0
+        already.systemSettingsRunning = { true }
+        already.quitSystemSettings = { quitsAlready += 1 }
+        already.primary()
+        already.setConditions(granted)
+        XCTAssertEqual(quitsAlready, 0)
+
+        // Allowed without the button (from System Settings by hand): nothing to close.
+        let byHand = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
+        byHand.autoAdvanceDelay = 0
+        var quitsByHand = 0
+        byHand.quitSystemSettings = { quitsByHand += 1 }
+        byHand.setConditions(granted)
+        XCTAssertEqual(quitsByHand, 0)
+    }
+
     func testAccessGrantedMovesOnAfterTheCheck() {
         let model = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
         model.autoAdvanceDelay = 0
