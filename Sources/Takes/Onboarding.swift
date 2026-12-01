@@ -258,6 +258,9 @@ enum Onboarding {
     /// First launch of a new install: no settings yet, or onboarding started and not finished.
     static func shouldShow(_ settings: AppSettings) -> Bool { !settings.onboarding.finished }
 
+    /// Settings stays closed until onboarding is finished, so setup happens in one place.
+    static func settingsLocked(_ settings: AppSettings) -> Bool { shouldShow(settings) }
+
     static let sampleDraft = "hey can u send me the deck before fri, need to go over it w legal first and they're slow"
 
     /// The ways to connect, in the order Connect a model lists them: the plans, then the API keys, then a model on

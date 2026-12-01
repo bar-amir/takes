@@ -249,7 +249,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             presetMenu.addItem(run)
         }
         presetMenu.addItem(.separator())
-        presetMenu.addItem(item(String(localized: "Edit Presets…"), #selector(openPresets)))
+        // Settings waits for onboarding: without an action, the items show greyed out.
+        let locked = Onboarding.settingsLocked(store.settings)
+        let editPresets = item(String(localized: "Edit Presets…"), #selector(openPresets))
+        if locked { editPresets.action = nil }
+        presetMenu.addItem(editPresets)
         presets.submenu = presetMenu
         menu.addItem(presets)
 
@@ -266,6 +270,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let settings = item(String(localized: "Settings…"), #selector(openPresets))
         settings.keyEquivalent = ","
         settings.keyEquivalentModifierMask = .command
+        if locked { settings.action = nil }
         menu.addItem(settings)
 
         let check = NSMenuItem(title: String(localized: "Check for Updates…"), action: nil, keyEquivalent: "")

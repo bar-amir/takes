@@ -23,6 +23,13 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(OnboardingStep.allCases.filter(\.canSkip), [.practice])
     }
 
+    func testSettingsWaitsForOnboarding() {
+        var settings = AppSettings()
+        XCTAssertTrue(Onboarding.settingsLocked(settings))
+        settings.onboarding.finished = true
+        XCTAssertFalse(Onboarding.settingsLocked(settings))
+    }
+
     func testExistingUsersNeverSeeOnboarding() throws {
         // Settings saved by a version without onboarding.
         let old = #"{"engine":"claudeCode","privacyAccepted":true}"#

@@ -71,6 +71,11 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
 
     func show(tab: SettingsTab, newPreset: Bool = false, gallery: Bool = false) {
         let store = Store.shared
+        // Settings opens once onboarding is finished; until then, every way in brings onboarding forward instead.
+        if Onboarding.settingsLocked(store.settings) {
+            OnboardingWindowController.shared.show()
+            return
+        }
         state.tab = tab
         if newPreset {
             let preset = store.newPreset()
@@ -88,9 +93,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
         window.moveToActiveScreen()
         // Settings shows what setup finds (Accessibility, the model), so it's kept current while the window is open.
         SetupMonitor.shared.window("settings", visible: true)
-        // A Dock icon while Settings is open: clicking another app leaves the window behind it, and without the icon
-        // (or a ⌘Tab entry) there'd be no way back to it.
-        NSApp.setActivationPolicy(.regular)
+        // A Dock icon while Settings is open, so it can be found again behind other apps.
+        DockIcon.shared.show(for: "settings")
         isOpen = true
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
@@ -99,8 +103,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
     func windowWillClose(_ notification: Notification) {
         isOpen = false
         SetupMonitor.shared.window("settings", visible: false)
-        // Back to a menu-bar-only app.
-        NSApp.setActivationPolicy(.accessory)
+        DockIcon.shared.hide(for: "settings")
     }
 
     private func makeWindow() -> NSWindow {

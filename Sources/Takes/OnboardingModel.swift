@@ -742,6 +742,8 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
         let window = self.window ?? makeWindow(model: model)
         self.window = window
         SetupMonitor.shared.window("onboarding", visible: true)
+        // A Dock icon while onboarding is open, as for Settings: a click on another app leaves it behind, not gone.
+        DockIcon.shared.show(for: "onboarding")
         Task { await SetupMonitor.shared.refreshEngineUnlessRecent() }
         window.moveToActiveScreen(screen)
         NSApp.activate(ignoringOtherApps: true)
@@ -752,6 +754,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         SetupMonitor.shared.window("onboarding", visible: false)
+        DockIcon.shared.hide(for: "onboarding")
     }
 
     private func makeModel() -> OnboardingModel {
