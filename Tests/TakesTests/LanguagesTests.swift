@@ -38,7 +38,8 @@ final class LanguagesTests: XCTestCase {
 
     func testOnlyMultilingualPeopleStartWithTranslatePresets() {
         XCTAssertFalse(PresetGallery.starters(languages: ["en"]).contains { $0.name.hasPrefix("Translate") })
-        XCTAssertEqual(PresetGallery.starters(languages: ["he", "en"]).filter { $0.name.hasPrefix("Translate") }.count, 2)
+        XCTAssertEqual(PresetGallery.starters(languages: ["he", "en"]).filter { $0.name.hasPrefix("Translate") }.map(\.name),
+                       ["Translate to English"], "one, into the second language")
     }
 
     func testSettingsWithoutLanguagesFollowTheMac() throws {
@@ -52,7 +53,7 @@ final class LanguagesTests: XCTestCase {
     func testANewInstallStartsWithTheMacsLanguages() {
         let names = PresetGallery.initialPresets(existingUser: false, languages: ["en", "he"]).map(\.name)
         XCTAssertTrue(names.contains("Translate to Hebrew"))
-        XCTAssertTrue(names.contains("Translate to English"))
+        XCTAssertFalse(names.contains("Translate to English"), "only into the second language; the other is in the gallery")
         XCTAssertTrue(names.contains("Proofread"))
         XCTAssertFalse(PresetGallery.initialPresets(existingUser: false, languages: ["en"]).map(\.name).contains("Translate to Hebrew"))
     }

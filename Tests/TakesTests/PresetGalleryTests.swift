@@ -137,7 +137,7 @@ final class StarterAppsTests: XCTestCase {
     func testNothingInstalledKeepsTheUsualStarters() {
         let presets = starters([])
         XCTAssertEqual(presets.map(\.id), [PresetGallery.slack, .proofread, PresetGallery.email, PresetGallery.shorter,
-                                           PresetGallery.friendlier, PresetGallery.direct, PresetGallery.decline].map(\.id))
+                                           PresetGallery.friendlier].map(\.id))
         XCTAssertEqual(preset(PresetGallery.slack.id, in: presets)?.name, PresetGallery.slack.name)
         XCTAssertEqual(preset(PresetGallery.email.id, in: presets)?.apps.filter { !$0.isSite }.map(\.bundleID), ["com.apple.mail"])
         XCTAssertTrue(preset(PresetGallery.email.id, in: presets)?.apps.contains { $0.name == "Gmail" } ?? false, "Websites need no app")
@@ -168,6 +168,21 @@ final class StarterAppsTests: XCTestCase {
         XCTAssertEqual(Store.pickedFirst(page, bundleID: "com.google.Chrome", site: "www.notion.so", isBrowser: { _ in true }).count, 1)
     }
 
+    /// Five at most: the two open places go to the app presets first, in order, and the rest wait in the gallery.
+    func testAFreshInstallStartsWithFive() {
+        let apps: Set<String> = ["com.openai.chat", "net.whatsapp.WhatsApp", "notion.id"]
+        XCTAssertEqual(starters(apps).map(\.id), [PresetGallery.slack, .proofread, PresetGallery.email, PresetGallery.promptForAI,
+                                                  PresetGallery.casual].map(\.id))
+        XCTAssertEqual(starters(["notion.id"]).map(\.id), [PresetGallery.slack, .proofread, PresetGallery.email, PresetGallery.notion,
+                                                          PresetGallery.shorter].map(\.id))
+        let bilingual = PresetGallery.starters(languages: ["he", "en"], installed: { apps.contains($0) })
+        XCTAssertEqual(bilingual.map(\.name).suffix(2), ["Translate to English", PresetGallery.promptForAI.name],
+                       "translating into the second language comes first")
+        for installed: Set<String> in [[], apps] {
+            XCTAssertEqual(starters(installed).count, PresetGallery.starterCount)
+        }
+    }
+
     /// Every Mac has Messages, so it alone doesn't add a preset to every install.
     func testMessagesAloneAddsNothing() {
         XCTAssertNil(preset(PresetGallery.casual.id, in: starters(["com.apple.MobileSMS"])))
@@ -192,7 +207,7 @@ final class StarterAppsTests: XCTestCase {
             .filter { !$0.isSite }.map(\.bundleID))
         let ids = starters(everything).flatMap { $0.apps.map(\.bundleID) }
         XCTAssertEqual(ids.count, Set(ids).count)
-        XCTAssertEqual(Set(ids.filter { !$0.hasPrefix(AppRef.sitePrefix) }), everything)
+        XCTAssertTrue(Set(ids.filter { !$0.hasPrefix(AppRef.sitePrefix) }).isSubset(of: everything))
         let domains = starters(everything).flatMap { $0.apps.compactMap(\.siteDomains).joined() }
         XCTAssertEqual(domains.count, Set(domains).count, "No website on two starters")
     }
