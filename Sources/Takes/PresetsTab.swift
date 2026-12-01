@@ -12,15 +12,15 @@ struct PresetsTab: View {
         VStack(spacing: 0) {
             SetAsideBanner(store: store)
             HStack(spacing: 0) {
-                sidebar.frame(width: 240)
+                sidebar.frame(width: 270)
                 Rectangle().fill(Theme.formGroupBorder).frame(width: 1)
-                if let index = store.presets.firstIndex(where: { $0.id == state.selectedPresetID }) {
+                if let preset = selected {
                     VStack(spacing: 0) {
-                        if PresetGallery.isUntouchedNew(store.presets[index], blank: store.newPreset()) {
+                        if PresetGallery.isUntouchedNew(preset, blank: store.newPreset()) {
                             GalleryHintBar { state.showGallery = true }
                         }
-                        PresetEditor(preset: $store.presets[index])
-                            .id(store.presets[index].id)
+                        PresetEditor(preset: binding(to: preset))
+                            .id(preset.id)
                     }
                 } else {
                     VStack(spacing: 12) {
@@ -48,6 +48,16 @@ struct PresetsTab: View {
     }
 
     private var selected: Preset? { store.preset(id: state.selectedPresetID) }
+
+    /// The editor's preset, found by id each time. A binding by index crashed Takes when a preset was deleted:
+    /// the editor still read the old index, now past the end of the list, before it went away.
+    private func binding(to preset: Preset) -> Binding<Preset> {
+        let id = preset.id
+        return Binding(
+            get: { store.preset(id: id) ?? preset },
+            set: { edited in if let index = store.index(of: id) { store.presets[index] = edited } }
+        )
+    }
 
     private var sidebar: some View {
         VStack(spacing: 0) {
@@ -170,9 +180,11 @@ struct PresetsTab: View {
         guard store.presets.count > 1 else { return }
         guard confirmDestructive(String(localized: "Delete “\(preset.name)”?"), message: String(localized: "You can't undo this."),
                                  button: String(localized: "Delete")) else { return }
+        // The next preset is selected first, so the editor moves off this one before it's gone.
         let index = store.index(of: preset.id) ?? 0
-        store.presets.removeAll { $0.id == preset.id }
-        state.selectedPresetID = store.presets[min(index, store.presets.count - 1)].id
+        let rest = store.presets.filter { $0.id != preset.id }
+        state.selectedPresetID = rest[min(index, rest.count - 1)].id
+        store.presets = rest
     }
 
     private func export(_ preset: Preset) {
