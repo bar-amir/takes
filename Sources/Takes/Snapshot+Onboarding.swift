@@ -22,6 +22,10 @@ extension Snapshot {
             model.claudeState = conditions.engineReady ? .ready : .signedOut
             model.claudeInstalled = true
             model.engineChosen = true
+            model.detected = true
+            // A still: the sample draft is in the box already, not typing itself in.
+            model.typingInterval = 0
+            if step == .done { model.recognizedApps = Onboarding.recognizedAppsInstalled { AppGlyph.url(forBundleID: $0) != nil } }
             return model
         }
         // Claude Code in a given state, picked on Connect a model.
@@ -50,9 +54,16 @@ extension Snapshot {
         nonePicked.engineChosen = false
         nonePicked.claudeInstalled = false
         screens.append(("2-engine-none-picked", nonePicked))
+        let looking = model(.engine, granted)
+        looking.engineChosen = false
+        looking.detected = false
+        screens.append(("2-engine-looking", looking))
         let found = model(.engine, granted)
         found.engineChosen = false
+        found.claudeInstalled = false
         found.localRunning = true
+        found.detected = false
+        found.finishDetecting()
         screens.append(("2-engine-none-picked-found", found))
         let checking = model(.engine, granted)
         checking.engineStatus = .checking
@@ -96,6 +107,9 @@ extension Snapshot {
         var practiceTaken = all
         practiceTaken.hotKeyFree = false
         screens.append(("3-practice-write", model(.practice, all)))
+        let typing = model(.practice, all)
+        typing.practiceText = String(Onboarding.sampleDraft.prefix(38))
+        screens.append(("3-practice-typing", typing))
         let taken = model(.practice, practiceTaken)
         taken.hotKeyOwner = "macOS: Select next source in Input menu"
         taken.hotKeySuggestions = Array(HotKeyChoice.candidates.prefix(3))
@@ -123,6 +137,9 @@ extension Snapshot {
         let loginOn = model(.done, all, history: [.accessibility, .engine, .practice])
         loginOn.launchAtLogin = true
         screens.append(("4-done-login-on", loginOn))
+        let noApps = model(.done, all, history: [.accessibility, .engine, .practice])
+        noApps.recognizedApps = []
+        screens.append(("4-done-no-apps", noApps))
 
         // The provider path, finished here: no key yet, then a key saved and the provider's models listed.
         let providers = ProviderModels.shared

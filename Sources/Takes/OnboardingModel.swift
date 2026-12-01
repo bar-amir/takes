@@ -22,8 +22,14 @@ final class OnboardingModel: ObservableObject {
     @Published var localRunning = false
     /// Ways to connect that are already set up on this Mac (signed in, a key saved, a model running).
     @Published var setUpEngines: Set<EngineKind> = []
-    /// Looking for what's set up on this Mac has finished.
-    var detected = false
+    /// Looking for what's set up on this Mac has finished. Connect a model waits for it, so its order is right
+    /// from the first frame.
+    @Published var detected = false
+    /// Connect a model's options: what's found on this Mac first, set once when looking has finished, so the list
+    /// never reorders under the pointer.
+    @Published private(set) var engineOrder = Onboarding.engineOrder
+    /// Connect a model shows anyway after this long, if looking is slow (Claude Code can take seconds to answer).
+    var detectionTimeout: TimeInterval = 5
     /// An option is highlighted on Connect a model. Until the user picks one, or one is already set up, none is.
     /// Highlighting writes nothing: the engine is saved, and checked, only when the step's button is pressed.
     @Published var engineChosen = false
@@ -78,11 +84,19 @@ final class OnboardingModel: ObservableObject {
         didSet { observeInstaller() }
     }
     @Published var practiceText = Onboarding.sampleDraft
+    /// The sample draft is being typed into the practice box, a letter at a time.
+    @Published private(set) var typingDemo = false
+    private var typingTask: Task<Void, Never>?
+    private var typingDemoPlayed = false
+    /// Seconds between letters of the typing demo.
+    var typingInterval: TimeInterval = 0.018
     @Published var practiceStage = PracticeStage.write
     /// The panel open on the practice box has moved on to writing takes: ↵ was pressed (step 2 of 3).
     @Published var practiceWrote = false
     /// A step that has just become true, shown with its check for a moment before moving on.
     @Published var justPassed: OnboardingStep?
+    /// The recognized apps on this Mac (bundle IDs), for You're set; read when the model is bound to the Mac.
+    @Published var recognizedApps: [String] = []
 
     // Seams: the app wires these to the real Mac; tests and snapshots leave them or use fakes.
     var save: (OnboardingProgress) -> Void = { _ in }
@@ -217,6 +231,7 @@ final class OnboardingModel: ObservableObject {
         readProviderKey = { ProviderModels.shared.readKey() }
         refreshLocal = { await LocalModels.shared.refresh() }
         launchAtLogin = LaunchAtLogin.isEnabled
+        recognizedApps = Onboarding.recognizedAppsInstalled { AppGlyph.url(forBundleID: $0) != nil }
         needsMove = AppLocation.needsMove
         setLaunchAtLogin = { [weak self] on in
             do {
@@ -293,9 +308,33 @@ final class OnboardingModel: ObservableObject {
             if let claude { claudeState = claude.state }
             localRunning = running
             setUpEngines = setUp
-            detected = true
-            preselect()
+            finishDetecting()
         }
+        // Slow to answer: the step shows in its default order rather than keep the user waiting.
+        let timeout = detectionTimeout
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
+            guard let self, !self.detected else { return }
+            self.detected = true
+        }
+    }
+
+    /// Looking has finished: the options are ordered by what was found, then one is highlighted. Once the step is
+    /// on screen (shown after a slow look timed out) the order stays.
+    func finishDetecting() {
+        if !detected {
+            engineOrder = Onboarding.engineOrder(found: foundOnThisMac)
+            detected = true
+        }
+        preselect()
+    }
+
+    /// The ways to connect already on this Mac: set up, or Claude Code installed, or a local model running.
+    var foundOnThisMac: Set<EngineKind> {
+        var found = setUpEngines
+        if claudeInstalled { found.insert(.claudeCode) }
+        if localRunning { found.insert(.local) }
+        return found
     }
 
     /// Highlights the option already set up on this Mac, if the user hasn't picked one: the saved engine when it
@@ -394,6 +433,7 @@ final class OnboardingModel: ObservableObject {
             if checking { return String(localized: "Checking…") }
             if installer.state.isBusy { return String(localized: "Installing…") }
             if claudeState == .ready, !pickedIsSaved { return String(localized: "Continue") }
+            if claudeAction == .install { return String(localized: "Quick install") }
             return claudeAction.title
         }
     }
@@ -585,9 +625,42 @@ final class OnboardingModel: ObservableObject {
 
     // MARK: Practice
 
+    /// Try it opened: the sample draft types itself into the box, unless Reduce Motion is on or the box was
+    /// already changed.
+    func startTypingDemo(reduceMotion: Bool = Motion.reduceMotion) {
+        guard step == .practice, practiceStage == .write, practiceText == Onboarding.sampleDraft, !typingDemoPlayed,
+              !reduceMotion, typingInterval > 0 else { return }
+        typingDemoPlayed = true
+        let draft = Onboarding.sampleDraft
+        let interval = UInt64(typingInterval * 1_000_000_000)
+        practiceText = ""
+        typingDemo = true
+        typingTask = Task { @MainActor [weak self] in
+            var typed = ""
+            for character in draft {
+                try? await Task.sleep(nanoseconds: interval)
+                guard let self, self.typingDemo else { return }
+                typed.append(character)
+                self.practiceText = typed
+            }
+            self?.endTypingDemo(completing: true)
+        }
+    }
+
+    /// The demo stops: the user typed or opened Takes. `completing` fills in the rest of the draft first; a user's
+    /// edit keeps what they typed.
+    func endTypingDemo(completing: Bool) {
+        guard typingDemo else { return }
+        typingDemo = false
+        typingTask?.cancel()
+        typingTask = nil
+        if completing { practiceText = Onboarding.sampleDraft }
+    }
+
     /// The hotkey or "Open Takes" on the practice step: the real panel opens on the practice box.
     func startPractice() {
         guard step == .practice, practiceStage != .panelOpen else { return }
+        endTypingDemo(completing: true)
         practiceStage = .panelOpen
         practiceWrote = false
         openPractice(practiceText, practiceBoxFrame(), { [weak self] take in

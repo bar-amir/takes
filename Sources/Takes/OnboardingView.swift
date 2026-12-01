@@ -357,32 +357,45 @@ private struct EngineStep: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             StepHeader(title: String(localized: "Connect a model"), subtitle: String(localized: "Takes writes with a model under your own account, or with one on this Mac."))
-            // Every option shows when they fit; when an open one makes them too tall, they scroll, with a visible
-            // scroller and a fade at the bottom edge, and where the text goes stays in view below.
-            ViewThatFits(in: .vertical) {
-                options.padding(2)
-                ScrollView {
-                    options.padding(2).padding(.bottom, 24)
+            if model.detected {
+                list.layoutPriority(1)
+                if model.engineChosen {
+                    privacy.padding(.top, Spacing.inner)
                 }
-                .scrollIndicators(.visible)
-                .overlay(alignment: .bottom) {
-                    LinearGradient(colors: [Theme.surface.opacity(0), Theme.surface], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 28)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
+            } else {
+                // Looked for first, so what's already on this Mac is at the top from the first frame.
+                HStack(spacing: Spacing.item) {
+                    ProgressView().controlSize(.small)
+                    Text("Looking at what's on this Mac…").font(.system(size: 13)).foregroundStyle(Theme.secondaryText)
                 }
-            }
-            .layoutPriority(1)
-            if model.engineChosen {
-                privacy.padding(.top, Spacing.inner)
+                .padding(.top, Spacing.inner)
+                .accessibilityElement(children: .combine)
             }
             Spacer(minLength: 0)
         }
     }
 
+    /// Every option shows when they fit; when an open one makes them too tall, they scroll, with a visible
+    /// scroller and a fade at the bottom edge, and where the text goes stays in view below.
+    private var list: some View {
+        ViewThatFits(in: .vertical) {
+            options.padding(2)
+            ScrollView {
+                options.padding(2).padding(.bottom, 24)
+            }
+            .scrollIndicators(.visible)
+            .overlay(alignment: .bottom) {
+                LinearGradient(colors: [Theme.surface.opacity(0), Theme.surface], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 28)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
     private var options: some View {
         VStack(alignment: .leading, spacing: 6) {
-            ForEach(Onboarding.engineOrder, id: \.self) { option($0) }
+            ForEach(model.engineOrder, id: \.self) { option($0) }
         }
     }
 
@@ -435,15 +448,25 @@ private struct EngineStep: View {
 
     private var ready: Bool { model.flow.conditions.engineReady }
 
-    private var statusText: String {
-        if model.engineKind == .claudeCode, model.installer.state.isBusy { return String(localized: "Installing Claude Code") }
-        // Claude Code's problems in a word or two ("Too old (2.0.24)"); the card says what to do.
-        if model.engineKind == .claudeCode, case .problem = model.engineStatus, let state = model.claudeState, state != .ready {
-            return ClaudeCodeAction.badge(for: state).text
+    /// The saved engine's status pill.
+    private var statusPill: StatusPill {
+        let status = model.engineStatus
+        if model.engineKind == .claudeCode, model.installer.state.isBusy {
+            return StatusPill(text: String(localized: "Installing Claude Code"), good: false, waiting: true)
         }
-        switch model.engineStatus {
-        case .checking: return String(localized: "Checking…")
-        case .ready(let text), .problem(let text): return text
+        // Claude Code's problems in a word or two ("Too old (2.0.24)"); the card says what to do.
+        if model.engineKind == .claudeCode, case .problem = status, let state = model.claudeState, state != .ready {
+            // Signed out is the expected next step (also right after installing), not something gone wrong.
+            if state == .signedOut {
+                return model.signInOpened ? StatusPill(text: String(localized: "Waiting for sign-in"), good: false, waiting: true)
+                                          : StatusPill(text: String(localized: "Sign in next"), good: false, calm: true)
+            }
+            return StatusPill(text: ClaudeCodeAction.badge(for: state).text, good: false)
+        }
+        switch status {
+        case .checking: return StatusPill(text: String(localized: "Checking…"), good: false, waiting: true)
+        case .ready(let text): return StatusPill(text: text, good: true)
+        case .problem(let text): return StatusPill(text: text, good: false)
         }
     }
 
@@ -460,8 +483,8 @@ private struct EngineStep: View {
     private func detail(_ kind: EngineKind) -> String {
         switch kind {
         case .claudeCode: return model.claudeInstalled && model.claudeAction == .signIn
-            ? String(localized: "Claude Code is installed. Sign in once in Terminal, and Takes notices on its own. Counts toward your plan's limits.")
-            : String(localized: "Through Claude Code on this Mac. Counts toward your plan's usage limits.")
+            ? String(localized: "Claude Code, Anthropic's free app that connects Takes to your Claude account, is installed. Sign in once, and Takes notices on its own. Counts toward your plan's limits.")
+            : String(localized: "Takes connects to your Claude account through Claude Code, a free app from Anthropic. Takes installs it for you, and you never need to open it. Needs a paid plan (Pro or Max); counts toward its limits.")
         case .apiKey: return String(localized: "Pay per use, billed by Anthropic. Usually a cent or two per run; Takes doesn't cap your spending.")
         case .chatGPT: return String(localized: "Sign in with ChatGPT. Plus or Pro, no extra cost; counts toward your plan's limits.")
         case .provider: return String(localized: "Pay per use, billed by the provider; Takes doesn't cap your spending.")
@@ -487,8 +510,7 @@ private struct EngineStep: View {
                     Text(title(kind)).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
                     // The status line is the saved engine's; a highlighted option that isn't saved yet has none.
                     if selected, model.pickedIsSaved {
-                        let installing = kind == .claudeCode && model.installer.state.isBusy
-                        StatusPill(text: statusText, good: model.engineStatus.isReady, waiting: model.engineStatus == .checking || installing)
+                        statusPill
                     } else if found(kind) {
                         StatusPill(text: String(localized: "Found on this Mac"), good: true)
                     }
@@ -537,7 +559,7 @@ private struct EngineStep: View {
                         ProgressView().controlSize(.small)
                         Text(progress).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.text)
                     }
-                    StepNote(String(localized: "This takes about a minute. Then Terminal opens so you can sign in."))
+                    StepNote(String(localized: "About a minute. Keep this window open; Terminal opens after so you can sign in."))
                 } else {
                     switch model.claudeAction {
                     case .install:
@@ -547,7 +569,7 @@ private struct EngineStep: View {
                             Button("Install it yourself") { NSWorkspace.shared.open(ClaudeInstaller.manualURL) }
                                 .buttonStyle(SecondaryButtonStyle(height: 28))
                         } else {
-                            StepNote(String(localized: "Takes installs it for you from Anthropic, then you sign in once. No password, nothing to type."))
+                            StepNote(String(localized: "Quick install takes about a minute. No password, nothing to type. Then you sign in once."))
                         }
                     case .signIn:
                         if model.signInOpened {
@@ -625,7 +647,7 @@ private struct PracticeStep: View {
                                                                        lineWidth: stage == .pasted ? 1.5 : 1))
                 VStack(alignment: .leading, spacing: 10) {
                     row(1, done: stage != .write, current: stage == .write) {
-                        KeysSentence(sentence: String(localized: "Click in the box and press \(KeysSentence<EmptyView>.marker)")) {
+                        KeysSentence(sentence: String(localized: "Press \(KeysSentence<EmptyView>.marker) in the box")) {
                             BigKeysMini(combo: model.hotKey)
                         }
                     }
@@ -638,6 +660,7 @@ private struct PracticeStep: View {
                 .padding(.top, Spacing.section)
             }
             .background(ScreenFrameReporter { model.practiceAreaFrame = $0 })
+            .onAppear { model.startTypingDemo() }
             if stage == .write {
                 PracticeHotKey(model: model).padding(.top, Spacing.section)
             }
@@ -650,7 +673,12 @@ private struct PracticeStep: View {
     private func row<Label: View>(_ number: Int, done: Bool, current: Bool, @ViewBuilder label: () -> Label) -> some View {
         HStack(spacing: 10) {
             StepBadge(number: number, state: done ? .done : current ? .current : .todo, size: 22)
-            label().opacity(done || current ? 1 : 0.6)
+            // The step to do now is a little bigger and bolder; it settles back once it's done.
+            label()
+                .fontWeight(current ? .semibold : .regular)
+                .scaleEffect(current ? 1.15 : 1, anchor: .leading)
+                .opacity(done || current ? 1 : 0.6)
+                .animation(Motion.animation(), value: current)
         }
         .accessibilityElement(children: .combine)
         .accessibilityValue(done ? "done" : current ? "now" : "")
@@ -710,7 +738,7 @@ private struct PracticeBox: NSViewRepresentable {
     @Binding var text: String
     let model: OnboardingModel
 
-    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text, model: model) }
 
     func makeNSView(context: Context) -> NSScrollView {
         let scroll = NSTextView.scrollableTextView()
@@ -731,6 +759,8 @@ private struct PracticeBox: NSViewRepresentable {
             guard let scroll, let window = scroll.window else { return nil }
             return window.convertToScreen(scroll.convert(scroll.bounds, to: nil))
         }
+        // Try it opens with the cursor in the box, so the hotkey works without a click first.
+        Self.focus(textView, tries: 10)
         return scroll
     }
 
@@ -741,11 +771,31 @@ private struct PracticeBox: NSViewRepresentable {
         textView.setSelectedRange(NSRange(location: (text as NSString).length, length: 0))
     }
 
+    /// Makes the box the window's first responder once it's in a window (the step may still be sliding in).
+    private static func focus(_ textView: NSTextView, tries: Int) {
+        Task { @MainActor [weak textView] in
+            for _ in 0..<tries {
+                try? await Task.sleep(nanoseconds: 50_000_000)
+                guard let textView else { return }
+                if let window = textView.window {
+                    window.makeFirstResponder(textView)
+                    return
+                }
+            }
+        }
+    }
+
     final class Coordinator: NSObject, NSTextViewDelegate {
         var text: Binding<String>
-        init(text: Binding<String>) { self.text = text }
+        let model: OnboardingModel
+        init(text: Binding<String>, model: OnboardingModel) {
+            self.text = text
+            self.model = model
+        }
         func textDidChange(_ notification: Notification) {
             guard let textView = notification.object as? NSTextView else { return }
+            // The user typed: the typing demo stops and leaves their text as it is.
+            MainActor.assumeIsolated { model.endTypingDemo(completing: false) }
             text.wrappedValue = textView.string
         }
     }
@@ -759,6 +809,9 @@ private struct DoneStep: View {
         VStack(alignment: .leading, spacing: 0) {
             StepHeader(title: String(localized: "You're set"), subtitle: String(localized: "Press \(model.hotKey.inline) in any text box to start."))
             BigKeys(combo: model.hotKey)
+            if !model.recognizedApps.isEmpty {
+                YourApps(bundleIDs: model.recognizedApps).padding(.top, 28)
+            }
             HStack(alignment: .firstTextBaseline, spacing: Spacing.inner) {
                 Checkbox(isOn: $model.launchAtLogin, label: String(localized: "Open Takes when I log in"))
                 VStack(alignment: .leading, spacing: 2) {
@@ -771,5 +824,30 @@ private struct DoneStep: View {
             .padding(.top, 28)
             .accessibilityElement(children: .contain)
         }
+    }
+}
+
+/// You're set: the apps found on this Mac that Takes knows, as a row of icons, so it's clear it works where they write.
+private struct YourApps: View {
+    let bundleIDs: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.item) {
+            Text("Ready to help in your apps").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
+            HStack(spacing: 10) {
+                ForEach(bundleIDs, id: \.self) { id in
+                    AppGlyph(appURL: AppGlyph.url(forBundleID: id), size: 30)
+                        .help(Self.name(id))
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(bundleIDs.map(Self.name).joined(separator: ", "))
+            Text("And in any other app where you type.").font(.system(size: 12)).foregroundStyle(Theme.secondaryText)
+        }
+    }
+
+    private static func name(_ bundleID: String) -> String {
+        guard let url = AppGlyph.url(forBundleID: bundleID) else { return bundleID }
+        return FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
     }
 }

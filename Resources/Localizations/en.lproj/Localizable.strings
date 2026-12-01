@@ -99,7 +99,7 @@
 /* LocalEngineViews.swift:132 */
 "%@ isn't installed in %@ any more. Pick another." = "%@ isn't installed in %@ any more. Pick another.";
 
-/* LocalEngine.swift:650, OnboardingView.swift:580 */
+/* LocalEngine.swift:650, OnboardingView.swift:602 */
 "%@ isn't running" = "%@ isn't running";
 
 /* LocalEngineViews.swift:57 */
@@ -141,7 +141,7 @@
 /* InstantModeViews.swift:160 */
 "%@ writes 1 take and pastes it, without opening the panel. Esc cancels while it writes, ⌘Z undoes the paste. An empty text box opens the panel instead. You won't see the take before it's pasted, so read it before you send." = "%@ writes 1 take and pastes it, without opening the panel. Esc cancels while it writes, ⌘Z undoes the paste. An empty text box opens the panel instead. You won't see the take before it's pasted, so read it before you send.";
 
-/* OnboardingView.swift:403 */
+/* OnboardingView.swift:416 */
 "%@ Your draft goes to the model server running on it." = "%@ Your draft goes to the model server running on it.";
 
 /* LocalEngineViews.swift:21 */
@@ -276,7 +276,7 @@
 /* OpeningScreen.swift:207 */
 "A messy draft on a sticky note, a small keyboard, and three polished takes on paper cards" = "A messy draft on a sticky note, a small keyboard, and three polished takes on paper cards";
 
-/* OnboardingView.swift:456 */
+/* OnboardingView.swift:479 */
 "A model on this Mac" = "A model on this Mac";
 
 /* EnglishCoachViews.swift:590 */
@@ -290,6 +290,9 @@
 
 /* AppLocation.swift:28 */
 "a temporary folder" = "a temporary folder";
+
+/* OnboardingView.swift:562 */
+"About a minute. Keep this window open; Terminal opens after so you can sign in." = "About a minute. Keep this window open; Terminal opens after so you can sign in.";
 
 /* AppDelegate.swift:280 */
 "About Takes" = "About Takes";
@@ -387,7 +390,7 @@
 /* PresetsTab.swift:492 */
 "Also the hotkey of “%@”." = "Also the hotkey of “%@”.";
 
-/* OnboardingView.swift:684 */
+/* OnboardingView.swift:712 */
 "Also used by %@. Pick another, or turn that one off in System Settings › Keyboard." = "Also used by %@. Pick another, or turn that one off in System Settings › Keyboard.";
 
 /* GeneralTab.swift:24 */
@@ -399,13 +402,13 @@
 /* PresetGalleryView.swift:199 */
 "Always writes in %@." = "Always writes in %@.";
 
-/* OnboardingView.swift:453 */
+/* OnboardingView.swift:476 */
 "An Anthropic API key" = "An Anthropic API key";
 
 /* Store.swift:221 */
 "An empty draft" = "An empty draft";
 
-/* OnboardingView.swift:455 */
+/* OnboardingView.swift:478 */
 "An OpenAI or other API key" = "An OpenAI or other API key";
 
 /* PresetGalleryView.swift:263 */
@@ -414,13 +417,16 @@
 /* PresetsTab.swift:433 */
 "And %lld more were adjusted." = "And %lld more were adjusted.";
 
+/* OnboardingView.swift:845 */
+"And in any other app where you type." = "And in any other app where you type.";
+
 /* HotKeyChoice.swift:85 */
 "another app" = "another app";
 
 /* DictationViews.swift:45 */
 "Answer the macOS dialogs to turn on dictation." = "Answer the macOS dialogs to turn on dictation.";
 
-/* EngineTab.swift:218, EngineTab.swift:29, EnglishCoachViews.swift:545, OnboardingView.swift:597 */
+/* EngineTab.swift:218, EngineTab.swift:29, EnglishCoachViews.swift:545, OnboardingView.swift:619 */
 "Anthropic API key" = "Anthropic API key";
 
 /* Setup.swift:324 */
@@ -516,7 +522,7 @@
 /* PresetsTab.swift:90 */
 "Browse…" = "Browse…";
 
-/* OnboardingView.swift:415 */
+/* OnboardingView.swift:428 */
 "By continuing, you agree to this." = "By continuing, you agree to this.";
 
 /* StatusPopover.swift:178 */
@@ -549,7 +555,7 @@
 /* PanelViews.swift:645 */
 "Change engine…" = "Change engine…";
 
-/* OnboardingView.swift:676 */
+/* OnboardingView.swift:704 */
 "Change hotkey" = "Change hotkey";
 
 /* Setup.swift:733 */
@@ -606,7 +612,7 @@
 /* PresetGalleryView.swift:56 */
 "check" = "check";
 
-/* ChatGPTEngineViews.swift:84, EngineTab.swift:177, LocalEngineViews.swift:159, OnboardingModel.swift:378, OnboardingModel.swift:383, OnboardingModel.swift:387, OnboardingModel.swift:392, OnboardingView.swift:562, ProviderEngineViews.swift:149, Setup.swift:415, Setup.swift:638 */
+/* ChatGPTEngineViews.swift:84, EngineTab.swift:177, LocalEngineViews.swift:159, OnboardingModel.swift:417, OnboardingModel.swift:422, OnboardingModel.swift:426, OnboardingModel.swift:431, OnboardingView.swift:584, ProviderEngineViews.swift:149, Setup.swift:415, Setup.swift:638 */
 "Check again" = "Check again";
 
 /* AppDelegate.swift:271 */
@@ -624,10 +630,10 @@
 /* EngineTab.swift:220, ProviderEngineViews.swift:12 */
 "Checking your key" = "Checking your key";
 
-/* OnboardingModel.swift:376 */
+/* OnboardingModel.swift:415 */
 "Checking your key…" = "Checking your key…";
 
-/* OnboardingModel.swift:378, OnboardingModel.swift:382, OnboardingModel.swift:391, OnboardingModel.swift:394, OnboardingView.swift:445, Setup.swift:626 */
+/* OnboardingModel.swift:417, OnboardingModel.swift:421, OnboardingModel.swift:430, OnboardingModel.swift:433, OnboardingView.swift:467, Setup.swift:626 */
 "Checking…" = "Checking…";
 
 /* GeneralTab.swift:99 */
@@ -642,13 +648,13 @@
 /* PresetsTab.swift:687 */
 "Choose from Applications…" = "Choose from Applications…";
 
-/* OnboardingView.swift:634 */
+/* OnboardingView.swift:656 */
 "Choose one with ← →, press ↵ to paste it here" = "Choose one with ← →, press ↵ to paste it here";
 
 /* Setup.swift:86 */
 "Claude can get things wrong, and takes are only as good as your preset's instructions. Read a take before you send it: what you send is up to you." = "Claude can get things wrong, and takes are only as good as your preset's instructions. Read a take before you send it: what you send is up to you.";
 
-/* OnboardingView.swift:407 */
+/* OnboardingView.swift:420 */
 "Claude can get things wrong: read each take before you send it." = "Claude can get things wrong: read each take before you send it.";
 
 /* ClaudeCodeEngine.swift:418, Setup.swift:337 */
@@ -671,9 +677,6 @@
 
 /* ClaudeInstaller.swift:74 */
 "Claude Code installed, but Takes can't find it. Quit and reopen Takes, then try again." = "Claude Code installed, but Takes can't find it. Quit and reopen Takes, then try again.";
-
-/* OnboardingView.swift:463 */
-"Claude Code is installed. Sign in once in Terminal, and Takes notices on its own. Counts toward your plan's limits." = "Claude Code is installed. Sign in once in Terminal, and Takes notices on its own. Counts toward your plan's limits.";
 
 /* ClaudeCodeEngine.swift:414, Setup.swift:227 */
 "Claude Code isn't installed" = "Claude Code isn't installed";
@@ -711,8 +714,11 @@
 /* ClaudeCodeEngine.swift:222 */
 "Claude Code was stopped (signal %d) before it answered. Try again, or pick another engine in Settings › Model." = "Claude Code was stopped (signal %d) before it answered. Try again, or pick another engine in Settings › Model.";
 
-/* ClaudeInstaller.swift:142 */
+/* ClaudeInstaller.swift:143 */
 "Claude Code's download isn't available from here. Anthropic lists where it is at anthropic.com/supported-countries." = "Claude Code's download isn't available from here. Anthropic lists where it is at anthropic.com/supported-countries.";
+
+/* OnboardingView.swift:486 */
+"Claude Code, Anthropic's free app that connects Takes to your Claude account, is installed. Sign in once, and Takes notices on its own. Counts toward your plan's limits." = "Claude Code, Anthropic's free app that connects Takes to your Claude account, is installed. Sign in once, and Takes notices on its own. Counts toward your plan's limits.";
 
 /* ClaudeCodeEngine.swift:311 */
 "Claude Code: %@" = "Claude Code: %@";
@@ -752,9 +758,6 @@
 
 /* PresetGallery.swift:287 */
 "Clear, scannable writing for a page." = "Clear, scannable writing for a page.";
-
-/* OnboardingView.swift:628 */
-"Click in the box and press %@" = "Click in the box and press %@";
 
 /* StatusPopover.swift:151 */
 "Click this icon for presets, the coach and settings." = "Click this icon for presets, the coach and settings.";
@@ -819,10 +822,10 @@
 /* Setup.swift:68 */
 "connect a model" = "connect a model";
 
-/* DictationViews.swift:40, EnglishCoachViews.swift:775, OnboardingModel.swift:378, OnboardingModel.swift:383, OnboardingModel.swift:387, OnboardingModel.swift:392, OnboardingModel.swift:396, OnboardingModel.swift:403, OnboardingModel.swift:405, OnboardingModel.swift:407 */
+/* DictationViews.swift:40, EnglishCoachViews.swift:775, OnboardingModel.swift:417, OnboardingModel.swift:422, OnboardingModel.swift:426, OnboardingModel.swift:431, OnboardingModel.swift:435, OnboardingModel.swift:443, OnboardingModel.swift:445, OnboardingModel.swift:447 */
 "Continue" = "Continue";
 
-/* ChatGPTEngineViews.swift:39, OnboardingModel.swift:388 */
+/* ChatGPTEngineViews.swift:39, OnboardingModel.swift:427 */
 "Continue with ChatGPT" = "Continue with ChatGPT";
 
 /* PanelViews.swift:261 */
@@ -891,10 +894,10 @@
 /* InstantMode.swift:93 */
 "Couldn't get back to %@. The take is on the clipboard: press ⌘V." = "Couldn't get back to %@. The take is on the clipboard: press ⌘V.";
 
-/* ClaudeInstaller.swift:147 */
+/* ClaudeInstaller.swift:148 */
 "Couldn't install Claude Code. Try again, or install it yourself." = "Couldn't install Claude Code. Try again, or install it yourself.";
 
-/* ClaudeInstaller.swift:149 */
+/* ClaudeInstaller.swift:150 */
 "Couldn't install Claude Code: %@ Try again, or install it yourself." = "Couldn't install Claude Code: %@ Try again, or install it yourself.";
 
 /* ProviderEngineViews.swift:137, ProviderEngineViews.swift:326 */
@@ -918,7 +921,7 @@
 /* APIEngine.swift:176 */
 "Couldn't reach Anthropic to check the key. Check your internet connection and try again." = "Couldn't reach Anthropic to check the key. Check your internet connection and try again.";
 
-/* ClaudeInstaller.swift:139 */
+/* ClaudeInstaller.swift:140 */
 "Couldn't reach Anthropic. Check your internet connection, then try again." = "Couldn't reach Anthropic. Check your internet connection, then try again.";
 
 /* ChatGPTEngine.swift:110 */
@@ -1020,7 +1023,7 @@
 /* EnglishCoachViews.swift:1056, EnglishCoachViews.swift:910, Onboarding.swift:17, ReplyContextView.swift:82, Setup.swift:567 */
 "Done" = "Done";
 
-/* OnboardingView.swift:151, OnboardingView.swift:656 */
+/* OnboardingView.swift:151, OnboardingView.swift:684 */
 "done" = "done";
 
 /* PresetGallery.swift:283 */
@@ -1173,7 +1176,7 @@
 /* StatusPopover.swift:184 */
 "Finish setup ›" = "Finish setup ›";
 
-/* OnboardingView.swift:554 */
+/* OnboardingView.swift:576 */
 "Finish signing in in the browser. This page moves on by itself." = "Finish signing in in the browser. This page moves on by itself.";
 
 /* ChatGPTEngineViews.swift:50 */
@@ -1215,7 +1218,7 @@
 /* Store.swift:864 */
 "Formal email" = "Formal email";
 
-/* OnboardingView.swift:493 */
+/* OnboardingView.swift:515 */
 "Found on this Mac" = "Found on this Mac";
 
 /* OnboardingView.swift:346 */
@@ -1224,7 +1227,7 @@
 /* OnboardingView.swift:331 */
 "Free right now:" = "Free right now:";
 
-/* OnboardingView.swift:677 */
+/* OnboardingView.swift:705 */
 "Free to use" = "Free to use";
 
 /* PresetGallery.swift:172 */
@@ -1254,7 +1257,7 @@
 /* ProviderEngineViews.swift:260, ProviderEngineViews.swift:48 */
 "Get a key" = "Get a key";
 
-/* OnboardingView.swift:582 */
+/* OnboardingView.swift:604 */
 "Get Ollama" = "Get Ollama";
 
 /* OpeningScreen.swift:171 */
@@ -1356,7 +1359,7 @@
 /* ClaudeInstaller.swift:53 */
 "Install" = "Install";
 
-/* OnboardingView.swift:585 */
+/* OnboardingView.swift:607 */
 "Install a model in Ollama or LM Studio (for example llama3.2), then press Check again. You can pick another model later in Settings." = "Install a model in Ollama or LM Studio (for example llama3.2), then press Check again. You can pick another model later in Settings.";
 
 /* Setup.swift:412 */
@@ -1368,13 +1371,13 @@
 /* EngineTab.swift:140 */
 "Install Claude Code…" = "Install Claude Code…";
 
-/* EngineTab.swift:144, OnboardingView.swift:547 */
+/* EngineTab.swift:144, OnboardingView.swift:569 */
 "Install it yourself" = "Install it yourself";
 
-/* OnboardingView.swift:439 */
+/* OnboardingView.swift:455 */
 "Installing Claude Code" = "Installing Claude Code";
 
-/* EngineTab.swift:112, OnboardingModel.swift:395, Setup.swift:634 */
+/* EngineTab.swift:112, OnboardingModel.swift:434, Setup.swift:634 */
 "Installing…" = "Installing…";
 
 /* PresetsTab.swift:519, PresetsTab.swift:527 */
@@ -1524,6 +1527,9 @@
 /* Take length, mid-line · Store.swift:72 */
 "longer" = "longer";
 
+/* OnboardingView.swift:369 */
+"Looking at what's on this Mac…" = "Looking at what's on this Mac…";
+
 /* LocalEngineViews.swift:14 */
 "Looking for local models" = "Looking for local models";
 
@@ -1608,7 +1614,7 @@
 /* Setup.swift:87 */
 "Models can get things wrong, and takes are only as good as your preset's instructions. Read a take before you send it: what you send is up to you." = "Models can get things wrong, and takes are only as good as your preset's instructions. Read a take before you send it: what you send is up to you.";
 
-/* OnboardingView.swift:407 */
+/* OnboardingView.swift:420 */
 "Models can get things wrong: read each take before you send it." = "Models can get things wrong: read each take before you send it.";
 
 /* PresetGallery.swift:178 */
@@ -1806,7 +1812,7 @@
 /* EnglishCoachViews.swift:583 */
 "Notes under your takes" = "Notes under your takes";
 
-/* OnboardingView.swift:405 */
+/* OnboardingView.swift:418 */
 "Nothing goes to the developer. No server, no tracking." = "Nothing goes to the developer. No server, no tracking.";
 
 /* EngineTab.swift:90 */
@@ -1830,7 +1836,7 @@
 /* PresetGallery.swift:252 */
 "Notion page" = "Notion page";
 
-/* OnboardingView.swift:656 */
+/* OnboardingView.swift:684 */
 "now" = "now";
 
 /* EnglishCoachViews.swift:502 */
@@ -1860,7 +1866,7 @@
 /* LocalEngineViews.swift:72 */
 "Ollama isn't running. Start it with “ollama serve” in Terminal, then check again. LM Studio works too: start its local server." = "Ollama isn't running. Start it with “ollama serve” in Terminal, then check again. LM Studio works too: start its local server.";
 
-/* OnboardingView.swift:468 */
+/* OnboardingView.swift:491 */
 "Ollama or LM Studio. Free, and nothing leaves your Mac." = "Ollama or LM Studio. Free, and nothing leaves your Mac.";
 
 /* EnglishCoachViews.swift:477 */
@@ -1917,25 +1923,25 @@
 /* InstantModeViews.swift:128 */
 "Open in Takes, or press %@ again" = "Open in Takes, or press %@ again";
 
-/* OnboardingView.swift:581 */
+/* OnboardingView.swift:603 */
 "Open Ollama or LM Studio, then press Check again. Takes doesn't download or install anything." = "Open Ollama or LM Studio, then press Check again. Takes doesn't download or install anything.";
 
 /* Setup.swift:561, Setup.swift:693, Setup.swift:697 */
 "Open Settings" = "Open Settings";
 
-/* DictationViews.swift:51, OnboardingModel.swift:403 */
+/* DictationViews.swift:51, OnboardingModel.swift:443 */
 "Open System Settings" = "Open System Settings";
 
-/* AppDelegate.swift:230, OnboardingModel.swift:407 */
+/* AppDelegate.swift:230, OnboardingModel.swift:447 */
 "Open Takes" = "Open Takes";
 
 /* AppDelegate.swift:236 */
 "Open Takes   %@" = "Open Takes   %@";
 
-/* GeneralTab.swift:59, OnboardingView.swift:763, OnboardingView.swift:765 */
+/* GeneralTab.swift:59, OnboardingView.swift:816, OnboardingView.swift:818 */
 "Open Takes when I log in" = "Open Takes when I log in";
 
-/* OnboardingView.swift:555 */
+/* OnboardingView.swift:577 */
 "Open Terminal again" = "Open Terminal again";
 
 /* GeneralTab.swift:35, GeneralTab.swift:39, StatusPopover.swift:164 */
@@ -2040,7 +2046,7 @@
 /* ProviderEngine.swift:117 */
 "Paste your key (%@…)" = "Paste your key (%@…)";
 
-/* OnboardingView.swift:594 */
+/* OnboardingView.swift:616 */
 "Paste your key (sk-ant-…)" = "Paste your key (sk-ant-…)";
 
 /* HistoryTab.swift:126 */
@@ -2070,10 +2076,10 @@
 /* EngineTab.swift:30 */
 "Pay per use, billed by Anthropic. Usually a cent or two per run, more with Opus or more takes. Takes doesn't cap your spending; set a limit in the Anthropic Console." = "Pay per use, billed by Anthropic. Usually a cent or two per run, more with Opus or more takes. Takes doesn't cap your spending; set a limit in the Anthropic Console.";
 
-/* OnboardingView.swift:465 */
+/* OnboardingView.swift:488 */
 "Pay per use, billed by Anthropic. Usually a cent or two per run; Takes doesn't cap your spending." = "Pay per use, billed by Anthropic. Usually a cent or two per run; Takes doesn't cap your spending.";
 
-/* OnboardingView.swift:467 */
+/* OnboardingView.swift:490 */
 "Pay per use, billed by the provider; Takes doesn't cap your spending." = "Pay per use, billed by the provider; Takes doesn't cap your spending.";
 
 /* GeneralTab.swift:65 */
@@ -2157,7 +2163,7 @@
 /* PresetGallery.swift:280 */
 "Polished for clients and leadership." = "Polished for clients and leadership.";
 
-/* OnboardingView.swift:726 */
+/* OnboardingView.swift:754 */
 "Practice box" = "Practice box";
 
 /* EnglishCoachViews.swift:1321 */
@@ -2190,7 +2196,7 @@
 /* PanelViews.swift:301 */
 "Press %@ in any app to start on “%@”." = "Press %@ in any app to start on “%@”.";
 
-/* OnboardingView.swift:760 */
+/* OnboardingView.swift:810 */
 "Press %@ in any text box to start." = "Press %@ in any text box to start.";
 
 /* StatusPopover.swift:137, StatusPopover.swift:150 */
@@ -2198,6 +2204,9 @@
 
 /* Setup.swift:541 */
 "Press %@ in any text field to start." = "Press %@ in any text field to start.";
+
+/* OnboardingView.swift:650 */
+"Press %@ in the box" = "Press %@ in the box";
 
 /* SettingsWindow.swift:376 */
 "Press a shortcut…" = "Press a shortcut…";
@@ -2208,13 +2217,13 @@
 /* ProviderEngineViews.swift:277 */
 "Press Return to save it in your keychain. %@" = "Press Return to save it in your keychain. %@";
 
-/* OnboardingView.swift:633 */
+/* OnboardingView.swift:655 */
 "Press ↵ to write a few takes" = "Press ↵ to write a few takes";
 
 /* EngineTab.swift:74 */
 "Privacy" = "Privacy";
 
-/* EngineTab.swift:76, OnboardingView.swift:408 */
+/* EngineTab.swift:76, OnboardingView.swift:421 */
 "Privacy notice" = "Privacy notice";
 
 /* PresetGallery.swift:184 */
@@ -2238,6 +2247,12 @@
 /* EnglishCoach.swift:78 */
 "Question word order" = "Question word order";
 
+/* OnboardingModel.swift:436 */
+"Quick install" = "Quick install";
+
+/* OnboardingView.swift:572 */
+"Quick install takes about a minute. No password, nothing to type. Then you sign in once." = "Quick install takes about a minute. No password, nothing to type. Then you sign in once.";
+
 /* AppDelegate.swift:285, AppDelegate.swift:364 */
 "Quit Takes" = "Quit Takes";
 
@@ -2255,6 +2270,9 @@
 
 /* OnboardingView.swift:265 */
 "Reads only the text box you're in, and only when you press the hotkey." = "Reads only the text box you're in, and only when you press the hotkey.";
+
+/* OnboardingView.swift:836 */
+"Ready to help in your apps" = "Ready to help in your apps";
 
 /* PresetGalleryView.swift:250 */
 "Ready-made presets you can add and then change." = "Ready-made presets you can add and then change.";
@@ -2400,7 +2418,7 @@
 /* Toast.swift:301 */
 "Save as example" = "Save as example";
 
-/* OnboardingModel.swift:380, OnboardingModel.swift:390 */
+/* OnboardingModel.swift:419, OnboardingModel.swift:429 */
 "Save key" = "Save key";
 
 /* SystemShortcuts.swift:17 */
@@ -2418,7 +2436,7 @@
 /* PresetsTab.swift:765 */
 "Saved as you type. Right-click a preset to export it." = "Saved as you type. Right-click a preset to export it.";
 
-/* OnboardingView.swift:603 */
+/* OnboardingView.swift:625 */
 "Saved in your keychain. Create one at console.anthropic.com." = "Saved in your keychain. Create one at console.anthropic.com.";
 
 /* SystemShortcuts.swift:19 */
@@ -2535,6 +2553,9 @@
 /* ChatGPTEngineViews.swift:59 */
 "Sign in again" = "Sign in again";
 
+/* OnboardingView.swift:462 */
+"Sign in next" = "Sign in next";
+
 /* ChatGPTAuth.swift:285 */
 "Sign in to ChatGPT again in Settings › Model." = "Sign in to ChatGPT again in Settings › Model.";
 
@@ -2550,7 +2571,7 @@
 /* EngineTab.swift:35 */
 "Sign in with ChatGPT and write with the models in your Plus or Pro plan. No extra cost; your plan's limits apply." = "Sign in with ChatGPT and write with the models in your Plus or Pro plan. No extra cost; your plan's limits apply.";
 
-/* OnboardingView.swift:466 */
+/* OnboardingView.swift:489 */
 "Sign in with ChatGPT. Plus or Pro, no extra cost; counts toward your plan's limits." = "Sign in with ChatGPT. Plus or Pro, no extra cost; counts toward your plan's limits.";
 
 /* ChatGPTEngineViews.swift:126, ChatGPTEngineViews.swift:60 */
@@ -2610,7 +2631,7 @@
 /* Store.swift:853 */
 "Slack · clear & friendly" = "Slack · clear & friendly";
 
-/* OnboardingView.swift:766 */
+/* OnboardingView.swift:819 */
 "So the hotkey is ready without opening Takes first. Change it any time in Settings › General." = "So the hotkey is ready without opening Takes first. Change it any time in Settings › General.";
 
 /* EnglishCoach.swift:186 */
@@ -2646,7 +2667,7 @@
 /* PresetGalleryView.swift:286 */
 "Start from a ready-made preset instead?" = "Start from a ready-made preset instead?";
 
-/* OnboardingModel.swift:408 */
+/* OnboardingModel.swift:448 */
 "Start using Takes" = "Start using Takes";
 
 /* GeneralTab.swift:43 */
@@ -2739,7 +2760,7 @@
 /* PanelViews.swift:1112 */
 "TAKE %lld · WRITING" = "TAKE %lld · WRITING";
 
-/* The hotkey is already used by something else · OnboardingView.swift:678 */
+/* The hotkey is already used by something else · OnboardingView.swift:706 */
 "Taken" = "Taken";
 
 /* Setup.swift:728 */
@@ -2759,6 +2780,9 @@
 
 /* Setup.swift:685 */
 "Takes calls Claude with your Anthropic API key." = "Takes calls Claude with your Anthropic API key.";
+
+/* OnboardingView.swift:487 */
+"Takes connects to your Claude account through Claude Code, a free app from Anthropic. Takes installs it for you, and you never need to open it. Needs a paid plan (Pro or Max); counts toward its limits." = "Takes connects to your Claude account through Claude Code, a free app from Anthropic. Takes installs it for you, and you never need to open it. Needs a paid plan (Pro or Max); counts toward its limits.";
 
 /* ClaudeCodeEngine.swift:49 */
 "Takes couldn't prepare the request for Claude Code: %@" = "Takes couldn't prepare the request for Claude Code: %@";
@@ -2811,16 +2835,13 @@
 /* Setup.swift:422 */
 "Takes installs it for you from Anthropic, then Terminal opens so you can sign in." = "Takes installs it for you from Anthropic, then Terminal opens so you can sign in.";
 
-/* OnboardingView.swift:550 */
-"Takes installs it for you from Anthropic, then you sign in once. No password, nothing to type." = "Takes installs it for you from Anthropic, then you sign in once. No password, nothing to type.";
-
 /* AppLocation.swift:35 */
 "Takes is already in Applications." = "Takes is already in Applications.";
 
 /* StatusPopover.swift:128 */
 "Takes is already up here" = "Takes is already up here";
 
-/* OnboardingView.swift:645 */
+/* OnboardingView.swift:668 */
 "Takes is open beside this window. Esc in Takes comes back here." = "Takes is open beside this window. Esc in Takes comes back here.";
 
 /* OnboardingView.swift:313 */
@@ -2916,7 +2937,7 @@
 /* Setup.swift:423 */
 "Terminal opens and runs claude update. Then press Check again." = "Terminal opens and runs claude update. Then press Check again.";
 
-/* OnboardingView.swift:558, Setup.swift:424 */
+/* OnboardingView.swift:580, Setup.swift:424 */
 "Terminal opens and takes you to your browser to sign in. Nothing to type." = "Terminal opens and takes you to your browser to sign in. Nothing to type.";
 
 /* ChatGPTEngineViews.swift:91, LocalEngineViews.swift:124, ProviderEngineViews.swift:164 */
@@ -2931,13 +2952,13 @@
 /* ChatGPTEngine.swift:432 */
 "That's a different ChatGPT account from the one Takes was set up with. Try again to connect this one." = "That's a different ChatGPT account from the one Takes was set up with. Try again to connect this one.";
 
-/* OnboardingView.swift:615 */
+/* OnboardingView.swift:637 */
 "That's the whole flow" = "That's the whole flow";
 
 /* ClaudeCodeEngine.swift:252 */
 "The Anthropic account Claude Code uses is out of credit. Add credit in the Anthropic Console, or pick another engine." = "The Anthropic account Claude Code uses is out of credit. Add credit in the Anthropic Console, or pick another engine.";
 
-/* InstantMode.swift:276, PanelController.swift:467 */
+/* InstantMode.swift:278, PanelController.swift:467 */
 "the app" = "the app";
 
 /* ChatGPTEngine.swift:402 */
@@ -2973,7 +2994,7 @@
 /* AppLocation.swift:28 */
 "the disk image" = "the disk image";
 
-/* ClaudeInstaller.swift:131 */
+/* ClaudeInstaller.swift:132 */
 "The download took too long, so Takes stopped it. Check your internet connection, then try again." = "The download took too long, so Takes stopped it. Check your internet connection, then try again.";
 
 /* PanelModel.swift:153 */
@@ -3045,13 +3066,13 @@
 /* PanelModel.swift:155 */
 "The text is too long. Select part of it first" = "The text is too long. Select part of it first";
 
-/* ClaudeInstaller.swift:145 */
+/* ClaudeInstaller.swift:146 */
 "There isn't enough free space on this Mac to install Claude Code. Free some up, then try again." = "There isn't enough free space on this Mac to install Claude Code. Free some up, then try again.";
 
 /* WritingTab.swift:8 */
 "These apply on top of each preset's own Do and Avoid lists. Untick a rule to pause it." = "These apply on top of each preset's own Do and Avoid lists. Untick a rule to pause it.";
 
-/* OnboardingView.swift:618 */
+/* OnboardingView.swift:640 */
 "This box works like any text box on your Mac. Use the draft below or write your own." = "This box works like any text box on your Mac. Use the draft below or write your own.";
 
 /* ChatGPTEngine.swift:170 */
@@ -3075,7 +3096,7 @@
 /* InstantModeViews.swift:161 */
 "This preset's own hotkey would write 1 take and paste it, without opening the panel. It needs a hotkey of its own first." = "This preset's own hotkey would write 1 take and paste it, without opening the panel. It needs a hotkey of its own first.";
 
-/* EngineTab.swift:128, OnboardingView.swift:540 */
+/* EngineTab.swift:128 */
 "This takes about a minute. Then Terminal opens so you can sign in." = "This takes about a minute. Then Terminal opens so you can sign in.";
 
 /* PanelController.swift:539 */
@@ -3086,9 +3107,6 @@
 
 /* Setup.swift:542 */
 "This window updates by itself as you finish each step." = "This window updates by itself as you finish each step.";
-
-/* OnboardingView.swift:464 */
-"Through Claude Code on this Mac. Counts toward your plan's usage limits." = "Through Claude Code on this Mac. Counts toward your plan's usage limits.";
 
 /* EnglishCoach.swift:116 */
 "Time expressions" = "Time expressions";
@@ -3153,7 +3171,7 @@
 /* Onboarding.swift:16, PresetsTab.swift:739 */
 "Try it" = "Try it";
 
-/* OnboardingView.swift:615 */
+/* OnboardingView.swift:637 */
 "Try it here" = "Try it here";
 
 /* StatusPopover.swift:164 */
@@ -3249,10 +3267,13 @@
 /* OnboardingView.swift:271 */
 "Waiting for access" = "Waiting for access";
 
+/* OnboardingView.swift:461 */
+"Waiting for sign-in" = "Waiting for sign-in";
+
 /* ChatGPTEngineViews.swift:13, ChatGPTEngineViews.swift:44 */
 "Waiting for the browser" = "Waiting for the browser";
 
-/* ChatGPTEngineViews.swift:166, ChatGPTEngineViews.swift:45, OnboardingModel.swift:385 */
+/* ChatGPTEngineViews.swift:166, ChatGPTEngineViews.swift:45, OnboardingModel.swift:424 */
 "Waiting for the browser…" = "Waiting for the browser…";
 
 /* PresetGallery.swift:278 */
@@ -3267,7 +3288,7 @@
 /* EnglishCoachViews.swift:1206 */
 "Weekly counts: %@" = "Weekly counts: %@";
 
-/* OnboardingModel.swift:720, OpeningScreen.swift:55 */
+/* OnboardingModel.swift:793, OpeningScreen.swift:55 */
 "Welcome to Takes" = "Welcome to Takes";
 
 /* EnglishCoachViews.swift:797 */
@@ -3303,10 +3324,10 @@
 /* EngineTab.swift:23 */
 "Where your takes are written" = "Where your takes are written";
 
-/* OnboardingView.swift:399 */
+/* OnboardingView.swift:412 */
 "WHERE YOUR TEXT GOES" = "WHERE YOUR TEXT GOES";
 
-/* OnboardingView.swift:425 */
+/* OnboardingView.swift:438 */
 "Where your text goes" = "Where your text goes";
 
 /* GeneralTab.swift:36 */
@@ -3417,7 +3438,7 @@
 /* Setup.swift:538 */
 "You're all set" = "You're all set";
 
-/* OnboardingView.swift:760 */
+/* OnboardingView.swift:810 */
 "You're set" = "You're set";
 
 /* ClaudeCodeEngine.swift:258 */
@@ -3438,22 +3459,22 @@
 /* APIEngine.swift:143 */
 "Your Anthropic key hit its rate limit. %@" = "Your Anthropic key hit its rate limit. %@";
 
-/* EngineTab.swift:34, OnboardingView.swift:454, PanelViews.swift:397 */
+/* EngineTab.swift:34, OnboardingView.swift:477, PanelViews.swift:397 */
 "Your ChatGPT plan" = "Your ChatGPT plan";
 
 /* ChatGPTEngine.swift:150 */
 "Your ChatGPT plan can't be used in Takes right now. Check ChatGPT › Settings › Usage." = "Your ChatGPT plan can't be used in Takes right now. Check ChatGPT › Settings › Usage.";
 
-/* OnboardingView.swift:452 */
+/* OnboardingView.swift:475 */
 "Your Claude subscription" = "Your Claude subscription";
 
 /* EnglishCoachViews.swift:285 */
 "Your draft" = "Your draft";
 
-/* OnboardingView.swift:401 */
+/* OnboardingView.swift:414 */
 "Your draft and preset go from this Mac to %@, under your account." = "Your draft and preset go from this Mac to %@, under your account.";
 
-/* OnboardingView.swift:670 */
+/* OnboardingView.swift:698 */
 "Your hotkey" = "Your hotkey";
 
 /* EngineTab.swift:40 */
@@ -3474,7 +3495,7 @@
 /* Setup.swift:265 */
 "Your settings name a model this version of Takes doesn't have. Pick one to go on." = "Your settings name a model this version of Takes doesn't have. Pick one to go on.";
 
-/* OnboardingView.swift:617 */
+/* OnboardingView.swift:639 */
 "Your take was pasted back into the box, the same way it goes into Slack, Mail or any other app." = "Your take was pasted back into the box, the same way it goes into Slack, Mail or any other app.";
 
 /* EnglishCoachViews.swift:213 */
