@@ -95,6 +95,24 @@ final class PasteLabTests: XCTestCase {
                         fileAnswer("put \(argument) until \(restoreAt!)")
                     case "arm": armed = argument; fileAnswer("armed \(argument)")
                     case "restore": putBack(); fileAnswer("restored")
+                    case "putpaste":
+                        // putpaste <variant> <bundle id>: puts the sample, pastes it with the app's own Paste item,
+                        // and puts the user's clipboard back two seconds later.
+                        let words = argument.split(separator: " ").map(String.init)
+                        guard words.count == 2 else { fileAnswer("error putpaste needs variant and bundle id"); break }
+                        put(words[0])
+                        Thread.sleep(forTimeInterval: 0.2)
+                        let ok = pressMenu(bundleID: words[1], key: "V")
+                        restoreAt = Date().addingTimeInterval(2)
+                        fileAnswer("putpaste \(argument): \(ok ? "pasted" : "paste item not found") trusted=\(AXIsProcessTrusted())")
+                        ours = pasteboard.changeCount
+                    case "menu":
+                        // menu <bundle id> <key>: presses the app's own menu item for ⌘<key> (V paste, C copy,
+                        // A select all), through accessibility, so the app needn't be in front.
+                        let words = argument.split(separator: " ").map(String.init)
+                        let ok = words.count == 2 && pressMenu(bundleID: words[0], key: words[1])
+                        fileAnswer("menu \(argument): \(ok ? "pressed" : "not found") trusted=\(AXIsProcessTrusted())")
+                        if words.last?.uppercased() != "C" { last = pasteboard.changeCount; continue }
                     case "quit": putBack(); fileAnswer("bye"); return
                     default: fileAnswer("error unknown command \(line)"); putBack()
                     }
@@ -147,6 +165,40 @@ final class PasteLabTests: XCTestCase {
         pasteboard.clearContents()
         if !items.isEmpty { pasteboard.writeObjects(items) }
         ours = pasteboard.changeCount
+    }
+
+    /// Presses the first menu item of the app whose shortcut is ⌘`key`, whatever the menu's language.
+    func pressMenu(bundleID: String, key: String) -> Bool {
+        guard let app = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).first else { return false }
+        let root = AXUIElementCreateApplication(app.processIdentifier)
+        func children(_ element: AXUIElement) -> [AXUIElement] {
+            var value: CFTypeRef?
+            guard AXUIElementCopyAttributeValue(element, kAXChildrenAttribute as CFString, &value) == .success else { return [] }
+            return value as? [AXUIElement] ?? []
+        }
+        func string(_ element: AXUIElement, _ attribute: String) -> String? {
+            var value: CFTypeRef?
+            guard AXUIElementCopyAttributeValue(element, attribute as CFString, &value) == .success else { return nil }
+            return value as? String
+        }
+        func modifiers(_ element: AXUIElement) -> Int {
+            var value: CFTypeRef?
+            guard AXUIElementCopyAttributeValue(element, kAXMenuItemCmdModifiersAttribute as CFString, &value) == .success else { return -1 }
+            return (value as? Int) ?? -1
+        }
+        var value: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(root, kAXMenuBarAttribute as CFString, &value) == .success, let bar = value else { return false }
+        var queue = children(bar as! AXUIElement)
+        var seen = 0
+        while !queue.isEmpty && seen < 3000 {
+            let element = queue.removeFirst()
+            seen += 1
+            if string(element, kAXMenuItemCmdCharAttribute)?.uppercased() == key.uppercased(), modifiers(element) == 0 {
+                return AXUIElementPerformAction(element, kAXPressAction as CFString) == .success
+            }
+            queue += children(element)
+        }
+        return false
     }
 
     func fileAnswer(_ text: String) {
