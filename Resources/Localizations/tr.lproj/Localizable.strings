@@ -97,7 +97,6 @@
 "Accessibility" = "Erişilebilirlik";
 "Add %@" = "%@ ekle";
 "Add %lld presets" = "%lld hazır ayar ekle";
-"Add %lld, remove %lld" = "%lld ekle, %lld kaldır";
 "Add 1 checked preset" = "İşaretli 1 hazır ayar ekle";
 "Add a message you wrote" = "Yazdığınız bir ileti ekleyin";
 "Add an https address for your server first." = "Önce sunucunuz için bir https adresi ekleyin.";
@@ -437,9 +436,6 @@
 "App language" = "Uygulama dili";
 "Language you speak" = "Konuştuğunuz dil";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menüler ve ekranlar. Sistem Ayarları › Genel › Dil ve Bölge’den de ayarlanır.";
-"Remove %@?" = "%@ kaldırılsın mı?";
-"Remove %lld presets" = "%lld hazır ayarı kaldır";
-"Remove 1 preset" = "1 hazır ayarı kaldır";
 "Restart now" = "Şimdi yeniden başlat";
 "Takes switches to %@ when it restarts." = "Takes yeniden başladığında %@ diline geçer.";
 "Languages you write in" = "Yazdığınız diller";

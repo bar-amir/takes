@@ -97,7 +97,6 @@
 "Accessibility" = "Acessibilidade";
 "Add %@" = "Adicionar %@";
 "Add %lld presets" = "Adicionar %lld predefinições";
-"Add %lld, remove %lld" = "Adicionar %lld, remover %lld";
 "Add 1 checked preset" = "Adicionar 1 predefinição marcada";
 "Add a message you wrote" = "Adicionar uma mensagem que você escreveu";
 "Add an https address for your server first." = "Adicione primeiro um endereço https para o seu servidor.";
@@ -437,9 +436,6 @@
 "App language" = "Idioma do app";
 "Language you speak" = "Idioma em que você fala";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menus e telas. Também se ajusta em Ajustes do Sistema › Geral › Idioma e Região.";
-"Remove %@?" = "Remover %@?";
-"Remove %lld presets" = "Remover %lld predefinições";
-"Remove 1 preset" = "Remover 1 predefinição";
 "Restart now" = "Reiniciar agora";
 "Takes switches to %@ when it restarts." = "O Takes muda para %@ quando reiniciar.";
 "Languages you write in" = "Idiomas em que você escreve";

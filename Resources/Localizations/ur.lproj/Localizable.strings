@@ -97,7 +97,6 @@
 "Accessibility" = "قابل رسائی";
 "Add %@" = "‏%@ شامل کریں";
 "Add %lld presets" = "‏%lld پری سیٹس شامل کریں";
-"Add %lld, remove %lld" = "‏%lld شامل کریں، %lld ہٹائیں";
 "Add 1 checked preset" = "نشان زد 1 پری سیٹ شامل کریں";
 "Add a message you wrote" = "اپنا لکھا کوئی پیغام شامل کریں";
 "Add an https address for your server first." = "پہلے اپنے سرور کا https پتہ شامل کریں۔";
@@ -437,9 +436,6 @@
 "App language" = "ایپ کی زبان";
 "Language you speak" = "وہ زبان جو آپ بولتے ہیں";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "مینیو اور اسکرینیں۔ سسٹم سیٹنگز › عمومی › زبان اور علاقہ میں بھی سیٹ ہوتی ہے۔";
-"Remove %@?" = "‏%@ ہٹائیں؟";
-"Remove %lld presets" = "‏%lld پری سیٹس ہٹائیں";
-"Remove 1 preset" = "‏1 پری سیٹ ہٹائیں";
 "Restart now" = "ابھی ری اسٹارٹ کریں";
 "Takes switches to %@ when it restarts." = "ری اسٹارٹ ہونے پر Takes %@ میں بدل جائے گا۔";
 "Languages you write in" = "وہ زبانیں جن میں آپ لکھتے ہیں";

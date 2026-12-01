@@ -97,7 +97,6 @@
 "Accessibility" = "輔助使用";
 "Add %@" = "新增 %@";
 "Add %lld presets" = "新增 %lld 個預設組";
-"Add %lld, remove %lld" = "新增 %lld 個，移除 %lld 個";
 "Add 1 checked preset" = "新增 1 個已勾選的預設組";
 "Add a message you wrote" = "新增一條你寫的訊息";
 "Add an https address for your server first." = "請先為你的伺服器新增 https 位址。";
@@ -437,9 +436,6 @@
 "App language" = "App 語言";
 "Language you speak" = "你說的語言";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "選單和畫面。也可在「系統設定 › 一般 › 語言與地區」中設定。";
-"Remove %@?" = "要移除%@嗎？";
-"Remove %lld presets" = "移除 %lld 個預設組";
-"Remove 1 preset" = "移除 1 個預設組";
 "Restart now" = "立即重新啟動";
 "Takes switches to %@ when it restarts." = "Takes 重新啟動後將切換為%@。";
 "Languages you write in" = "你寫作使用的語言";

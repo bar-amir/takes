@@ -97,7 +97,6 @@
 "Accessibility" = "அணுகல்தன்மை";
 "Add %@" = "%@ சேர்";
 "Add %lld presets" = "%lld முன்னமைவுகளைச் சேர்";
-"Add %lld, remove %lld" = "%lld சேர், %lld நீக்கு";
 "Add 1 checked preset" = "டிக் செய்த 1 முன்னமைவைச் சேர்";
 "Add a message you wrote" = "நீங்கள் எழுதிய செய்தியைச் சேர்க்கவும்";
 "Add an https address for your server first." = "முதலில் உங்கள் சர்வருக்கு ஒரு https முகவரியைச் சேர்க்கவும்.";
@@ -437,9 +436,6 @@
 "App language" = "ஆப் மொழி";
 "Language you speak" = "நீங்கள் பேசும் மொழி";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "மெனுக்களும் திரைகளும். System Settings › General › Language & Region இலும் அமைக்கலாம்.";
-"Remove %@?" = "%@ நீக்கவா?";
-"Remove %lld presets" = "%lld முன்னமைவுகளை நீக்கு";
-"Remove 1 preset" = "1 முன்னமைவை நீக்கு";
 "Restart now" = "இப்போது மறுதொடக்கு";
 "Takes switches to %@ when it restarts." = "மறுதொடக்கம் செய்ததும் Takes %@ க்கு மாறும்.";
 "Languages you write in" = "நீங்கள் எழுதும் மொழிகள்";

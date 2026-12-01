@@ -73,7 +73,7 @@ final class PanelController {
         model.onMore = { [weak self] in self?.showMoreMenu() }
         model.onOpenGallery = { [weak self] in
             self?.close()
-            SettingsWindowController.shared.show(tab: .presets, gallery: true)
+            SettingsWindowController.shared.show(tab: .presets)
         }
         model.onSetUpCoach = { [weak self] patterns in
             self?.close()

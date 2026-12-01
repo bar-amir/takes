@@ -309,9 +309,6 @@
 /* PresetGallery.swift:127 */
 "Add %lld presets" = "Add %lld presets";
 
-/* PresetGallery.swift */
-"Add %lld, remove %lld" = "Add %lld, remove %lld";
-
 /* PresetGallery.swift:130 */
 "Add 1 checked preset" = "Add 1 checked preset";
 
@@ -2288,15 +2285,6 @@
 
 /* Languages.swift:117, PresetsTab.swift:664, SettingsWindow.swift:259 */
 "Remove %@" = "Remove %@";
-
-/* PresetGalleryView.swift */
-"Remove %@?" = "Remove %@?";
-
-/* PresetGallery.swift */
-"Remove %lld presets" = "Remove %lld presets";
-
-/* PresetGallery.swift */
-"Remove 1 preset" = "Remove 1 preset";
 
 /* ReplyContextView.swift:59 */
 "Remove context" = "Remove context";

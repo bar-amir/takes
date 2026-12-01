@@ -97,7 +97,6 @@
 "Accessibility" = "تسهيلات الاستخدام";
 "Add %@" = "إضافة %@";
 "Add %lld presets" = "إضافة %lld قوالب";
-"Add %lld, remove %lld" = "إضافة %lld، إزالة %lld";
 "Add 1 checked preset" = "إضافة قالب واحد محدد";
 "Add a message you wrote" = "أضف رسالة كتبتها";
 "Add an https address for your server first." = "أضف أولًا عنوان https لخادمك.";
@@ -437,9 +436,6 @@
 "App language" = "لغة التطبيق";
 "Language you speak" = "اللغة التي تتحدث بها";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "القوائم والشاشات. يمكن ضبطها أيضًا في إعدادات النظام › عام › اللغة والمنطقة.";
-"Remove %@?" = "إزالة %@؟";
-"Remove %lld presets" = "إزالة %lld قوالب";
-"Remove 1 preset" = "إزالة قالب واحد";
 "Restart now" = "إعادة التشغيل الآن";
 "Takes switches to %@ when it restarts." = "سيتحوّل Takes إلى %@ عند إعادة تشغيله.";
 "Languages you write in" = "اللغات التي تكتب بها";

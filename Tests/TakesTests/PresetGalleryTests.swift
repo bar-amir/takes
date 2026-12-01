@@ -18,8 +18,8 @@ final class PresetGalleryTests: XCTestCase {
 
     func testAddingMakesAnIndependentCopy() {
         var presets: [Preset] = []
-        let added = PresetGallery.add([PresetGallery.direct], to: &presets)
-        XCTAssertEqual(added.count, 1)
+        let added = PresetGallery.addCopy(of: PresetGallery.direct, to: &presets)
+        XCTAssertEqual(presets.map(\.id), [added.id])
         XCTAssertNotEqual(presets[0].id, PresetGallery.direct.id)
         XCTAssertEqual(presets[0].galleryID, PresetGallery.direct.id)
         XCTAssertNil(presets[0].hotKey)
@@ -31,20 +31,27 @@ final class PresetGalleryTests: XCTestCase {
         XCTAssertTrue(PresetGallery.isAdded(PresetGallery.direct, in: presets), "Still added after renaming fields")
     }
 
-    func testNoDuplicates() {
+    /// A ready-made preset can be added again from the + menu. The second copy gets a name of its own and no apps,
+    /// so the first one stays the one picked automatically in Slack.
+    func testAddingAgainMakesANumberedCopyWithoutApps() {
         var presets: [Preset] = []
-        PresetGallery.add([PresetGallery.shorter, PresetGallery.decline], to: &presets)
-        let again = PresetGallery.add([PresetGallery.shorter, PresetGallery.decline, PresetGallery.email], to: &presets)
-        XCTAssertEqual(again.map(\.name), ["Polish email"])
-        XCTAssertEqual(presets.count, 3)
+        let first = PresetGallery.addCopy(of: PresetGallery.slack, to: &presets)
+        let second = PresetGallery.addCopy(of: PresetGallery.slack, to: &presets)
+        let third = PresetGallery.addCopy(of: PresetGallery.slack, to: &presets)
+        XCTAssertEqual(presets.map(\.name), [PresetGallery.slack.name, "\(PresetGallery.slack.name) 2", "\(PresetGallery.slack.name) 3"])
+        XCTAssertEqual(first.apps, PresetGallery.slack.apps)
+        XCTAssertTrue(second.apps.isEmpty)
+        XCTAssertTrue(third.apps.isEmpty)
         XCTAssertEqual(Set(presets.map(\.id)).count, 3)
+        XCTAssertEqual(second.galleryID, PresetGallery.slack.id)
     }
 
-    /// A preset with the same name from an older version counts as added.
+    /// A preset with the same name from an older version counts as added, so the copy is numbered.
     func testSameNameCountsAsAdded() {
         var presets = Store.defaultPresets
         XCTAssertTrue(PresetGallery.isAdded(PresetGallery.shorter, in: presets))
-        XCTAssertTrue(PresetGallery.add([PresetGallery.shorter], to: &presets).isEmpty)
+        let copy = PresetGallery.addCopy(of: PresetGallery.shorter, to: &presets)
+        XCTAssertEqual(copy.name, "\(PresetGallery.shorter.name) 2")
     }
 
     func testTwoCopiesNeverShareAnID() {
@@ -73,15 +80,6 @@ final class PresetGalleryTests: XCTestCase {
         }
         let starterIDs = Set(PresetGallery.starters.map(\.id))
         XCTAssertTrue(starterIDs.isSubset(of: Set(all.map(\.id))))
-    }
-
-    func testUntouchedNewPreset() {
-        let blank = Preset(name: "New preset", colorHex: "#2F55E0", instruction: "Rewrite my draft so it is clear and natural.")
-        var preset = blank
-        preset.id = "other"
-        XCTAssertTrue(PresetGallery.isUntouchedNew(preset, blank: blank))
-        preset.dos = ["Be brief"]
-        XCTAssertFalse(PresetGallery.isUntouchedNew(preset, blank: blank))
     }
 
     /// Presets saved before `galleryID` existed still load.

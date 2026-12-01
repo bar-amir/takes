@@ -97,7 +97,6 @@
 "Accessibility" = "Pristupačnost";
 "Add %@" = "Dodaj %@";
 "Add %lld presets" = "Dodaj predloške (%lld)";
-"Add %lld, remove %lld" = "Dodaj %lld, ukloni %lld";
 "Add 1 checked preset" = "Dodaj 1 označeni predložak";
 "Add a message you wrote" = "Dodaj poruku koju ste napisali";
 "Add an https address for your server first." = "Najprije dodajte https adresu svog poslužitelja.";
@@ -437,9 +436,6 @@
 "App language" = "Jezik aplikacije";
 "Language you speak" = "Jezik kojim govorite";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Izbornici i zasloni. Postavlja se i u Postavkama sustava › Općenito › Jezik i regija.";
-"Remove %@?" = "Ukloniti %@?";
-"Remove %lld presets" = "Ukloni predloške (%lld)";
-"Remove 1 preset" = "Ukloni 1 predložak";
 "Restart now" = "Ponovno pokreni";
 "Takes switches to %@ when it restarts." = "Takes će prijeći na %@ nakon ponovnog pokretanja.";
 "Languages you write in" = "Jezici na kojima pišete";

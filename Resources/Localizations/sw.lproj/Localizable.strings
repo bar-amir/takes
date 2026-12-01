@@ -97,7 +97,6 @@
 "Accessibility" = "Accessibility";
 "Add %@" = "Ongeza %@";
 "Add %lld presets" = "Ongeza violezo %lld";
-"Add %lld, remove %lld" = "Ongeza %lld, ondoa %lld";
 "Add 1 checked preset" = "Ongeza kiolezo 1 kilichotiwa alama";
 "Add a message you wrote" = "Ongeza ujumbe ulioandika";
 "Add an https address for your server first." = "Ongeza kwanza anwani ya https ya seva yako.";
@@ -437,9 +436,6 @@
 "App language" = "Lugha ya programu";
 "Language you speak" = "Lugha unayozungumza";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menyu na skrini. Pia huwekwa katika System Settings › General › Language & Region.";
-"Remove %@?" = "Ungependa kuondoa %@?";
-"Remove %lld presets" = "Ondoa violezo %lld";
-"Remove 1 preset" = "Ondoa kiolezo 1";
 "Restart now" = "Washa upya sasa";
 "Takes switches to %@ when it restarts." = "Takes itabadilika kuwa %@ itakapowashwa upya.";
 "Languages you write in" = "Lugha unazoandika";

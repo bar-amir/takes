@@ -97,7 +97,6 @@
 "Accessibility" = "యాక్సెసిబిలిటీ";
 "Add %@" = "%@ జోడించు";
 "Add %lld presets" = "%lld ప్రీసెట్‌లు జోడించు";
-"Add %lld, remove %lld" = "%lld జోడించు, %lld తీసివేయి";
 "Add 1 checked preset" = "టిక్ చేసిన 1 ప్రీసెట్ జోడించు";
 "Add a message you wrote" = "మీరు రాసిన సందేశాన్ని జోడించండి";
 "Add an https address for your server first." = "ముందుగా మీ సర్వర్‌కు https చిరునామా జోడించండి.";
@@ -437,9 +436,6 @@
 "App language" = "యాప్ భాష";
 "Language you speak" = "మీరు మాట్లాడే భాష";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "మెనూలు, స్క్రీన్‌లు. System Settings › General › Language & Regionలో కూడా సెట్ చేయవచ్చు.";
-"Remove %@?" = "%@ తీసివేయాలా?";
-"Remove %lld presets" = "%lld ప్రీసెట్‌లు తీసివేయి";
-"Remove 1 preset" = "1 ప్రీసెట్ తీసివేయి";
 "Restart now" = "ఇప్పుడే రీస్టార్ట్ చేయండి";
 "Takes switches to %@ when it restarts." = "రీస్టార్ట్ అయ్యాక Takes %@కి మారుతుంది.";
 "Languages you write in" = "మీరు రాసే భాషలు";

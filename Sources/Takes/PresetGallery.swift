@@ -94,22 +94,21 @@ enum PresetGallery {
         presets.contains { $0.galleryID == template.id || $0.name.caseInsensitiveCompare(template.name) == .orderedSame }
     }
 
-    /// The row the gallery opens on: the first preset not added yet, so ↵ adds it straight away. The first rows are
-    /// the starters, which most people already have.
-    static func firstToHighlight(_ templates: [Preset], in presets: [Preset]) -> String {
-        (templates.first { !isAdded($0, in: presets) } ?? templates.first)?.id ?? ""
-    }
-
-    /// Appends copies of the templates not added yet, in gallery order. Returns the new copies.
+    /// Adds a copy of a ready-made preset from the + menu in Settings › Presets. The same one can be added again:
+    /// a second copy gets a name of its own ("Slack 2") and isn't picked automatically in any app, so it doesn't
+    /// take the first one's place.
     @discardableResult
-    static func add(_ templates: [Preset], to presets: inout [Preset]) -> [Preset] {
-        var added: [Preset] = []
-        for template in templates where !isAdded(template, in: presets) {
-            let copy = copy(of: template)
-            presets.append(copy)
-            added.append(copy)
+    static func addCopy(of template: Preset, to presets: inout [Preset]) -> Preset {
+        var copy = copy(of: template)
+        if isAdded(template, in: presets) {
+            copy.apps = []
+            let names = Set(presets.map { $0.name.lowercased() })
+            var number = 2
+            while names.contains("\(template.name) \(number)".lowercased()) { number += 1 }
+            copy.name = "\(template.name) \(number)"
         }
-        return added
+        presets.append(copy)
+        return copy
     }
 
     /// The presets a Store starts with when there's no presets file. Someone who used an older version
@@ -117,47 +116,6 @@ enum PresetGallery {
     /// Runs inside `Store.init`, before settings load, so it reads the Mac's languages rather than `Store.shared`.
     static func initialPresets(existingUser: Bool, languages: [String] = Languages.fromSystem()) -> [Preset] {
         existingUser ? Store.defaultPresets : starters(languages: languages).map(copy(of:))
-    }
-
-    /// What the gallery's button adds: the checked presets not added yet, or else the highlighted one.
-    static func toAdd(_ templates: [Preset], checked: Set<String>, highlightedID: String, isAdded: (Preset) -> Bool) -> [Preset] {
-        let picked = templates.filter { checked.contains($0.id) && !isAdded($0) }
-        if !picked.isEmpty { return picked }
-        if let highlighted = templates.first(where: { $0.id == highlightedID }), !isAdded(highlighted) { return [highlighted] }
-        return []
-    }
-
-    /// The gallery button's title. It names a preset only when that's the highlighted one, whose preview is on
-    /// screen; checked presets elsewhere in the list are counted, so the button never names one you can't see.
-    static func addTitle(_ items: [Preset], highlightedID: String) -> String {
-        if items.count > 1 { return String(localized: "Add \(items.count) presets") }
-        guard let one = items.first else { return String(localized: "Added") }
-        if one.id == highlightedID { return String(localized: "Add “\(one.name)”") }
-        return String(localized: "Add 1 checked preset")
-    }
-
-    /// Removes the user's presets that came from these templates (or share a name with one), as when they're
-    /// unchecked in the gallery. One preset always stays, so nothing is removed if that would leave none.
-    @discardableResult
-    static func remove(_ templates: [Preset], from presets: inout [Preset]) -> [Preset] {
-        let removed = presets.filter { preset in templates.contains { isAdded($0, in: [preset]) } }
-        guard !removed.isEmpty, removed.count < presets.count else { return [] }
-        presets.removeAll { preset in removed.contains { $0.id == preset.id } }
-        return removed
-    }
-
-    /// The gallery button's title when presets are also unchecked, to be removed.
-    static func applyTitle(adding: [Preset], removing: [Preset], highlightedID: String) -> String {
-        if removing.isEmpty { return addTitle(adding, highlightedID: highlightedID) }
-        if !adding.isEmpty { return String(localized: "Add \(adding.count), remove \(removing.count)") }
-        if removing.count == 1 { return String(localized: "Remove 1 preset") }
-        return String(localized: "Remove \(removing.count) presets")
-    }
-
-    /// A preset just made with "New" and not edited yet: the moment to suggest the gallery instead.
-    static func isUntouchedNew(_ preset: Preset, blank: Preset) -> Bool {
-        preset.name == blank.name && preset.instruction == blank.instruction && preset.dos.isEmpty
-            && preset.avoid.isEmpty && preset.examples.isEmpty && preset.galleryID == nil
     }
 
     // MARK: Templates

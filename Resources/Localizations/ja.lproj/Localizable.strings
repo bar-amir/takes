@@ -97,7 +97,6 @@
 "Accessibility" = "アクセシビリティ";
 "Add %@" = "%@を追加";
 "Add %lld presets" = "%lld件のプリセットを追加";
-"Add %lld, remove %lld" = "%lld件を追加、%lld件を削除";
 "Add 1 checked preset" = "チェックした1件のプリセットを追加";
 "Add a message you wrote" = "自分で書いたメッセージを追加";
 "Add an https address for your server first." = "先にサーバのhttpsアドレスを追加してください。";
@@ -437,9 +436,6 @@
 "App language" = "アプリの言語";
 "Language you speak" = "話す言語";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "メニューと画面。システム設定 › 一般 › 言語と地域 でも設定できます。";
-"Remove %@?" = "%@を削除しますか？";
-"Remove %lld presets" = "%lld件のプリセットを削除";
-"Remove 1 preset" = "1件のプリセットを削除";
 "Restart now" = "今すぐ再起動";
 "Takes switches to %@ when it restarts." = "Takesは再起動すると%@に切り替わります。";
 "Languages you write in" = "書く言語";

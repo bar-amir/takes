@@ -97,7 +97,6 @@
 "Accessibility" = "Hõlbustus";
 "Add %@" = "Lisa %@";
 "Add %lld presets" = "Lisa %lld eelseadistust";
-"Add %lld, remove %lld" = "Lisa %lld, eemalda %lld";
 "Add 1 checked preset" = "Lisa 1 märgitud eelseadistus";
 "Add a message you wrote" = "Lisa enda kirjutatud sõnum";
 "Add an https address for your server first." = "Lisage esmalt oma serveri https-aadress.";
@@ -437,9 +436,6 @@
 "App language" = "Rakenduse keel";
 "Language you speak" = "Keel, mida räägid";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menüüd ja ekraanid. Saab määrata ka: Süsteemiseaded › Üldine › Keel ja regioon.";
-"Remove %@?" = "Kas eemaldada %@?";
-"Remove %lld presets" = "Eemalda %lld eelseadistust";
-"Remove 1 preset" = "Eemalda 1 eelseadistus";
 "Restart now" = "Taaskäivita kohe";
 "Takes switches to %@ when it restarts." = "Takes vahetab taaskäivitamisel keeleks %@.";
 "Languages you write in" = "Keeled, milles kirjutate";

@@ -97,7 +97,6 @@
 "Accessibility" = "Accessibility";
 "Add %@" = "Idagdag ang %@";
 "Add %lld presets" = "Magdagdag ng %lld preset";
-"Add %lld, remove %lld" = "Magdagdag ng %lld, mag-alis ng %lld";
 "Add 1 checked preset" = "Magdagdag ng 1 preset na may tsek";
 "Add a message you wrote" = "Magdagdag ng mensaheng isinulat mo";
 "Add an https address for your server first." = "Magdagdag muna ng https address para sa server mo.";
@@ -437,9 +436,6 @@
 "App language" = "Wika ng app";
 "Language you speak" = "Wikang sinasalita mo";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Mga menu at screen. Maitatakda rin sa System Settings › General › Language & Region.";
-"Remove %@?" = "Alisin ang %@?";
-"Remove %lld presets" = "Mag-alis ng %lld preset";
-"Remove 1 preset" = "Mag-alis ng 1 preset";
 "Restart now" = "I-restart ngayon";
 "Takes switches to %@ when it restarts." = "Lilipat ang Takes sa %@ kapag nag-restart ito.";
 "Languages you write in" = "Mga wikang ginagamit mo sa pagsulat";

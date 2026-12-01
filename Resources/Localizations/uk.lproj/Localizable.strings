@@ -97,7 +97,6 @@
 "Accessibility" = "Доступність";
 "Add %@" = "Додати %@";
 "Add %lld presets" = "Додати пресети (%lld)";
-"Add %lld, remove %lld" = "Додати: %lld, вилучити: %lld";
 "Add 1 checked preset" = "Додати 1 позначений пресет";
 "Add a message you wrote" = "Додайте своє повідомлення";
 "Add an https address for your server first." = "Спершу додайте https-адресу вашого сервера.";
@@ -437,9 +436,6 @@
 "App language" = "Мова програми";
 "Language you speak" = "Мова, якою ви говорите";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Меню та екрани. Також задається в розділі «Системні параметри › Загальні › Мова й регіон».";
-"Remove %@?" = "Вилучити %@?";
-"Remove %lld presets" = "Вилучити пресети (%lld)";
-"Remove 1 preset" = "Вилучити 1 пресет";
 "Restart now" = "Перезапустити";
 "Takes switches to %@ when it restarts." = "Після перезапуску Takes перейде на мову: %@.";
 "Languages you write in" = "Мови, якими ви пишете";

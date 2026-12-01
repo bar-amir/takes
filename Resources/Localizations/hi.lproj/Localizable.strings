@@ -97,7 +97,6 @@
 "Accessibility" = "ऐक्सेसिबिलिटी";
 "Add %@" = "%@ जोड़ें";
 "Add %lld presets" = "%lld प्रीसेट जोड़ें";
-"Add %lld, remove %lld" = "%lld जोड़ें, %lld हटाएँ";
 "Add 1 checked preset" = "चुना हुआ 1 प्रीसेट जोड़ें";
 "Add a message you wrote" = "अपना लिखा कोई संदेश जोड़ें";
 "Add an https address for your server first." = "पहले अपने सर्वर का https पता जोड़ें।";
@@ -437,9 +436,6 @@
 "App language" = "ऐप की भाषा";
 "Language you speak" = "जिस भाषा में आप बोलते हैं";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "मेनू और स्क्रीन। सिस्टम सेटिंग्स › सामान्य › भाषा और क्षेत्र में भी सेट होती है।";
-"Remove %@?" = "%@ हटाएँ?";
-"Remove %lld presets" = "%lld प्रीसेट हटाएँ";
-"Remove 1 preset" = "1 प्रीसेट हटाएँ";
 "Restart now" = "अभी रीस्टार्ट करें";
 "Takes switches to %@ when it restarts." = "रीस्टार्ट होने पर Takes %@ में बदल जाएगा।";
 "Languages you write in" = "जिन भाषाओं में आप लिखते हैं";
