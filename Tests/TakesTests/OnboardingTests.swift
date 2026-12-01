@@ -23,6 +23,13 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(OnboardingStep.allCases.filter(\.canSkip), [.practice])
     }
 
+    func testSettingsWaitsForOnboarding() {
+        var settings = AppSettings()
+        XCTAssertTrue(Onboarding.settingsLocked(settings))
+        settings.onboarding.finished = true
+        XCTAssertFalse(Onboarding.settingsLocked(settings))
+    }
+
     func testExistingUsersNeverSeeOnboarding() throws {
         // Settings saved by a version without onboarding.
         let old = #"{"engine":"claudeCode","privacyAccepted":true}"#
@@ -374,6 +381,38 @@ final class OnboardingPracticeTests: XCTestCase {
         XCTAssertTrue(model.flow.progress.skipped.contains(.practice))
     }
 
+    func testSystemSettingsClosesOnceAccessIsAllowed() {
+        let granted = OnboardingConditions(accessibility: true, engineReady: false, privacyAccepted: false, hotKeyFree: true)
+        let model = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
+        model.autoAdvanceDelay = 0
+        model.accessibilityHelpDelay = 0
+        var quits = 0
+        model.quitSystemSettings = { quits += 1 }
+        model.primary() // Open System Settings
+        model.setConditions(granted)
+        XCTAssertEqual(quits, 1)
+        XCTAssertEqual(model.step, .engine)
+
+        // System Settings was open before: it's left alone.
+        let already = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
+        already.autoAdvanceDelay = 0
+        already.accessibilityHelpDelay = 0
+        var quitsAlready = 0
+        already.systemSettingsRunning = { true }
+        already.quitSystemSettings = { quitsAlready += 1 }
+        already.primary()
+        already.setConditions(granted)
+        XCTAssertEqual(quitsAlready, 0)
+
+        // Allowed without the button (from System Settings by hand): nothing to close.
+        let byHand = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
+        byHand.autoAdvanceDelay = 0
+        var quitsByHand = 0
+        byHand.quitSystemSettings = { quitsByHand += 1 }
+        byHand.setConditions(granted)
+        XCTAssertEqual(quitsByHand, 0)
+    }
+
     func testAccessGrantedMovesOnAfterTheCheck() {
         let model = OnboardingModel(progress: OnboardingProgress(step: .accessibility))
         model.autoAdvanceDelay = 0
@@ -421,19 +460,80 @@ final class OnboardingPracticeTests: XCTestCase {
         model.installer = ClaudeInstaller()
         model.engineStatus = .problem(SetupMonitor.claudeMissing)
         XCTAssertTrue(model.claudeMissing)
-        XCTAssertEqual(model.primaryTitle, "Install Claude Code")
+        XCTAssertEqual(model.primaryTitle, "Quick install")
         XCTAssertTrue(model.primaryEnabled)
         model.installer.state = .downloading
         XCTAssertEqual(model.primaryTitle, "Installing…")
         XCTAssertFalse(model.primaryEnabled)
         model.installer.state = .failed("Couldn't reach Anthropic.")
-        XCTAssertEqual(model.primaryTitle, "Install Claude Code")
+        XCTAssertEqual(model.primaryTitle, "Quick install")
         XCTAssertTrue(model.primaryEnabled)
         // Installed: the same button now signs in.
         model.installer.state = .idle
         model.engineStatus = .problem("Claude Code isn't signed in")
         XCTAssertFalse(model.claudeMissing)
         XCTAssertEqual(model.primaryTitle, "Sign in to Claude")
+    }
+
+    func testWhatsOnThisMacIsListedFirst() {
+        XCTAssertEqual(Onboarding.engineOrder(found: []), Onboarding.engineOrder)
+        XCTAssertEqual(Onboarding.engineOrder(found: [.local, .chatGPT]), [.chatGPT, .local, .claudeCode, .apiKey, .provider],
+                       "Found ones first, each group in the usual order")
+    }
+
+    func testTheOrderIsSetOnceWhenLookingFinishes() {
+        let model = OnboardingModel(progress: OnboardingProgress(step: .engine, history: [.accessibility]))
+        XCTAssertFalse(model.detected, "Connect a model waits until looking has finished")
+        model.localRunning = true
+        model.finishDetecting()
+        XCTAssertTrue(model.detected)
+        XCTAssertEqual(model.engineOrder.first, .local)
+        // Found later (Claude Code installed while the step is open): the list doesn't move under the pointer.
+        model.claudeInstalled = true
+        model.finishDetecting()
+        XCTAssertEqual(model.engineOrder.first, .local)
+    }
+
+    func testRecognizedAppsOnThisMac() {
+        let installed: Set<String> = ["com.microsoft.teams", "com.microsoft.teams2", "com.apple.mail", "com.apple.Safari", "com.example.other"]
+        XCTAssertEqual(Onboarding.recognizedAppsInstalled(installed: installed.contains),
+                       ["com.apple.mail", "com.microsoft.teams2", "com.apple.Safari"], "One Teams, in the listed order, unknown apps left out")
+        XCTAssertEqual(Onboarding.recognizedAppsInstalled(installed: { _ in false }), [])
+        XCTAssertEqual(Onboarding.recognizedAppsInstalled(limit: 4, installed: { _ in true }).count, 4)
+    }
+
+    func testTheSampleDraftTypesItselfIn() async {
+        let (model, _) = practiceModel()
+        model.typingInterval = 0.001
+        model.startTypingDemo(reduceMotion: false)
+        XCTAssertTrue(model.typingDemo)
+        XCTAssertNotEqual(model.practiceText, Onboarding.sampleDraft, "Starts from an empty box")
+        for _ in 0..<200 where model.typingDemo { try? await Task.sleep(nanoseconds: 10_000_000) }
+        XCTAssertFalse(model.typingDemo)
+        XCTAssertEqual(model.practiceText, Onboarding.sampleDraft)
+        model.startTypingDemo(reduceMotion: false)
+        XCTAssertFalse(model.typingDemo, "Once per onboarding")
+    }
+
+    func testTypingStopsForTheUserAndForReduceMotion() {
+        let (still, _) = practiceModel()
+        still.startTypingDemo(reduceMotion: true)
+        XCTAssertFalse(still.typingDemo)
+        XCTAssertEqual(still.practiceText, Onboarding.sampleDraft)
+
+        let (typed, _) = practiceModel()
+        typed.typingInterval = 10
+        typed.startTypingDemo(reduceMotion: false)
+        typed.endTypingDemo(completing: false) // the user typed
+        typed.practiceText = "mine"
+        XCTAssertFalse(typed.typingDemo)
+        XCTAssertEqual(typed.practiceText, "mine")
+
+        let (opened, panel) = practiceModel()
+        opened.typingInterval = 10
+        opened.startTypingDemo(reduceMotion: false)
+        opened.startPractice() // the hotkey mid-demo
+        XCTAssertEqual(panel.openedText, Onboarding.sampleDraft, "The whole draft goes to the panel")
     }
 
     func testEscBacksOutThenCloses() {

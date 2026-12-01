@@ -258,15 +258,40 @@ enum Onboarding {
     /// First launch of a new install: no settings yet, or onboarding started and not finished.
     static func shouldShow(_ settings: AppSettings) -> Bool { !settings.onboarding.finished }
 
+    /// Settings stays closed until onboarding is finished, so setup happens in one place.
+    static func settingsLocked(_ settings: AppSettings) -> Bool { shouldShow(settings) }
+
     static let sampleDraft = "hey can u send me the deck before fri, need to go over it w legal first and they're slow"
 
     /// The ways to connect, in the order Connect a model lists them: the plans, then the API keys, then a model on
     /// this Mac. They're offered as equals; none is folded away.
     static let engineOrder: [EngineKind] = [.claudeCode, .chatGPT, .apiKey, .provider, .local]
 
+    /// The ways to connect with the ones found on this Mac (`found`) moved to the top, each group in the order above.
+
     /// The option Connect a model opens on: the engine already picked if it works, else the first way that is
     /// already set up on this Mac (a signed-in Claude Code, a saved key, a ChatGPT sign-in, a running local model).
     /// Nil when none is: then nothing is picked for the user, so no company is favoured.
+    static func engineOrder(found: Set<EngineKind>) -> [EngineKind] {
+        engineOrder.filter(found.contains) + engineOrder.filter { !found.contains($0) }
+    }
+
+    /// Apps You're set shows as icons when they're on this Mac: the ones Takes has its own handling for (pasting with
+    /// links and styles, presets for chat and email), then the major browsers. Each entry is one app; a later bundle
+    /// ID in it is an older edition, shown only when the newer one isn't there.
+    static let recognizedApps: [[String]] = [
+        ["com.tinyspeck.slackmacgap"], ["com.apple.mail"], ["com.microsoft.Outlook"],
+        ["com.microsoft.teams2", "com.microsoft.teams"], ["notion.id"], ["com.apple.Notes"], ["com.microsoft.Word"],
+        ["com.apple.iWork.Pages"], ["com.linear"], ["com.github.GitHubClient"], ["com.hnc.Discord"],
+        ["com.apple.MobileSMS"], ["com.google.Chrome"], ["com.apple.Safari"], ["company.thebrowser.Browser"],
+        ["com.microsoft.edgemac"], ["com.brave.Browser"], ["org.mozilla.firefox"],
+    ]
+
+    /// The bundle IDs of the recognized apps on this Mac, in the order above, at most `limit`.
+    static func recognizedAppsInstalled(limit: Int = 9, installed: (String) -> Bool) -> [String] {
+        Array(recognizedApps.compactMap { $0.first(where: installed) }.prefix(limit))
+    }
+
     static func preselectedEngine(current: EngineKind, currentReady: Bool, setUp: Set<EngineKind>) -> EngineKind? {
         if currentReady { return current }
         return engineOrder.first(where: setUp.contains)

@@ -22,10 +22,17 @@ final class OpeningWindowController: NSObject {
         window.alphaValue = 1
         window.hasShadow = true
         window.contentView = NSHostingView(rootView: OpeningView(state: state, onStart: { [weak self] in self?.start(onStart) },
-                                                                 onClose: { [weak self] in self?.window?.orderOut(nil) }))
+                                                                 onClose: { [weak self] in self?.hide() }))
         window.setFrameOrigin(ScreenChoice.centred(window.frame.size, in: screen.visibleFrame))
+        // A Dock icon while it's up, as for the step window that follows.
+        DockIcon.shared.show(for: "opening")
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+    }
+
+    private func hide() {
+        window?.orderOut(nil)
+        DockIcon.shared.hide(for: "opening")
     }
 
     private func start(_ onStart: @escaping () -> Void) {
@@ -45,7 +52,7 @@ final class OpeningWindowController: NSObject {
         Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(Motion.standard * 1_000_000_000))
             onStart()
-            self?.window?.orderOut(nil)
+            self?.hide()
         }
     }
 

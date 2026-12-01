@@ -64,7 +64,7 @@ final class SetupMonitor: ObservableObject {
     /// One short line on what's still missing, for the menu-bar popover; nil when Takes is ready.
     static func missingSummary(accessibility: Bool, engine: EngineStatus, privacyAccepted: Bool, hotKeyFree: Bool) -> String? {
         var missing: [String] = []
-        if !accessibility { missing.append(String(localized: "allow Accessibility")) }
+        if !accessibility { missing.append(String(localized: "let Takes read and paste text")) }
         if case .problem = engine { missing.append(String(localized: "connect a model")) }
         if !privacyAccepted { missing.append(String(localized: "review where text goes")) }
         if !hotKeyFree { missing.append(String(localized: "pick a free hotkey")) }
@@ -359,6 +359,19 @@ final class SetupMonitor: ObservableObject {
     }
 }
 
+/// System Settings, which onboarding opens for Accessibility and closes once access is allowed.
+@MainActor
+enum SystemSettingsApp {
+    static let bundleID = "com.apple.systempreferences"
+
+    static var isRunning: Bool { !NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty }
+
+    /// Asks System Settings to quit, as ⌘Q would.
+    static func quit() {
+        NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).forEach { $0.terminate() }
+    }
+}
+
 /// When setup looks at the model again. A check can start a login shell and `claude auth status`, so it only runs
 /// while a setup, onboarding or Settings window is open, and less often each time it still fails: 5 s after the
 /// first failure, then 10, 20 and 40, then once a minute. Opening a window or changing the engine starts over.
@@ -581,12 +594,12 @@ struct SetupView: View {
     }
 
     private var accessibilityStep: some View {
-        SetupStep(number: 1, title: String(localized: "Allow Accessibility access"), done: monitor.accessibility,
+        SetupStep(number: 1, title: String(localized: "Let Takes read and paste text"), done: monitor.accessibility,
                   status: monitor.accessibility ? String(localized: "Allowed") : String(localized: "Needed"),
                   detail: String(localized: "Lets Takes read the text box you're typing in and paste the take back into it.")) {
             if !monitor.accessibility {
                 HStack(spacing: 8) {
-                    Button("Open Accessibility settings", action: monitor.requestAccessibility)
+                    Button("Open System Settings", action: monitor.requestAccessibility)
                         .buttonStyle(PrimaryButtonStyle())
                     if AppLocation.needsMove {
                         Button("Move Takes to Applications") {

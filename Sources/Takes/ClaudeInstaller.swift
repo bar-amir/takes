@@ -74,8 +74,9 @@ final class ClaudeInstaller: ObservableObject {
             state = .failed(String(localized: "Claude Code installed, but Takes can't find it. Quit and reopen Takes, then try again."))
             return false
         }
-        state = .idle
+        // Busy until the check has run: going idle first would show the old "Not installed" for a moment.
         await SetupMonitor.shared.refreshEngine()
+        state = .idle
         return true
     }
 

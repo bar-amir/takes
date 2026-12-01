@@ -72,8 +72,11 @@ struct StatusPill: View {
     let text: String
     var good: Bool
     var waiting = false
+    /// Neither good nor a problem: the expected next thing to do ("Sign in next").
+    var calm = false
 
     var body: some View {
+        let neutral = waiting || calm
         HStack(spacing: 5) {
             if waiting { ProgressView().controlSize(.mini).accessibilityHidden(true) }
             Text(text)
@@ -81,8 +84,8 @@ struct StatusPill: View {
         .font(.system(size: 11, weight: .semibold))
         .padding(.horizontal, 8)
         .padding(.vertical, 2)
-        .foregroundStyle(good ? Theme.doText : waiting ? Theme.secondaryText : Theme.avoidText)
-        .background(Capsule().fill(good ? Theme.doFill : waiting ? Theme.kbdFill : Theme.avoidFill))
+        .foregroundStyle(good ? Theme.doText : neutral ? Theme.secondaryText : Theme.avoidText)
+        .background(Capsule().fill(good ? Theme.doFill : neutral ? Theme.kbdFill : Theme.avoidFill))
         .accessibilityElement(children: .combine)
     }
 }
