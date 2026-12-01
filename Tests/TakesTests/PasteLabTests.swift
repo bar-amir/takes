@@ -23,6 +23,38 @@ final class PasteLabTests: XCTestCase {
         Thanks!
         """
 
+    /// Every case an app might hold, written by hand (not by Takes), to learn what each app accepts on paste and
+    /// what its own copy of it looks like.
+    static let fullHTML = """
+        <meta charset="utf-8"><h1>Heading one</h1><h2>Heading two</h2><h3>Heading three</h3>\
+        <p>Plain, <b>bold</b>, <i>italic</i>, <u>underline</u>, <s>strike</s>, <code>inline code</code>, \
+        <b><i>bold italic</i></b>, <a href="https://example.com/doc">a link</a>, <a href="https://example.com/b"><b>a bold link</b></a>.</p>\
+        <ul><li>Bullet one</li><li>Bullet two<ul><li>Nested bullet</li></ul></li></ul>\
+        <ol><li>Number one</li><li>Number two<ol><li>Nested number</li></ol></li></ol>\
+        <ul><li><input type="checkbox" checked> Done task</li><li><input type="checkbox"> Open task</li></ul>\
+        <blockquote>A quoted line</blockquote>\
+        <pre><code>let code = "block"\nprint(code)</code></pre>\
+        <p>Emoji 🎉 and a line<br>with a soft break.</p><hr><p>After the rule.</p>
+        """
+
+    static let fullMarkdown = """
+        # Heading one
+        ## Heading two
+        Plain, **bold**, *italic*, ~~strike~~, `inline code`, ***bold italic***, [a link](https://example.com/doc).
+        - Bullet one
+        - Bullet two
+          - Nested bullet
+        1. Number one
+        2. Number two
+        - [x] Done task
+        - [ ] Open task
+        > A quoted line
+        ```
+        let code = "block"
+        ```
+        Emoji 🎉
+        """
+
     let pasteboard = NSPasteboard.general
     var ours = -1
     var armed: String?
@@ -192,6 +224,15 @@ final class PasteLabTests: XCTestCase {
         case "html-rtf-sys": items = [(.string, Data(plain.utf8)), (.html, Data(html.utf8)), (.rtf, rtf(html, systemFont: true))]
         case "markdown-text": items = [(.string, Data(Self.take.utf8))]
         case "slack": items = [(.string, Data(plain.utf8))] + (slack.map { [(ChromiumCustomData.type, $0)] } ?? [])
+        case "full-html":
+            let full = Self.fullHTML
+            items = [(.string, Data(full.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression).utf8)), (.html, Data(full.utf8))]
+        case "full-rtf":
+            let full = Self.fullHTML
+            items = [(.string, Data(full.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression).utf8)), (.html, Data(full.utf8)),
+                     (.rtf, rtf(full, systemFont: true))]
+        case "full-markdown":
+            items = [(.string, Data(Self.fullMarkdown.utf8))]
         case "all":
             items = [(.string, Data(plain.utf8)), (.html, Data(html.utf8)), (.rtf, rtf(html, systemFont: true))]
                 + (slack.map { [(ChromiumCustomData.type, $0)] } ?? [])
