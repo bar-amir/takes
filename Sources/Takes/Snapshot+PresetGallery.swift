@@ -8,8 +8,7 @@ extension Snapshot {
         for dark in [false, true] {
             let suffix = dark ? "dark" : "light"
 
-            let gallery = PresetGalleryView(highlightedID: PresetGallery.email.id,
-                                            checked: [PresetGallery.friendlier.id, PresetGallery.summarize.id])
+            let gallery = PresetGalleryView(highlightedID: PresetGallery.email.id)
             render(gallery, size: CGSize(width: 860, height: 580), dark: dark,
                    to: url.appendingPathComponent("7-gallery-\(suffix).png"))
 

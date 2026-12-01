@@ -708,12 +708,12 @@ final class Store: ObservableObject {
 
     func index(of id: String) -> Int? { presets.firstIndex { $0.id == id } }
 
-    /// Moves a preset to where `target` is, as when it is dragged onto that row in Settings › Presets: the presets
-    /// between them shift by one. One assignment, so the new order is saved once. ⌘1–9 follow it.
-    func movePreset(_ id: String, to target: String) {
-        guard id != target, let from = index(of: id), let to = index(of: target) else { return }
+    /// Moves a preset up (-1) or down (1) in Settings › Presets, swapping it with its neighbor. One assignment, so
+    /// the new order is saved once. ⌘1–9 follow it. Past either end, nothing changes.
+    func movePreset(_ id: String, by offset: Int) {
+        guard abs(offset) == 1, let from = index(of: id), presets.indices.contains(from + offset) else { return }
         var reordered = presets
-        reordered.insert(reordered.remove(at: from), at: to)
+        reordered.swapAt(from, from + offset)
         presets = reordered
     }
 

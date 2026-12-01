@@ -2,27 +2,25 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings › Presets: the source list on the left (with add, remove and Browse… under it), the preset as a grouped
-/// form in the middle, and "Try it" on the right.
+/// Settings › Presets: the source list on the left (with add, remove and reorder under it; + also opens the
+/// gallery of ready-made presets), the preset as a grouped form in the middle, and "Try it" on the right.
 struct PresetsTab: View {
     @ObservedObject var state: SettingsState
     @ObservedObject var store = Store.shared
-    /// The preset being dragged to a new place in the list.
-    @State private var dragging: String?
 
     var body: some View {
         VStack(spacing: 0) {
             SetAsideBanner(store: store)
             HStack(spacing: 0) {
-                sidebar.frame(width: 210)
+                sidebar.frame(width: 270)
                 Rectangle().fill(Theme.formGroupBorder).frame(width: 1)
-                if let index = store.presets.firstIndex(where: { $0.id == state.selectedPresetID }) {
+                if let preset = selected {
                     VStack(spacing: 0) {
-                        if PresetGallery.isUntouchedNew(store.presets[index], blank: store.newPreset()) {
+                        if PresetGallery.isUntouchedNew(preset, blank: store.newPreset()) {
                             GalleryHintBar { state.showGallery = true }
                         }
-                        PresetEditor(preset: $store.presets[index])
-                            .id(store.presets[index].id)
+                        PresetEditor(preset: binding(to: preset))
+                            .id(preset.id)
                     }
                 } else {
                     VStack(spacing: 12) {
@@ -39,16 +37,26 @@ struct PresetsTab: View {
         }
     }
 
-    /// Selects the first new copy. A blank "New preset" the gallery was opened from gives way to it.
+    /// Selects the new copy. A blank "New preset" the gallery was opened from gives way to it.
     private func galleryAdded(_ added: [Preset]) {
         if let current = store.preset(id: state.selectedPresetID), PresetGallery.isUntouchedNew(current, blank: store.newPreset()) {
             store.presets.removeAll { $0.id == current.id }
         }
-        state.selectedPresetID = added.first?.id ?? state.selectedPresetID
+        state.selectedPresetID = added.first?.id ?? store.presets.first?.id
         state.showGallery = false
     }
 
     private var selected: Preset? { store.preset(id: state.selectedPresetID) }
+
+    /// The editor's preset, found by id each time. A binding by index crashed Takes when a preset was deleted:
+    /// the editor still read the old index, now past the end of the list, before it went away.
+    private func binding(to preset: Preset) -> Binding<Preset> {
+        let id = preset.id
+        return Binding(
+            get: { store.preset(id: id) ?? preset },
+            set: { edited in if let index = store.index(of: id) { store.presets[index] = edited } }
+        )
+    }
 
     private var sidebar: some View {
         VStack(spacing: 0) {
@@ -62,15 +70,36 @@ struct PresetsTab: View {
             }
             Rectangle().fill(Theme.formGroupBorder).frame(height: 1)
             HStack(spacing: 4) {
-                Button(action: addPreset) { Image(systemName: "plus") }
-                    .buttonStyle(SourceListButtonStyle())
-                    .help("New preset")
-                    .accessibilityLabel("New preset")
+                // A new preset from scratch, or one from the gallery of ready-made presets.
+                Menu {
+                    Button("New preset", action: addPreset)
+                    Button("Browse presets…") { state.showGallery = true }
+                } label: {
+                    Image(systemName: "plus")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .frame(width: 26, height: 22)
+                .background(RoundedRectangle(cornerRadius: 6).fill(Theme.surface))
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.controlBorder))
+                .help("New preset")
+                .accessibilityLabel("New preset")
                 Button { if let selected { delete(selected) } } label: { Image(systemName: "minus") }
                     .buttonStyle(SourceListButtonStyle())
                     .help("Delete preset…")
                     .accessibilityLabel("Delete preset")
                     .disabled(selected == nil || store.presets.count <= 1)
+                Button { if let selected { move(selected, by: -1) } } label: { Image(systemName: "chevron.up") }
+                    .buttonStyle(SourceListButtonStyle())
+                    .help("Move up")
+                    .accessibilityLabel("Move up")
+                    .disabled(!canMove(selected, by: -1))
+                Button { if let selected { move(selected, by: 1) } } label: { Image(systemName: "chevron.down") }
+                    .buttonStyle(SourceListButtonStyle())
+                    .help("Move down")
+                    .accessibilityLabel("Move down")
+                    .disabled(!canMove(selected, by: 1))
                 Menu {
                     Button("Duplicate") { if let selected { duplicate(selected) } }.disabled(selected == nil)
                     Button("Import…", action: importPresets)
@@ -86,11 +115,7 @@ struct PresetsTab: View {
                 .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.controlBorder))
                 .help("Duplicate, import or export")
                 .accessibilityLabel("More preset actions")
-                Spacer(minLength: 4)
-                Button("Browse…") { state.showGallery = true }
-                    .buttonStyle(SecondaryButtonStyle(height: 22))
-                    .fixedSize()
-                    .help("Add ready-made presets")
+                Spacer(minLength: 0)
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
@@ -121,15 +146,9 @@ struct PresetsTab: View {
         // A long name is cut to one line; the whole name shows on hover.
         .help(preset.name)
         .accessibilityAddTraits(selected ? .isSelected : [])
-        // Drag a row to reorder; the others make room as it passes over them.
-        .onDrag {
-            dragging = preset.id
-            return NSItemProvider(object: preset.id as NSString)
-        }
-        .onDrop(of: [.text], delegate: PresetRowDrop(target: preset.id, dragging: $dragging, store: store))
         .contextMenu {
-            Button("Move up") { move(preset, by: -1) }.disabled(index == 0)
-            Button("Move down") { move(preset, by: 1) }.disabled(index == store.presets.count - 1)
+            Button("Move up") { move(preset, by: -1) }.disabled(!canMove(preset, by: -1))
+            Button("Move down") { move(preset, by: 1) }.disabled(!canMove(preset, by: 1))
             Divider()
             Button("Duplicate") { duplicate(preset) }
             Button("Export…") { export(preset) }
@@ -144,11 +163,13 @@ struct PresetsTab: View {
         state.selectedPresetID = preset.id
     }
 
-    private func move(_ preset: Preset, by offset: Int) {
-        guard let index = store.index(of: preset.id) else { return }
-        let target = index + offset
-        guard store.presets.indices.contains(target) else { return }
-        store.presets.swapAt(index, target)
+
+    /// Up or down one place. ⌘1–9 follow the new order.
+    private func move(_ preset: Preset, by offset: Int) { store.movePreset(preset.id, by: offset) }
+
+    private func canMove(_ preset: Preset?, by offset: Int) -> Bool {
+        guard let preset, let index = store.index(of: preset.id) else { return false }
+        return store.presets.indices.contains(index + offset)
     }
 
     private func duplicate(_ preset: Preset) {
@@ -166,9 +187,11 @@ struct PresetsTab: View {
         guard store.presets.count > 1 else { return }
         guard confirmDestructive(String(localized: "Delete “\(preset.name)”?"), message: String(localized: "You can't undo this."),
                                  button: String(localized: "Delete")) else { return }
+        // The next preset is selected first, so the editor moves off this one before it's gone.
         let index = store.index(of: preset.id) ?? 0
-        store.presets.removeAll { $0.id == preset.id }
-        state.selectedPresetID = store.presets[min(index, store.presets.count - 1)].id
+        let rest = store.presets.filter { $0.id != preset.id }
+        state.selectedPresetID = rest[min(index, rest.count - 1)].id
+        store.presets = rest
     }
 
     private func export(_ preset: Preset) {
@@ -194,25 +217,6 @@ struct PresetsTab: View {
         alert.alertStyle = result.summary.imported > 0 ? .informational : .warning
         alert.addButton(withTitle: String(localized: "OK"))
         alert.runModal()
-    }
-}
-
-/// Reorders the list while a row is dragged over another, so the order on screen is the one that is saved.
-private struct PresetRowDrop: DropDelegate {
-    let target: String
-    @Binding var dragging: String?
-    let store: Store
-
-    func dropEntered(info: DropInfo) {
-        guard let dragging, dragging != target else { return }
-        withAnimation(.easeInOut(duration: 0.15)) { store.movePreset(dragging, to: target) }
-    }
-
-    func dropUpdated(info: DropInfo) -> DropProposal? { DropProposal(operation: .move) }
-
-    func performDrop(info: DropInfo) -> Bool {
-        dragging = nil
-        return true
     }
 }
 
