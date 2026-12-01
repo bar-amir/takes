@@ -258,13 +258,13 @@ private struct AccessibilityStep: View {
     var body: some View {
         let allowed = model.flow.isCurrentSatisfied
         VStack(alignment: .leading, spacing: 0) {
-            StepHeader(title: String(localized: "Allow Accessibility access"),
+            StepHeader(title: String(localized: "Let Takes read and paste text"),
                        subtitle: String(localized: "Takes needs it to read the text box you're typing in, and to paste your take back into it."))
             StepCard(highlighted: !allowed) {
                 VStack(alignment: .leading, spacing: Spacing.inner) {
                     InfoRow(icon: "text.cursor", text: String(localized: "Reads only the text box you're in, and only when you press the hotkey."))
                     InfoRow(icon: "keyboard", text: String(localized: "Types nothing until you pick a take."))
-                    InfoRow(icon: "switch.2", text: String(localized: "You can turn it off any time in System Settings › Privacy & Security › Accessibility."))
+                    InfoRow(icon: "switch.2", text: String(localized: "You can turn it off any time in System Settings › Privacy & Security."))
                 }
             }
             HStack(spacing: Spacing.item) {
@@ -282,7 +282,7 @@ private struct AccessibilityStep: View {
                     HStack(spacing: Spacing.item) {
                         Button("Takes isn't in the list", action: model.promptAccess)
                             .buttonStyle(SecondaryButtonStyle())
-                            .accessibilityHint("Asks macOS to add Takes to the Accessibility list")
+                            .accessibilityHint("Asks macOS to add Takes to the list")
                         Button("Show Takes in Finder") { NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL]) }
                             .buttonStyle(SecondaryButtonStyle())
                     }
