@@ -97,6 +97,7 @@
 "Accessibility" = "Trợ năng";
 "Add %@" = "Thêm %@";
 "Add %lld presets" = "Thêm %lld mẫu";
+"Add %lld, remove %lld" = "Thêm %lld, xóa %lld";
 "Add 1 checked preset" = "Thêm 1 mẫu đã chọn";
 "Add a message you wrote" = "Thêm tin nhắn bạn đã viết";
 "Add an https address for your server first." = "Hãy thêm địa chỉ https cho máy chủ của bạn trước.";
@@ -436,6 +437,9 @@
 "App language" = "Ngôn ngữ ứng dụng";
 "Language you speak" = "Ngôn ngữ bạn nói";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menu và màn hình. Cũng đặt được trong Cài đặt hệ thống › Cài đặt chung › Ngôn ngữ & Vùng.";
+"Remove %@?" = "Xóa %@?";
+"Remove %lld presets" = "Xóa %lld mẫu";
+"Remove 1 preset" = "Xóa 1 mẫu";
 "Restart now" = "Khởi động lại ngay";
 "Takes switches to %@ when it restarts." = "Takes sẽ chuyển sang %@ khi khởi động lại.";
 "Languages you write in" = "Ngôn ngữ bạn viết";

@@ -97,6 +97,7 @@
 "Accessibility" = "Kisegítő lehetőségek";
 "Add %@" = "%@ hozzáadása";
 "Add %lld presets" = "%lld sablon hozzáadása";
+"Add %lld, remove %lld" = "%lld hozzáadása, %lld eltávolítása";
 "Add 1 checked preset" = "1 bejelölt sablon hozzáadása";
 "Add a message you wrote" = "Saját üzenet hozzáadása";
 "Add an https address for your server first." = "Előbb adjon meg egy https-címet a szerveréhez.";
@@ -436,6 +437,9 @@
 "App language" = "Az app nyelve";
 "Language you speak" = "A nyelv, amelyen beszél";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menük és képernyők. A Rendszerbeállítások › Általános › Nyelv és régió részben is beállítható.";
+"Remove %@?" = "Eltávolítod: %@?";
+"Remove %lld presets" = "%lld sablon eltávolítása";
+"Remove 1 preset" = "1 sablon eltávolítása";
 "Restart now" = "Újraindítás most";
 "Takes switches to %@ when it restarts." = "A Takes újraindítás után %@ nyelvre vált.";
 "Languages you write in" = "Nyelvek, amelyeken ír";

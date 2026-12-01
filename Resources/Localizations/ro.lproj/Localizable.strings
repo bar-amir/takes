@@ -97,6 +97,7 @@
 "Accessibility" = "Accesibilitate";
 "Add %@" = "Adăugați %@";
 "Add %lld presets" = "Adăugați %lld presetări";
+"Add %lld, remove %lld" = "Adăugați %lld, eliminați %lld";
 "Add 1 checked preset" = "Adăugați 1 presetare bifată";
 "Add a message you wrote" = "Adăugați un mesaj scris de dvs.";
 "Add an https address for your server first." = "Adăugați mai întâi o adresă https pentru server.";
@@ -436,6 +437,9 @@
 "App language" = "Limba aplicației";
 "Language you speak" = "Limba în care vorbiți";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Meniuri și ecrane. Se setează și în Configurări sistem › General › Limbă și regiune.";
+"Remove %@?" = "Eliminați %@?";
+"Remove %lld presets" = "Eliminați %lld presetări";
+"Remove 1 preset" = "Eliminați 1 presetare";
 "Restart now" = "Repornește acum";
 "Takes switches to %@ when it restarts." = "Takes trece la %@ după repornire.";
 "Languages you write in" = "Limbile în care scrieți";

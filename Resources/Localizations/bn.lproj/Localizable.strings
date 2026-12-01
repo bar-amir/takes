@@ -99,6 +99,7 @@
 "Accessibility" = "অ্যাক্সেসিবিলিটি";
 "Add %@" = "%@ যোগ করুন";
 "Add %lld presets" = "%lld টি প্রিসেট যোগ করুন";
+"Add %lld, remove %lld" = "%lld টি যোগ, %lld টি সরান";
 "Add 1 checked preset" = "নির্বাচিত 1টি প্রিসেট যোগ করুন";
 "Add a message you wrote" = "আপনার লেখা একটি মেসেজ যোগ করুন";
 "Add an https address for your server first." = "আগে আপনার সার্ভারের একটি https ঠিকানা যোগ করুন।";
@@ -438,6 +439,9 @@
 "App language" = "অ্যাপের ভাষা";
 "Language you speak" = "আপনি যে ভাষায় বলেন";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "মেনু ও স্ক্রিন। সিস্টেম সেটিংস › সাধারণ › ভাষা ও অঞ্চল-এও সেট করা যায়।";
+"Remove %@?" = "%@ সরাবেন?";
+"Remove %lld presets" = "%lld টি প্রিসেট সরান";
+"Remove 1 preset" = "1টি প্রিসেট সরান";
 "Restart now" = "এখনই রিস্টার্ট করুন";
 "Takes switches to %@ when it restarts." = "রিস্টার্ট হলে Takes %@-এ বদলে যাবে।";
 "Languages you write in" = "যে ভাষায় আপনি লেখেন";

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Settings › Presets › Browse presets: ready-made presets with a preview. Each row has an Add button, and ↵ adds
-/// the highlighted one; it becomes the user's own copy to edit. ↑↓ move, Esc closes.
+/// Settings › Presets › Browse presets: ready-made presets with a preview. Check several and add them at once;
+/// each becomes the user's own copy to edit. Presets already added are checked: uncheck one to remove it.
+/// ↑↓ move, space checks or unchecks, ↵ applies, Esc closes.
 struct PresetGalleryView: View {
     @ObservedObject var store = Store.shared
     /// Called with the copies just added.
@@ -9,19 +10,36 @@ struct PresetGalleryView: View {
     var onClose: () -> Void = {}
 
     @State var highlightedID = PresetGallery.firstToHighlight(PresetGallery.all, in: Store.shared.presets)
+    /// Presets not added yet, checked to be added.
+    @State var checked: Set<String> = []
+    /// Presets already added, unchecked to be removed.
+    @State var unchecked: Set<String> = []
     @FocusState private var listFocused: Bool
 
     private var templates: [Preset] { PresetGallery.all }
     private var highlighted: Preset? { templates.first { $0.id == highlightedID } }
     private func isAdded(_ template: Preset) -> Bool { PresetGallery.isAdded(template, in: store.presets) }
 
-    /// What ↵ adds: the highlighted preset, if it isn't added yet.
+    /// What ↵ adds: the checked presets, or else the highlighted one if it isn't added yet. While some are
+    /// unchecked to be removed, only the checked ones, so ↵ never adds a preset nobody checked.
     private var toAdd: [Preset] {
-        PresetGallery.toAdd(templates, checked: [], highlightedID: highlightedID) { isAdded($0) }
+        if !unchecked.isEmpty { return templates.filter { checked.contains($0.id) && !isAdded($0) } }
+        return PresetGallery.toAdd(templates, checked: checked, highlightedID: highlightedID) { isAdded($0) }
     }
 
+    /// What ↵ removes: the added presets that were unchecked.
+    private var toRemove: [Preset] { templates.filter { unchecked.contains($0.id) && isAdded($0) } }
+
     private var addTitle: String {
-        PresetGallery.addTitle(toAdd, highlightedID: highlightedID)
+        PresetGallery.applyTitle(adding: toAdd, removing: toRemove, highlightedID: highlightedID)
+    }
+
+    /// Something to add or remove. Removing every preset isn't allowed: one always stays.
+    private var canApply: Bool {
+        if toRemove.isEmpty { return !toAdd.isEmpty }
+        var presets = store.presets
+        PresetGallery.add(toAdd, to: &presets)
+        return !PresetGallery.remove(toRemove, from: &presets).isEmpty
     }
 
     var body: some View {
@@ -48,14 +66,20 @@ struct PresetGalleryView: View {
             RowDivider()
 
             HStack(spacing: Spacing.item) {
+                HStack(spacing: 3) {
+                    Kbd("↑"); Kbd("↓")
+                    Text("move ·").font(.system(size: 12)).foregroundStyle(Theme.secondaryText).padding(.horizontal, 2)
+                    Kbd("space")
+                    Text("check").font(.system(size: 12)).foregroundStyle(Theme.secondaryText).padding(.leading, 2)
+                }
                 Spacer()
                 Button(action: onClose) { HStack(spacing: 6) { Text("Cancel"); Kbd("esc") } }
                     .buttonStyle(SecondaryButtonStyle(height: 34))
                     .keyboardShortcut(.cancelAction)
-                Button { add(toAdd) } label: { HStack(spacing: 6) { Text(addTitle); Kbd("↵") } }
+                Button(action: apply) { HStack(spacing: 6) { Text(addTitle); Kbd("↵") } }
                     .buttonStyle(PrimaryButtonStyle(height: 34))
                     .keyboardShortcut(.defaultAction)
-                    .disabled(toAdd.isEmpty)
+                    .disabled(!canApply)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.bar)
@@ -81,6 +105,7 @@ struct PresetGalleryView: View {
             .focused($listFocused)
             .onKeyPress(.upArrow) { move(-1, proxy); return .handled }
             .onKeyPress(.downArrow) { move(1, proxy); return .handled }
+            .onKeyPress(.space) { toggle(highlightedID); return .handled }
             // It may open on a row further down: the first preset not added yet.
             .onAppear { proxy.scrollTo(highlightedID, anchor: .center) }
             .accessibilityElement(children: .contain)
@@ -92,6 +117,7 @@ struct PresetGalleryView: View {
         let isHighlighted = template.id == highlightedID
         let added = isAdded(template)
         return HStack(spacing: Spacing.inner) {
+            Checkbox(isOn: Binding(get: { isChecked(template) }, set: { _ in toggle(template.id) }), label: template.name)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     PresetDot(hex: template.colorHex)
@@ -103,26 +129,20 @@ struct PresetGalleryView: View {
                     .font(.system(size: 12)).foregroundStyle(Theme.secondaryText).lineLimit(1)
             }
             Spacer(minLength: 4)
-            if added {
-                Label("Added", systemImage: "checkmark").font(.system(size: 12)).foregroundStyle(Theme.tertiaryText)
-            } else {
-                Button("Add") { add([template]) }
-                    .buttonStyle(SecondaryButtonStyle(height: 26))
-                    .fixedSize()
-                    .accessibilityLabel(String(localized: "Add \(template.name)"))
-            }
+            if added && !unchecked.contains(template.id) { Text("Added").font(.system(size: 12)).foregroundStyle(Theme.tertiaryText) }
         }
         .padding(.horizontal, Spacing.gutter / 2)
         .frame(height: 50)
         .background(RoundedRectangle(cornerRadius: 8).fill(isHighlighted ? Theme.selectedRow : .clear))
         .contentShape(Rectangle())
-        .onTapGesture(count: 2) { if !added { highlightedID = template.id; add([template]) } }
+        .onTapGesture(count: 2) { if !added { highlightedID = template.id; checked = []; unchecked = []; apply() } }
         .onTapGesture { highlightedID = template.id; listFocused = true }
         // The name and blurb are cut to one line each; the whole of both shows on hover.
         .help(Text(verbatim: "\(template.name)\n\(PresetGallery.blurb(for: template))"))
         .id(template.id)
-        .accessibilityElement(children: .contain)
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isHighlighted ? .isSelected : [])
+        .accessibilityValue(isChecked(template) ? (added ? "Added" : "Checked") : "")
     }
 
     private func move(_ delta: Int, _ proxy: ScrollViewProxy) {
@@ -132,9 +152,37 @@ struct PresetGalleryView: View {
         proxy.scrollTo(highlightedID)
     }
 
-    private func add(_ items: [Preset]) {
-        guard !items.isEmpty else { return }
-        onAdd(PresetGallery.add(items, to: &store.presets))
+    /// Checked: a preset to be added, or one already added that stays.
+    private func isChecked(_ template: Preset) -> Bool {
+        isAdded(template) ? !unchecked.contains(template.id) : checked.contains(template.id)
+    }
+
+    private func toggle(_ id: String) {
+        guard let template = templates.first(where: { $0.id == id }) else { return }
+        if isAdded(template) {
+            if unchecked.contains(id) { unchecked.remove(id) } else { unchecked.insert(id) }
+        } else {
+            if checked.contains(id) { checked.remove(id) } else { checked.insert(id) }
+        }
+    }
+
+    /// Adds what's checked and, after asking, removes what was unchecked.
+    private func apply() {
+        let adding = toAdd, removing = toRemove
+        guard canApply else { return }
+        if !removing.isEmpty {
+            let names = removing.map { "“\($0.name)”" }.formatted(.list(type: .and))
+            guard confirmDestructive(String(localized: "Remove \(names)?"), message: String(localized: "You can't undo this."),
+                                     button: String(localized: "Remove")) else { return }
+        }
+        // Added first, so unchecking every old preset while checking new ones still leaves one.
+        var presets = store.presets
+        let added = PresetGallery.add(adding, to: &presets)
+        PresetGallery.remove(removing, from: &presets)
+        store.presets = presets
+        checked = []
+        unchecked = []
+        onAdd(added)
     }
 }
 

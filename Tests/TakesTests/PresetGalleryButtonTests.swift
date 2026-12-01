@@ -27,7 +27,7 @@ final class PresetGalleryButtonTests: XCTestCase {
         XCTAssertEqual(PresetGallery.addTitle(added, highlightedID: email.id), "Added")
     }
 
-    /// ↵ adds the highlighted row, and did nothing when the gallery opened on a starter the user already had.
+    /// The gallery opened on a starter the user already had, so ↵ had nothing to add there.
     func testTheGalleryOpensOnTheFirstPresetNotAddedYet() {
         let (email, summarize, shorter) = (templates[0], templates[1], templates[2])
         XCTAssertEqual(PresetGallery.firstToHighlight(templates, in: []), email.id)
@@ -38,5 +38,31 @@ final class PresetGalleryButtonTests: XCTestCase {
         let all = templates.map(PresetGallery.copy(of:))
         XCTAssertEqual(PresetGallery.firstToHighlight(templates, in: all), email.id, "with everything added, the first row")
         XCTAssertEqual(PresetGallery.firstToHighlight([], in: all), "")
+    }
+
+    /// Unchecking a preset that's already added removes the user's copy, or their own preset with the same name.
+    func testUncheckingRemovesTheUsersCopy() {
+        let (email, summarize, shorter) = (templates[0], templates[1], templates[2])
+        let mine = Preset(name: "My own", colorHex: "#000000", instruction: "x")
+        let sameName = Preset(name: "summarize", colorHex: "#000000", instruction: "older")
+        var presets = [PresetGallery.copy(of: email), mine, sameName]
+        let removed = PresetGallery.remove([email, summarize, shorter], from: &presets)
+        XCTAssertEqual(removed.map(\.name), ["Polish email", "summarize"])
+        XCTAssertEqual(presets.map(\.name), ["My own"])
+    }
+
+    func testOnePresetAlwaysStays() {
+        let email = templates[0]
+        var presets = [PresetGallery.copy(of: email)]
+        XCTAssertTrue(PresetGallery.remove([email], from: &presets).isEmpty)
+        XCTAssertEqual(presets.count, 1)
+    }
+
+    func testTheButtonSaysWhatItRemoves() {
+        let (email, summarize, shorter) = (templates[0], templates[1], templates[2])
+        XCTAssertEqual(PresetGallery.applyTitle(adding: [], removing: [email], highlightedID: email.id), "Remove 1 preset")
+        XCTAssertEqual(PresetGallery.applyTitle(adding: [], removing: [email, summarize], highlightedID: email.id), "Remove 2 presets")
+        XCTAssertEqual(PresetGallery.applyTitle(adding: [shorter], removing: [email], highlightedID: email.id), "Add 1, remove 1")
+        XCTAssertEqual(PresetGallery.applyTitle(adding: [shorter], removing: [], highlightedID: shorter.id), "Add “Shorter”")
     }
 }

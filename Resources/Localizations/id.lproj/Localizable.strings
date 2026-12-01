@@ -97,6 +97,7 @@
 "Accessibility" = "Aksesibilitas";
 "Add %@" = "Tambah %@";
 "Add %lld presets" = "Tambah %lld preset";
+"Add %lld, remove %lld" = "Tambah %lld, hapus %lld";
 "Add 1 checked preset" = "Tambah 1 preset yang dicentang";
 "Add a message you wrote" = "Tambahkan pesan yang Anda tulis";
 "Add an https address for your server first." = "Tambahkan dulu alamat https untuk server Anda.";
@@ -436,6 +437,9 @@
 "App language" = "Bahasa app";
 "Language you speak" = "Bahasa yang Anda ucapkan";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menu dan layar. Juga diatur di Pengaturan Sistem › Umum › Bahasa & Wilayah.";
+"Remove %@?" = "Hapus %@?";
+"Remove %lld presets" = "Hapus %lld preset";
+"Remove 1 preset" = "Hapus 1 preset";
 "Restart now" = "Mulai ulang sekarang";
 "Takes switches to %@ when it restarts." = "Takes beralih ke %@ setelah dimulai ulang.";
 "Languages you write in" = "Bahasa yang Anda gunakan untuk menulis";

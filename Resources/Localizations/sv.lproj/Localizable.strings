@@ -97,6 +97,7 @@
 "Accessibility" = "Hjälpmedel";
 "Add %@" = "Lägg till %@";
 "Add %lld presets" = "Lägg till %lld förinställningar";
+"Add %lld, remove %lld" = "Lägg till %lld, ta bort %lld";
 "Add 1 checked preset" = "Lägg till 1 markerad förinställning";
 "Add a message you wrote" = "Lägg till ett meddelande du skrivit";
 "Add an https address for your server first." = "Lägg först till en https-adress för din server.";
@@ -436,6 +437,9 @@
 "App language" = "Appens språk";
 "Language you speak" = "Språket du talar";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menyer och skärmar. Kan också ställas in under Systeminställningar › Allmänt › Språk och region.";
+"Remove %@?" = "Ta bort %@?";
+"Remove %lld presets" = "Ta bort %lld förinställningar";
+"Remove 1 preset" = "Ta bort 1 förinställning";
 "Restart now" = "Starta om nu";
 "Takes switches to %@ when it restarts." = "Takes byter till %@ när den startas om.";
 "Languages you write in" = "Språk du skriver på";

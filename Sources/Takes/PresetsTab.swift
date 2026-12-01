@@ -42,7 +42,8 @@ struct PresetsTab: View {
         if let current = store.preset(id: state.selectedPresetID), PresetGallery.isUntouchedNew(current, blank: store.newPreset()) {
             store.presets.removeAll { $0.id == current.id }
         }
-        state.selectedPresetID = added.first?.id ?? state.selectedPresetID
+        // The selected preset may have been removed in the gallery.
+        state.selectedPresetID = added.first?.id ?? store.preset(id: state.selectedPresetID)?.id ?? store.presets.first?.id
         state.showGallery = false
     }
 

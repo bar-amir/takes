@@ -97,6 +97,7 @@
 "Accessibility" = "Универсальный доступ";
 "Add %@" = "Добавить %@";
 "Add %lld presets" = "Добавить пресеты (%lld)";
+"Add %lld, remove %lld" = "Добавить: %lld, удалить: %lld";
 "Add 1 checked preset" = "Добавить 1 отмеченный пресет";
 "Add a message you wrote" = "Добавьте свое сообщение";
 "Add an https address for your server first." = "Сначала добавьте https-адрес вашего сервера.";
@@ -436,6 +437,9 @@
 "App language" = "Язык приложения";
 "Language you speak" = "Язык, на котором вы говорите";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Меню и экраны. Также задаётся в разделе «Системные настройки › Основные › Язык и регион».";
+"Remove %@?" = "Удалить %@?";
+"Remove %lld presets" = "Удалить пресеты (%lld)";
+"Remove 1 preset" = "Удалить 1 пресет";
 "Restart now" = "Перезапустить";
 "Takes switches to %@ when it restarts." = "После перезапуска Takes переключится на язык: %@.";
 "Languages you write in" = "Языки, на которых вы пишете";

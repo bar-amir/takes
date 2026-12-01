@@ -97,6 +97,7 @@
 "Accessibility" = "دسترس‌پذیری";
 "Add %@" = "افزودن %@";
 "Add %lld presets" = "افزودن %lld پیش‌تنظیم";
+"Add %lld, remove %lld" = "افزودن %lld، حذف %lld";
 "Add 1 checked preset" = "افزودن ۱ پیش‌تنظیم انتخاب‌شده";
 "Add a message you wrote" = "پیامی که نوشته‌اید اضافه کنید";
 "Add an https address for your server first." = "ابتدا یک نشانی https برای سرورتان اضافه کنید.";
@@ -436,6 +437,9 @@
 "App language" = "زبان برنامه";
 "Language you speak" = "زبانی که با آن صحبت می‌کنید";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "منوها و صفحه‌ها. در تنظیمات سیستم › عمومی › زبان و منطقه هم تنظیم می‌شود.";
+"Remove %@?" = "‏%@ حذف شود؟";
+"Remove %lld presets" = "حذف %lld پیش‌تنظیم";
+"Remove 1 preset" = "حذف ۱ پیش‌تنظیم";
 "Restart now" = "اکنون راه‌اندازی مجدد شود";
 "Takes switches to %@ when it restarts." = "‏Takes پس از راه‌اندازی مجدد به %@ تغییر می‌کند.";
 "Languages you write in" = "زبان‌هایی که با آن‌ها می‌نویسید";

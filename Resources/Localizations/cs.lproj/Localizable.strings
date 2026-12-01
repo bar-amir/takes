@@ -97,6 +97,7 @@
 "Accessibility" = "Zpřístupnění";
 "Add %@" = "Přidat %@";
 "Add %lld presets" = "Přidat předvolby (%lld)";
+"Add %lld, remove %lld" = "Přidat %lld, odebrat %lld";
 "Add 1 checked preset" = "Přidat 1 zaškrtnutou předvolbu";
 "Add a message you wrote" = "Přidejte zprávu, kterou jste napsali";
 "Add an https address for your server first." = "Nejdřív přidejte https adresu svého serveru.";
@@ -436,6 +437,9 @@
 "App language" = "Jazyk aplikace";
 "Language you speak" = "Jazyk, kterým mluvíte";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Nabídky a obrazovky. Nastavuje se také v Nastavení systému › Obecné › Jazyk a oblast.";
+"Remove %@?" = "Odebrat %@?";
+"Remove %lld presets" = "Odebrat předvolby (%lld)";
+"Remove 1 preset" = "Odebrat 1 předvolbu";
 "Restart now" = "Restartovat";
 "Takes switches to %@ when it restarts." = "Po restartu se Takes přepne do jazyka %@.";
 "Languages you write in" = "Jazyky, ve kterých píšete";

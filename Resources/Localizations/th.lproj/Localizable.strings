@@ -97,6 +97,7 @@
 "Accessibility" = "การช่วยการเข้าถึง";
 "Add %@" = "เพิ่ม %@";
 "Add %lld presets" = "เพิ่ม %lld พรีเซ็ต";
+"Add %lld, remove %lld" = "เพิ่ม %lld ลบ %lld";
 "Add 1 checked preset" = "เพิ่ม 1 พรีเซ็ตที่เลือกไว้";
 "Add a message you wrote" = "เพิ่มข้อความที่คุณเขียน";
 "Add an https address for your server first." = "เพิ่มที่อยู่ https ของเซิร์ฟเวอร์ก่อน";
@@ -436,6 +437,9 @@
 "App language" = "ภาษาของแอป";
 "Language you speak" = "ภาษาที่คุณพูด";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "เมนูและหน้าจอ ตั้งค่าได้ที่การตั้งค่าระบบ › ทั่วไป › ภาษาและภูมิภาค ด้วย";
+"Remove %@?" = "ลบ %@ ไหม";
+"Remove %lld presets" = "ลบ %lld พรีเซ็ต";
+"Remove 1 preset" = "ลบ 1 พรีเซ็ต";
 "Restart now" = "เริ่มใหม่ตอนนี้";
 "Takes switches to %@ when it restarts." = "Takes จะเปลี่ยนเป็น%@เมื่อเริ่มใหม่";
 "Languages you write in" = "ภาษาที่คุณเขียน";

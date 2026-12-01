@@ -97,6 +97,7 @@
 "Accessibility" = "נגישות";
 "Add %@" = "הוסף את %@";
 "Add %lld presets" = "הוסף %lld תבניות";
+"Add %lld, remove %lld" = "הוסף %lld, הסר %lld";
 "Add 1 checked preset" = "הוסף תבנית אחת מסומנת";
 "Add a message you wrote" = "הוסף הודעה שכתבת";
 "Add an https address for your server first." = "תחילה הוסף כתובת https לשרת שלך.";
@@ -436,6 +437,9 @@
 "App language" = "שפת האפליקציה";
 "Language you speak" = "השפה שבה אתה מדבר";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "תפריטים ומסכים. אפשר לקבוע גם בהגדרות המערכת › כללי › שפה ואזור.";
+"Remove %@?" = "להסיר את %@?";
+"Remove %lld presets" = "הסר %lld תבניות";
+"Remove 1 preset" = "הסר תבנית אחת";
 "Restart now" = "הפעל מחדש עכשיו";
 "Takes switches to %@ when it restarts." = "‏Takes יעבור ל%@ לאחר הפעלה מחדש.";
 "Languages you write in" = "השפות שבהן אתה כותב";

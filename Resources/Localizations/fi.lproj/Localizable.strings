@@ -97,6 +97,7 @@
 "Accessibility" = "Käyttöapu";
 "Add %@" = "Lisää %@";
 "Add %lld presets" = "Lisää %lld esiasetusta";
+"Add %lld, remove %lld" = "Lisää %lld, poista %lld";
 "Add 1 checked preset" = "Lisää 1 rastitettu esiasetus";
 "Add a message you wrote" = "Lisää kirjoittamasi viesti";
 "Add an https address for your server first." = "Lisää ensin palvelimesi https-osoite.";
@@ -436,6 +437,9 @@
 "App language" = "Apin kieli";
 "Language you speak" = "Kieli, jota puhut";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Valikot ja näkymät. Voidaan asettaa myös kohdassa Järjestelmäasetukset › Yleiset › Kieli ja alue.";
+"Remove %@?" = "Poistetaanko %@?";
+"Remove %lld presets" = "Poista %lld esiasetusta";
+"Remove 1 preset" = "Poista 1 esiasetus";
 "Restart now" = "Käynnistä uudelleen";
 "Takes switches to %@ when it restarts." = "Takes vaihtuu kielelle %@, kun se käynnistyy uudelleen.";
 "Languages you write in" = "Kielet, joilla kirjoitat";

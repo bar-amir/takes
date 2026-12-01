@@ -97,6 +97,7 @@
 "Accessibility" = "Accessibilitat";
 "Add %@" = "Afegir %@";
 "Add %lld presets" = "Afegir %lld predefinits";
+"Add %lld, remove %lld" = "Afegir %lld, treure %lld";
 "Add 1 checked preset" = "Afegir 1 predefinit marcat";
 "Add a message you wrote" = "Afegeix un missatge que hagis escrit";
 "Add an https address for your server first." = "Primer afegeix una adreça https per al teu servidor.";
@@ -436,6 +437,9 @@
 "App language" = "Idioma de l'app";
 "Language you speak" = "Idioma en què parles";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menús i pantalles. També es configura a Configuració del Sistema › General › Idioma i regió.";
+"Remove %@?" = "Vols treure %@?";
+"Remove %lld presets" = "Treure %lld predefinits";
+"Remove 1 preset" = "Treure 1 predefinit";
 "Restart now" = "Reinicia ara";
 "Takes switches to %@ when it restarts." = "El Takes canviarà a %@ quan es reiniciï.";
 "Languages you write in" = "Idiomes en què escrius";

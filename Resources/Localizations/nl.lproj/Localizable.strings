@@ -97,6 +97,7 @@
 "Accessibility" = "Toegankelijkheid";
 "Add %@" = "Voeg %@ toe";
 "Add %lld presets" = "Voeg %lld voorinstellingen toe";
+"Add %lld, remove %lld" = "%lld toevoegen, %lld verwijderen";
 "Add 1 checked preset" = "Voeg 1 aangevinkte voorinstelling toe";
 "Add a message you wrote" = "Voeg een bericht toe dat je schreef";
 "Add an https address for your server first." = "Voeg eerst een https-adres voor je server toe.";
@@ -436,6 +437,9 @@
 "App language" = "Taal van de app";
 "Language you speak" = "Taal die je spreekt";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Menu's en schermen. Ook in te stellen via Systeeminstellingen › Algemeen › Taal en regio.";
+"Remove %@?" = "%@ verwijderen?";
+"Remove %lld presets" = "Verwijder %lld voorinstellingen";
+"Remove 1 preset" = "Verwijder 1 voorinstelling";
 "Restart now" = "Start nu opnieuw";
 "Takes switches to %@ when it restarts." = "Takes schakelt over naar %@ zodra het opnieuw start.";
 "Languages you write in" = "Talen waarin je schrijft";

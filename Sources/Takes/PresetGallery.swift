@@ -136,6 +136,24 @@ enum PresetGallery {
         return String(localized: "Add 1 checked preset")
     }
 
+    /// Removes the user's presets that came from these templates (or share a name with one), as when they're
+    /// unchecked in the gallery. One preset always stays, so nothing is removed if that would leave none.
+    @discardableResult
+    static func remove(_ templates: [Preset], from presets: inout [Preset]) -> [Preset] {
+        let removed = presets.filter { preset in templates.contains { isAdded($0, in: [preset]) } }
+        guard !removed.isEmpty, removed.count < presets.count else { return [] }
+        presets.removeAll { preset in removed.contains { $0.id == preset.id } }
+        return removed
+    }
+
+    /// The gallery button's title when presets are also unchecked, to be removed.
+    static func applyTitle(adding: [Preset], removing: [Preset], highlightedID: String) -> String {
+        if removing.isEmpty { return addTitle(adding, highlightedID: highlightedID) }
+        if !adding.isEmpty { return String(localized: "Add \(adding.count), remove \(removing.count)") }
+        if removing.count == 1 { return String(localized: "Remove 1 preset") }
+        return String(localized: "Remove \(removing.count) presets")
+    }
+
     /// A preset just made with "New" and not edited yet: the moment to suggest the gallery instead.
     static func isUntouchedNew(_ preset: Preset, blank: Preset) -> Bool {
         preset.name == blank.name && preset.instruction == blank.instruction && preset.dos.isEmpty

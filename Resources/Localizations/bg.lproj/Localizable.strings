@@ -97,6 +97,7 @@
 "Accessibility" = "Достъпност";
 "Add %@" = "Добави %@";
 "Add %lld presets" = "Добави %lld шаблона";
+"Add %lld, remove %lld" = "Добави %lld, премахни %lld";
 "Add 1 checked preset" = "Добави 1 отметнат шаблон";
 "Add a message you wrote" = "Добавете съобщение, което сте написали";
 "Add an https address for your server first." = "Първо добавете https адрес за сървъра си.";
@@ -436,6 +437,9 @@
 "App language" = "Език на приложението";
 "Language you speak" = "Език, на който говорите";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Менюта и екрани. Задава се и в Системни настройки › Общи › Език и регион.";
+"Remove %@?" = "Да се премахне ли %@?";
+"Remove %lld presets" = "Премахни %lld шаблона";
+"Remove 1 preset" = "Премахни 1 шаблон";
 "Restart now" = "Рестартирай сега";
 "Takes switches to %@ when it restarts." = "Takes ще премине на %@ след рестартиране.";
 "Languages you write in" = "Езици, на които пишете";

@@ -97,6 +97,7 @@
 "Accessibility" = "Prieinamumas";
 "Add %@" = "Pridėti %@";
 "Add %lld presets" = "Pridėti šablonų: %lld";
+"Add %lld, remove %lld" = "Pridėti: %lld, pašalinti: %lld";
 "Add 1 checked preset" = "Pridėti 1 pažymėtą šabloną";
 "Add a message you wrote" = "Pridėkite savo parašytą žinutę";
 "Add an https address for your server first." = "Pirmiausia pridėkite savo serverio https adresą.";
@@ -436,6 +437,9 @@
 "App language" = "Programos kalba";
 "Language you speak" = "Kalba, kuria kalbate";
 "Menus and screens. Also set in System Settings › General › Language & Region." = "Meniu ir ekranai. Taip pat nustatoma skiltyje Sistemos nustatymai › Bendra › Kalba ir regionas.";
+"Remove %@?" = "Pašalinti %@?";
+"Remove %lld presets" = "Pašalinti šablonų: %lld";
+"Remove 1 preset" = "Pašalinti 1 šabloną";
 "Restart now" = "Paleisti iš naujo";
 "Takes switches to %@ when it restarts." = "Paleidus iš naujo, Takes persijungs į: %@.";
 "Languages you write in" = "Kalbos, kuriomis rašote";
