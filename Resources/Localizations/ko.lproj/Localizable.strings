@@ -311,6 +311,7 @@
 "Done, next and blocked." = "완료, 다음 할 일, 막힌 일.";
 "Don’t mix them up" = "헷갈리지 마세요";
 "Drafts stop being checked, and everything the coach kept on this Mac is deleted." = "초안 확인이 중단되고 코치가 이 Mac에 보관한 모든 데이터가 삭제됩니다.";
+"Drag to change the order." = "드래그하여 순서를 바꿀 수 있습니다.";
 "Duplicate" = "복제";
 "Duplicate, import or export" = "복제, 가져오기 또는 내보내기";
 "Each English draft gets one extra check on your engine’s quick model: about 1,000 tokens, roughly 40% on top of a typical 3-take run. Lessons are put together on this Mac from a built-in guide, so they cost nothing." = "영어 초안마다 엔진의 빠른 모델로 추가 확인을 한 번 합니다. 약 1,000토큰으로, 일반적인 버전 3개 실행보다 약 40% 더 사용합니다. 레슨은 기본 가이드를 바탕으로 이 Mac에서 만들어지므로 비용이 들지 않습니다.";

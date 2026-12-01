@@ -8,7 +8,7 @@ struct PresetGalleryView: View {
     var onAdd: ([Preset]) -> Void = { _ in }
     var onClose: () -> Void = {}
 
-    @State var highlightedID = PresetGallery.all.first?.id ?? ""
+    @State var highlightedID = PresetGallery.firstToHighlight(PresetGallery.all, in: Store.shared.presets)
     @State var checked: Set<String> = []
     @FocusState private var listFocused: Bool
 
@@ -71,7 +71,11 @@ struct PresetGalleryView: View {
         .frame(width: 860, height: 580)
         .foregroundStyle(Theme.text)
         .background(Theme.surface)
-        .onAppear { listFocused = true }
+        .onAppear {
+            listFocused = true
+            // A sheet's window isn't key yet when it appears, so focus is asked for again once it is.
+            DispatchQueue.main.async { listFocused = true }
+        }
     }
 
     private var list: some View {
@@ -86,6 +90,7 @@ struct PresetGalleryView: View {
             .focusable()
             .focusEffectDisabled()
             .focused($listFocused)
+            .defaultFocus($listFocused, true)
             .onKeyPress(.upArrow) { move(-1, proxy); return .handled }
             .onKeyPress(.downArrow) { move(1, proxy); return .handled }
             .onKeyPress(.space) { toggle(highlightedID); return .handled }

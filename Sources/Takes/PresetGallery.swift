@@ -94,6 +94,12 @@ enum PresetGallery {
         presets.contains { $0.galleryID == template.id || $0.name.caseInsensitiveCompare(template.name) == .orderedSame }
     }
 
+    /// The row the gallery opens on: the first preset not added yet, so space and ↵ act on it straight away.
+    /// The first rows are the starters, which most people already have, and space does nothing on an added row.
+    static func firstToHighlight(_ templates: [Preset], in presets: [Preset]) -> String {
+        (templates.first { !isAdded($0, in: presets) } ?? templates.first)?.id ?? ""
+    }
+
     /// Appends copies of the templates not added yet, in gallery order. Returns the new copies.
     @discardableResult
     static func add(_ templates: [Preset], to presets: inout [Preset]) -> [Preset] {

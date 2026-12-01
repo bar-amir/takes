@@ -99,28 +99,29 @@ struct PresetsTab: View {
 
     private func row(_ preset: Preset, index: Int) -> some View {
         let selected = preset.id == state.selectedPresetID
-        return Button { state.selectedPresetID = preset.id } label: {
-            HStack(spacing: 8) {
-                PresetDot(hex: preset.colorHex)
-                Text(preset.name.isEmpty ? String(localized: "Untitled") : preset.name)
-                    .font(.system(size: 13, weight: selected ? .semibold : .regular))
-                    .foregroundStyle(selected ? Theme.onAccent : Theme.text)
-                    .lineLimit(1)
-                Spacer(minLength: 4)
-                if index < 9 {
-                    Text(verbatim: "\u{200E}⌘\(index + 1)").font(.system(size: 11))
-                        .foregroundStyle(selected ? Theme.onAccent.opacity(0.7) : Theme.tertiaryText)
-                }
+        // Not a Button: on macOS a button keeps the mouse, so the row couldn't be dragged to reorder.
+        return HStack(spacing: 8) {
+            PresetDot(hex: preset.colorHex)
+            Text(preset.name.isEmpty ? String(localized: "Untitled") : preset.name)
+                .font(.system(size: 13, weight: selected ? .semibold : .regular))
+                .foregroundStyle(selected ? Theme.onAccent : Theme.text)
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            if index < 9 {
+                Text(verbatim: "\u{200E}⌘\(index + 1)").font(.system(size: 11))
+                    .foregroundStyle(selected ? Theme.onAccent.opacity(0.7) : Theme.tertiaryText)
             }
-            .padding(.horizontal, 10)
-            .frame(height: 30)
-            .background(RoundedRectangle(cornerRadius: 7).fill(selected ? Theme.accent : .clear))
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        // A long name is cut to one line; the whole name shows on hover.
-        .help(preset.name)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .padding(.horizontal, 10)
+        .frame(height: 30)
+        .background(RoundedRectangle(cornerRadius: 7).fill(selected ? Theme.accent : .clear))
+        .contentShape(Rectangle())
+        .onTapGesture { state.selectedPresetID = preset.id }
+        // A long name is cut to one line; the whole name shows on hover, with how to reorder.
+        .help(Text(verbatim: "\(preset.name)\n") + Text("Drag to change the order."))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction { state.selectedPresetID = preset.id }
         // Drag a row to reorder; the others make room as it passes over them.
         .onDrag {
             dragging = preset.id
