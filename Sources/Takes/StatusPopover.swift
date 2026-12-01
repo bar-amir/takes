@@ -3,7 +3,8 @@ import QuartzCore
 import SwiftUI
 
 /// The popover under the menu-bar icon that says where Takes lives: once onboarding is done, and whenever Takes is
-/// opened again from Finder, Spotlight or Launchpad. It closes on any click outside it.
+/// opened again from Finder, Spotlight or Launchpad. The welcome stays until it's answered; the other closes on any
+/// click outside it.
 @MainActor
 final class StatusPopoverController: NSObject, NSPopoverDelegate {
     static let shared = StatusPopoverController()
@@ -27,7 +28,9 @@ final class StatusPopoverController: NSObject, NSPopoverDelegate {
     func show(_ kind: Kind, from button: NSStatusBarButton) {
         popover?.performClose(nil)
         let popover = NSPopover()
-        popover.behavior = .transient
+        // The welcome after onboarding stays until it's answered: onboarding's window closing (and its Dock icon
+        // going) makes Takes inactive, which closed a transient popover before it could be read.
+        popover.behavior = kind == .welcome ? .applicationDefined : .transient
         popover.animates = true
         popover.delegate = self
         let close = { [weak popover] in popover?.performClose(nil) }
