@@ -142,6 +142,16 @@ final class MarkdownTests: XCTestCase {
         XCTAssertEqual(Markdown.write(RichText.lines(html: docs)), "1. **One** first\n2. Two")
     }
 
+    func testNotionInlineCodeStaysInItsLine() {
+        // Notion's copy wraps inline code in a <div> styled inline.
+        let notion = #"<meta charset='utf-8'>Run <div class="notion-inline-code-container" style="display:inline">"#
+            + #"<span style="font-family:&quot;SFMono-Regular&quot;, Menlo, monospace">make</span></div> first, "#
+            + #"<span style="font-weight:600">then</span> ship.<!-- notionvc: x -->"#
+        XCTAssertEqual(Markdown.write(RichText.lines(html: notion)), "Run `make` first, **then** ship.")
+        let nested = #"<div>a <div style="display: inline-block">b</div> c</div><div>d</div>"#
+        XCTAssertEqual(Markdown.write(RichText.lines(html: nested)), "a b c\nd", "an inline box closes without ending its block")
+    }
+
     func testHTMLQuotesAndPreformattedCode() {
         let html = "<blockquote>said so</blockquote><pre>let x = 1\n  return x</pre><div>done</div>"
         XCTAssertEqual(Markdown.write(RichText.lines(html: html)), "> said so\n```\nlet x = 1\n  return x\n```\ndone")
