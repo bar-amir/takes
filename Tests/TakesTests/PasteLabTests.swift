@@ -72,7 +72,7 @@ final class PasteLabTests: XCTestCase {
         try FileManager.default.createDirectory(at: logURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         log("\n## Session \(Date())\n")
         var last = pasteboard.changeCount
-        let end = Date().addingTimeInterval(3 * 60 * 60)
+        let end = Date().addingTimeInterval(12 * 60 * 60)
         while Date() < end {
             Thread.sleep(forTimeInterval: 0.1)
             if let at = restoreAt, Date() >= at {
