@@ -66,7 +66,8 @@ enum Paster {
         let saved = snapshot(pasteboard)
         // A take written from a formatted draft is Markdown (`FocusSnapshot.formatted`): its plain text has no
         // markers, and the app's own format carries its styles and lines, even before anything is copied.
-        let plain = target?.writesMarkdown == true ? Markdown.plain(text) : text
+        // A box that takes Markdown as text (GitHub) gets the take as written.
+        let plain = target?.writesMarkdown == true && target?.pastesMarkdownText != true ? Markdown.plain(text) : text
         let own = target?.writesMarkdown == true ? KeptFormatting.formatted(text, copied: nil, target: target) : nil
 
         /// Puts the take on the clipboard, with `formatted` next to it: the same take in the app's own format.
