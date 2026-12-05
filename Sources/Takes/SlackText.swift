@@ -81,8 +81,8 @@ enum SlackText {
     // MARK: Whole messages, with their lines
 
     /// A copied message as lines, with each line's list, quote or code block and each phrase's style, for the
-    /// model to read as Markdown. A mention is its name, as the box shows it. Nil when the message holds something
-    /// that isn't text (an emoji or a file), which the lines couldn't write the way the box shows it.
+    /// model to read as Markdown. A mention is its name, as the box shows it, and an emoji its code (":tada:"), as
+    /// Slack writes it in the plain text. Nil when the message holds anything else that isn't text (a file).
     static func lines(in delta: String) -> [Markdown.Line]? {
         guard let object = try? JSONSerialization.jsonObject(with: Data(delta.utf8)) as? [String: Any],
             let ops = object["ops"] as? [[String: Any]]
@@ -90,7 +90,8 @@ enum SlackText {
         var lines: [Markdown.Line] = []
         var current = Markdown.Line()
         for op in ops {
-            guard let insert = op["insert"] as? String else { return nil }
+            let emoji = ((op["insert"] as? [String: Any])?["slackemoji"] as? [String: Any])?["text"] as? String
+            guard let insert = op["insert"] as? String ?? emoji else { return nil }
             let attributes = (op["attributes"] as? [String: Any] ?? [:]).filter { !($0.value is NSNull) }
             for (index, part) in insert.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
                 if index > 0 {

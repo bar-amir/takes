@@ -111,8 +111,12 @@ final class MarkdownTests: XCTestCase {
         XCTAssertEqual(Markdown.write(lines), "check these\n- **PHLab06** is late\n- @Moshe Levi see `x-1`")
     }
 
-    func testASlackMessageWithAnEmojiIsReadPlain() {
-        XCTAssertNil(SlackText.lines(in: slackCopy([["insert": "hi "], ["insert": ["slackemoji": ["name": "wave"]]]])))
+    func testASlackEmojiReadsAsItsCode() throws {
+        // As Slack copies a draft with a bold word and an emoji.
+        let delta = slackCopy([["insert": "Ship it "], ["insert": "today", "attributes": ["bold": true]], ["insert": " "],
+                               ["insert": ["slackemoji": ["text": ":tada:"]]]])
+        XCTAssertEqual(Markdown.write(try XCTUnwrap(SlackText.lines(in: delta))), "Ship it **today** :tada:")
+        XCTAssertNil(SlackText.lines(in: slackCopy([["insert": "hi "], ["insert": ["slackfile": ["id": "F1"]]]])), "a file isn't text")
     }
 
     func testATakeInMarkdownGoesToSlackWithItsListsStylesAndMentions() throws {
@@ -212,6 +216,16 @@ final class MarkdownTests: XCTestCase {
         XCTAssertFalse(RichText.takesMarkdown(bundleID: "com.tinyspeck.slackmacgap", site: "app.notion.com"), "not a browser")
         XCTAssertFalse(RichText.takesMarkdown(bundleID: "com.apple.mail", site: nil))
         XCTAssertFalse(RichText.takesMarkdown(bundleID: nil, site: "notion.so"))
+    }
+
+    /// GitHub's boxes hold Markdown as typed text, so a take there is pasted as its Markdown, not as HTML.
+    func testGitHubTakesArePastedAsMarkdownText() {
+        XCTAssertTrue(RichText.pastesMarkdownText(bundleID: "com.github.GitHubClient", site: nil))
+        XCTAssertTrue(RichText.pastesMarkdownText(bundleID: "com.google.Chrome", site: "github.com"))
+        XCTAssertTrue(RichText.pastesMarkdownText(bundleID: "com.apple.Safari", site: "gist.github.com"))
+        XCTAssertFalse(RichText.pastesMarkdownText(bundleID: "com.google.Chrome", site: "notgithub.com"))
+        XCTAssertFalse(RichText.pastesMarkdownText(bundleID: "com.tinyspeck.slackmacgap", site: "github.com"), "not a browser")
+        XCTAssertTrue(RichText.takesMarkdown(bundleID: "com.github.GitHubClient", site: nil))
     }
 
     func testThePromptLetsAPlainNotionDraftUseMarkdown() {
