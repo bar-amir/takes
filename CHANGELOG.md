@@ -2,6 +2,15 @@
 
 All notable changes to Takes. Versions follow [semantic versioning](https://semver.org).
 
+## 0.12.0 · 2026-12-06
+
+- **Formatting kept in more places.** In Notion, inline code stays in its line. In Slack, a draft with an emoji keeps its formatting (the emoji reaches the model as its code, like :tada:). In GitHub Desktop and on github.com, takes paste as Markdown, so links and styles survive in commit messages, issues and comments.
+- **Presets, easier to manage.** In Settings › Presets, + adds a new preset or opens the gallery, where a ready-made preset can be added more than once. Arrow buttons reorder presets, replacing dragging. Deleting a preset no longer crashes Takes.
+- **New installs start with five presets** that fit the apps on the Mac. The rest are in + › Browse presets.
+- Settings always shows which tab is open.
+- **Clearer setup for people new to Claude Code.** Connect a model lists what's already on the Mac first, explains what Claude Code is, and installs it with one button and no red flash. Try it starts with the cursor in the practice box and types the sample draft for you. The last step shows the apps on this Mac that Takes works in.
+- During setup, Takes has a Dock icon, closes System Settings once Accessibility is allowed, and keeps Settings closed until setup is done.
+
 ## 0.11.0 · 2026-11-30
 
 - **Formatting survives the round trip.** Takes keep your draft's bullets, numbered lists, code, bold, italic and links, and paste them back formatted in Slack, Mail, Outlook, Teams, Notes, Word, Pages, Linear and browsers (Gmail, Google Docs and more). In Slack, @mentions stay mentions, even when the take shortens the name.
