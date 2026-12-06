@@ -9,18 +9,22 @@ enum PresetGallery {
             + translations(for: Store.shared.settings.writingLanguages)
     }
 
-    /// Installed on a fresh setup. Existing users keep their own presets. People who write in more than one
-    /// language also start with "Translate to …" for each of them.
+    /// Installed on a fresh setup. Existing users keep their own presets.
     static var starters: [Preset] { starters(languages: Store.shared.settings.writingLanguages) }
 
-    /// The starters are tied to the common apps on this Mac (`installed`), and "Prompt for AI", "Casual message" and
-    /// "Notion page" are added only when one of the apps they're for is installed.
+    /// How many presets a fresh install starts with. The rest of the gallery is a click away in + › Browse presets.
+    static let starterCount = 5
+
+    /// Three for everyone, then two picked from what fits this Mac, in this order: "Translate to …" the second
+    /// language for people who write in more than one, "Prompt for AI", "Casual message" and "Notion page" when one
+    /// of their apps is installed (`installed`), and "Shorter" and "Friendlier" to fill what's left.
     static func starters(languages: [String], installed: (String) -> Bool = InstalledApps.contains) -> [Preset] {
         let forApps = [promptForAI, casual, notion].map { fitted($0, installed: installed) }
             .filter { $0.apps.contains { !$0.isSite && !alwaysInstalled.contains($0.bundleID) } }
+        let translate = languages.count > 1 ? [translate(to: languages[1])] : []
         // A rewriting preset comes first: it's the default when no preset is picked for the app.
-        return [fitted(slack, installed: installed), .proofread, fitted(email, installed: installed)] + forApps
-            + [shorter, friendlier, direct, decline] + (languages.count > 1 ? translations(for: languages) : [])
+        let core = [fitted(slack, installed: installed), .proofread, fitted(email, installed: installed)]
+        return core + (translate + forApps + [shorter, friendlier]).prefix(starterCount - core.count)
     }
 
     /// A template with the apps on this Mac it's picked in. Slack and Mail stay on their presets as before; Teams and
@@ -94,16 +98,21 @@ enum PresetGallery {
         presets.contains { $0.galleryID == template.id || $0.name.caseInsensitiveCompare(template.name) == .orderedSame }
     }
 
-    /// Appends copies of the templates not added yet, in gallery order. Returns the new copies.
+    /// Adds a copy of a ready-made preset from the gallery. The same one can be added again:
+    /// a second copy gets a name of its own ("Slack 2") and isn't picked automatically in any app, so it doesn't
+    /// take the first one's place.
     @discardableResult
-    static func add(_ templates: [Preset], to presets: inout [Preset]) -> [Preset] {
-        var added: [Preset] = []
-        for template in templates where !isAdded(template, in: presets) {
-            let copy = copy(of: template)
-            presets.append(copy)
-            added.append(copy)
+    static func addCopy(of template: Preset, to presets: inout [Preset]) -> Preset {
+        var copy = copy(of: template)
+        if isAdded(template, in: presets) {
+            copy.apps = []
+            let names = Set(presets.map { $0.name.lowercased() })
+            var number = 2
+            while names.contains("\(template.name) \(number)".lowercased()) { number += 1 }
+            copy.name = "\(template.name) \(number)"
         }
-        return added
+        presets.append(copy)
+        return copy
     }
 
     /// The presets a Store starts with when there's no presets file. Someone who used an older version
@@ -111,23 +120,6 @@ enum PresetGallery {
     /// Runs inside `Store.init`, before settings load, so it reads the Mac's languages rather than `Store.shared`.
     static func initialPresets(existingUser: Bool, languages: [String] = Languages.fromSystem()) -> [Preset] {
         existingUser ? Store.defaultPresets : starters(languages: languages).map(copy(of:))
-    }
-
-    /// What the gallery's button adds: the checked presets not added yet, or else the highlighted one.
-    static func toAdd(_ templates: [Preset], checked: Set<String>, highlightedID: String, isAdded: (Preset) -> Bool) -> [Preset] {
-        let picked = templates.filter { checked.contains($0.id) && !isAdded($0) }
-        if !picked.isEmpty { return picked }
-        if let highlighted = templates.first(where: { $0.id == highlightedID }), !isAdded(highlighted) { return [highlighted] }
-        return []
-    }
-
-    /// The gallery button's title. It names a preset only when that's the highlighted one, whose preview is on
-    /// screen; checked presets elsewhere in the list are counted, so the button never names one you can't see.
-    static func addTitle(_ items: [Preset], highlightedID: String) -> String {
-        if items.count > 1 { return String(localized: "Add \(items.count) presets") }
-        guard let one = items.first else { return String(localized: "Added") }
-        if one.id == highlightedID { return String(localized: "Add “\(one.name)”") }
-        return String(localized: "Add 1 checked preset")
     }
 
     /// A preset just made with "New" and not edited yet: the moment to suggest the gallery instead.

@@ -98,6 +98,9 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
         isOpen = true
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+        // Here, once `self.window` is set and the toolbar is on screen. Done only from the tab subscription, the first
+        // open of each launch left no tab selected: it ran inside `makeWindow`, before `self.window` existed.
+        tabChanged(to: state.tab)
     }
 
     func windowWillClose(_ notification: Notification) {
@@ -129,7 +132,6 @@ final class SettingsWindowController: NSObject, NSWindowDelegate, NSToolbarDeleg
         window.contentView = hosting
 
         tabSubscription = state.$tab.removeDuplicates().sink { [weak self] tab in self?.tabChanged(to: tab) }
-        tabChanged(to: state.tab)
         return window
     }
 
