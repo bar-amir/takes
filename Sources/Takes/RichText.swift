@@ -32,9 +32,21 @@ enum RichText {
 
     static func takesMarkdown(bundleID: String?, site: String?) -> Bool {
         guard let bundleID else { return false }
-        if markdownApps.contains(bundleID) { return true }
+        if markdownApps.contains(bundleID) || pastesMarkdownText(bundleID: bundleID, site: site) { return true }
         guard bundleIDs.contains(bundleID), let site = site?.lowercased() else { return false }
         return markdownSites.contains { site == $0 || site.hasSuffix("." + $0) }
+    }
+
+    /// Apps and sites whose text boxes hold Markdown as typed text and show it formatted once posted (GitHub), so a
+    /// take there is pasted as its Markdown, markers and all, never as HTML: plain text would lose its links.
+    static let markdownTextApps: Set<String> = ["com.github.GitHubClient"]
+    static let markdownTextSites = ["github.com"]
+
+    static func pastesMarkdownText(bundleID: String?, site: String?) -> Bool {
+        guard let bundleID else { return false }
+        if markdownTextApps.contains(bundleID) { return true }
+        guard bundleIDs.contains(bundleID), let site = site?.lowercased() else { return false }
+        return markdownTextSites.contains { site == $0 || site.hasSuffix("." + $0) }
     }
 
     /// What a stretch of text is besides its characters. A link's address is kept as the app wrote it.
@@ -141,7 +153,7 @@ enum RichText {
     /// `<b>` that isn't bold). Never loaded as a web page, so nothing in it (an image, a stylesheet) is fetched.
     static func segments(html: String) -> [(text: String, style: Style)] {
         var pieces: [(text: String, style: Style)] = []
-        var stack: [(name: String, apply: (inout Style) -> Void)] = []
+        var stack: [(name: String, apply: (inout Style) -> Void, inline: Bool)] = []
         // Inside <head>, <style> or <script>: not text.
         var hidden = 0
         var current: Style {
@@ -168,11 +180,11 @@ enum RichText {
                     if tag.closes { hidden = max(0, hidden - 1) } else if !tag.selfCloses { hidden += 1 }
                     continue
                 }
-                if Tag.blocks.contains(tag.name) { lineBreak() }
+                if tag.breaksLine(in: stack) { lineBreak() }
                 if tag.closes {
                     if let index = stack.lastIndex(where: { $0.name == tag.name }) { stack.removeSubrange(index...) }
                 } else if !tag.selfCloses && !Tag.void.contains(tag.name) {
-                    stack.append((tag.name, tag.apply))
+                    stack.append((tag.name, tag.apply, tag.isInline))
                 }
                 continue
             }
@@ -200,7 +212,7 @@ enum RichText {
     static func lines(html: String) -> [Markdown.Line] {
         var lines: [Markdown.Line] = []
         var current = Markdown.Line()
-        var stack: [(name: String, apply: (inout Style) -> Void)] = []
+        var stack: [(name: String, apply: (inout Style) -> Void, inline: Bool)] = []
         var lists: [String] = []
         var quotes = 0
         var preformatted = 0
@@ -275,12 +287,12 @@ enum RichText {
                     preformatted = max(0, preformatted + (closes ? -1 : 1))
                     current.block = plainBlock
                 default:
-                    if Tag.blocks.contains(tag.name) { endLine() }
+                    if tag.breaksLine(in: stack) { endLine() }
                 }
                 if tag.closes {
                     if let index = stack.lastIndex(where: { $0.name == tag.name }) { stack.removeSubrange(index...) }
                 } else if !tag.selfCloses && !Tag.void.contains(tag.name) {
-                    stack.append((tag.name, tag.apply))
+                    stack.append((tag.name, tag.apply, tag.isInline))
                 }
                 continue
             }
@@ -406,6 +418,19 @@ enum RichText {
                 }
                 found[name.lowercased()] = decode(Substring(value))
             }
+        }
+
+        /// A block tag its `style` shows inline, as Notion wraps inline code in a `<div style="display:inline">`.
+        var isInline: Bool {
+            guard let style = attributes["style"]?.lowercased().filter({ !$0.isWhitespace }) else { return false }
+            return style.split(separator: ";").contains { $0.hasPrefix("display:inline") }
+        }
+
+        /// Whether the tag starts or ends a line. A closing tag does when the tag it closes did.
+        func breaksLine(in stack: [(name: String, apply: (inout Style) -> Void, inline: Bool)]) -> Bool {
+            guard Tag.blocks.contains(name) else { return false }
+            if closes { return !(stack.last { $0.name == name }?.inline ?? false) }
+            return !isInline
         }
 
         /// What the tag does to the look of the text in it. Inline `style` wins over what the tag means by itself.
@@ -627,7 +652,10 @@ enum KeptFormatting {
         case html(String)
     }
 
-    static func applies(to target: FocusSnapshot?) -> Bool { SlackText.applies(to: target) || RichText.applies(to: target) }
+    static func applies(to target: FocusSnapshot?) -> Bool {
+        guard target?.pastesMarkdownText != true else { return false }
+        return SlackText.applies(to: target) || RichText.applies(to: target)
+    }
 
     /// The clipboard types the app's own copy carries its formatting in, to wait for once the copy lands.
     static func copiedTypes(for target: FocusSnapshot?) -> [NSPasteboard.PasteboardType] {
@@ -640,6 +668,7 @@ enum KeptFormatting {
     /// copied). A take written in Markdown (`FocusSnapshot.formatted`) also brings its own styles and lines. Slack
     /// gets only its own format. Nil when the take has nothing to mark.
     static func formatted(_ take: String, copied pasteboard: NSPasteboard?, target: FocusSnapshot?) -> Formatted? {
+        if target?.pastesMarkdownText == true { return nil }
         if target?.writesMarkdown == true {
             let lines = Markdown.parse(take)
             let slackCopy = pasteboard?.data(forType: ChromiumCustomData.type).flatMap { ChromiumCustomData.decode($0)[SlackText.format] }
