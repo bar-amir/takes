@@ -3551,3 +3551,7 @@
 
 /* Toast.swift:291 */
 "⌘Z" = "⌘Z";
+"Your Takes shortcut is taken" = "Your Takes shortcut is taken";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "is now also used by %@, so it doesn't open Takes. Pick a new one:";
+"%@ doesn't open Takes" = "%@ doesn't open Takes";
+"Open Settings…" = "Open Settings…";

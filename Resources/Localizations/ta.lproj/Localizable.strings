@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "உரைப் பெட்டி இல்லை. வடிவங்கள் நகலெடுக்கப்படும்";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "எழுத்துப்பிழை, இலக்கணம், நிறுத்தக்குறிகள், பேரெழுத்துகள் சரிபார்க்கப்பட்டன; உங்கள் சுருக்கங்கள் வைக்கப்பட்டன. அப்படியே நகலெடுக்கவும், அல்லது திரும்பிச் சென்று தொடர்ந்து எழுதவும்.";
 "To the clipboard" = "கிளிப்போர்டுக்கு";
+"Your Takes shortcut is taken" = "Takes குறுக்குவழி வேறொன்றால் பயன்படுத்தப்படுகிறது";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "இப்போது %@ உம் பயன்படுத்துகிறது, அதனால் இது Takes-ஐத் திறக்காது. புதியதைத் தேர்ந்தெடுக்கவும்:";
+"%@ doesn't open Takes" = "%@ Takes-ஐத் திறக்காது";
+"Open Settings…" = "அமைப்புகளைத் திற…";

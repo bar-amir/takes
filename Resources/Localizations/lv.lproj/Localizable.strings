@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Nav teksta lauka. Varianti tiek nokopēti";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Pārbaudīta pareizrakstība, gramatika, pieturzīmes un lielie burti, jūsu saīsinājumi saglabāti. Nokopējiet, kā ir, vai atgriezieties un turpiniet rakstīt.";
 "To the clipboard" = "Uz starpliktuvi";
+"Your Takes shortcut is taken" = "Takes saīsne ir aizņemta";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "tagad izmanto arī %@, tāpēc tā neatver Takes. Izvēlieties jaunu:";
+"%@ doesn't open Takes" = "%@ neatver Takes";
+"Open Settings…" = "Atvērt iestatījumus…";

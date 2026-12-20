@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "టెక్స్ట్ బాక్స్ లేదు. రూపాలు కాపీ అవుతాయి";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "స్పెల్లింగ్, వ్యాకరణం, విరామ చిహ్నాలు, పెద్ద అక్షరాలు తనిఖీ చేశాం; మీ సంక్షిప్త రూపాలు అలాగే ఉంచాం. ఉన్నది ఉన్నట్టు కాపీ చేయండి, లేదా వెనక్కి వెళ్లి రాయడం కొనసాగించండి.";
 "To the clipboard" = "క్లిప్‌బోర్డ్‌కు";
+"Your Takes shortcut is taken" = "Takes షార్ట్‌కట్ వేరే దానికి వాడుకలో ఉంది";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "ఇప్పుడు %@ కూడా వాడుతోంది, కాబట్టి ఇది Takes ను తెరవదు. కొత్తది ఎంచుకోండి:";
+"%@ doesn't open Takes" = "%@ Takes ను తెరవదు";
+"Open Settings…" = "సెట్టింగ్‌లు తెరవండి…";

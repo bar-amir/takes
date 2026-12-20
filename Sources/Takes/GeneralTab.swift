@@ -21,15 +21,16 @@ struct GeneralTab: View {
     var body: some View {
         SettingsPage {
             FormSection(String(localized: "Opening Takes")) {
-                FormRow(String(localized: "Hotkey"), detail: hotKeyOwner.map { String(localized: "Also used by \($0). Pick another, or turn that one off.") }) {
+                FormRow(String(localized: "Hotkey")) {
                     HotKeyRecorder(combo: Binding(get: { store.settings.summonHotKey },
                                                   set: { if let combo = $0 { store.settings.summonHotKey = combo } }),
                                    allowClear: false, height: 28)
                 }
-                if hotKeyOwner != nil, !suggestions.isEmpty {
-                    HotKeySuggestionChips(suggestions: suggestions) { store.settings.summonHotKey = $0 }
-                        .formRowPadding()
-                        .onChange(of: monitor.takenHotKeys) { _, _ in refreshSuggestions() }
+                if let hotKeyOwner {
+                    HotKeyTakenCallout(combo: store.settings.summonHotKey, owner: hotKeyOwner, suggestions: suggestions) {
+                        store.settings.summonHotKey = $0
+                    }
+                    .formRowPadding()
                 }
                 FormDivider()
                 FormRow(String(localized: "Open the panel"),
@@ -68,6 +69,7 @@ struct GeneralTab: View {
             }
         }
         .onAppear { refreshSuggestions(); launchAtLogin = LaunchAtLogin.isEnabled }
+        .onChange(of: monitor.takenHotKeys) { _, _ in refreshSuggestions() }
         .onChange(of: store.settings.summonHotKey) { _, _ in refreshSuggestions() }
     }
 
@@ -84,6 +86,41 @@ struct GeneralTab: View {
             launchAtLoginError = LaunchAtLogin.explain(error)
         }
         launchAtLogin = LaunchAtLogin.isEnabled
+    }
+}
+
+/// Under the hotkey row while someone else has it: whose it is, that it doesn't open Takes, and free ones to pick.
+struct HotKeyTakenCallout: View {
+    let combo: KeyCombo
+    let owner: String
+    let suggestions: [KeyCombo]
+    let pick: (KeyCombo) -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.avoidText)
+                .padding(.top, 1)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(combo.inline) doesn't open Takes")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Theme.avoidText)
+                    Text(String(localized: "Also used by \(owner). Pick another, or turn that one off."))
+                        .font(.system(size: 12.5))
+                        .foregroundStyle(Theme.controlText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                HotKeySuggestionChips(suggestions: suggestions, pick: pick)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.avoidFill))
+        .accessibilityElement(children: .contain)
     }
 }
 

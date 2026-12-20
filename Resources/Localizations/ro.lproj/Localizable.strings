@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Nicio casetă de text. Variantele sunt copiate";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Am verificat ortografia, gramatica, punctuația și majusculele și am păstrat prescurtările dvs. Copiați-o așa cum e sau reveniți și continuați să scrieți.";
 "To the clipboard" = "În clipboard";
+"Your Takes shortcut is taken" = "Scurtătura Takes este ocupată";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "este folosită acum și de %@, așa că nu deschide Takes. Alege una nouă:";
+"%@ doesn't open Takes" = "%@ nu deschide Takes";
+"Open Settings…" = "Deschide configurările…";

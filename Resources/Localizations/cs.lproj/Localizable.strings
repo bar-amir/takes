@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Žádné textové pole. Verze se zkopírují";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Zkontrolován pravopis, gramatika, interpunkce a velká písmena, vaše zkratky zůstaly. Zkopírujte text, jak je, nebo se vraťte a pište dál.";
 "To the clipboard" = "Do schránky";
+"Your Takes shortcut is taken" = "Zkratku Takes používá něco jiného";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "teď používá i %@, takže neotevírá Takes. Vyberte novou:";
+"%@ doesn't open Takes" = "%@ neotevírá Takes";
+"Open Settings…" = "Otevřít nastavení…";

@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "テキスト欄がありません。案はコピーされます";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "スペル、文法、句読点、大文字を確認し、略語はそのまま残しました。このままコピーするか、戻って書き続けてください。";
 "To the clipboard" = "クリップボードへ";
+"Your Takes shortcut is taken" = "Takesのショートカットが使われています";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "は%@でも使われるようになったため、Takesが開きません。新しいものを選んでください：";
+"%@ doesn't open Takes" = "%@ではTakesが開きません";
+"Open Settings…" = "設定を開く…";

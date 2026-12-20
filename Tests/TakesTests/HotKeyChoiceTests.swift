@@ -115,4 +115,34 @@ final class HotKeyChoiceTests: XCTestCase {
         let held = HotKeyChoice.preferred
         XCTAssertTrue(HotKeyChoice.needsRegistering([held], taken: [held], systemOwner: { _ in nil }, isFree: { _ in true }))
     }
+
+    // MARK: Pointing at the icon about a taken hotkey
+
+    func testTheAlertShowsOnceForEachNewClash() {
+        var alert = HotKeyClashAlert()
+        let summon = HotKeyChoice.preferred
+        XCTAssertFalse(alert.shouldShow(summon: summon, taken: [], setupDone: true))
+        XCTAssertTrue(alert.shouldShow(summon: summon, taken: [summon], setupDone: true))
+        XCTAssertFalse(alert.shouldShow(summon: summon, taken: [summon], setupDone: true), "Not on every look while it stays taken")
+        // Freed, then taken again: that's a new clash.
+        XCTAssertFalse(alert.shouldShow(summon: summon, taken: [], setupDone: true))
+        XCTAssertTrue(alert.shouldShow(summon: summon, taken: [summon], setupDone: true))
+    }
+
+    func testTheAlertWaitsForOnboardingAndIgnoresOtherHotkeys() {
+        var alert = HotKeyClashAlert()
+        let summon = HotKeyChoice.preferred
+        let presetKey = HotKeyChoice.presetCandidates[0]
+        XCTAssertFalse(alert.shouldShow(summon: summon, taken: [summon], setupDone: false), "Onboarding shows its own note")
+        XCTAssertTrue(alert.shouldShow(summon: summon, taken: [summon], setupDone: true))
+        var other = HotKeyClashAlert()
+        XCTAssertFalse(other.shouldShow(summon: summon, taken: [presetKey], setupDone: true), "Only the hotkey that opens Takes")
+    }
+
+    func testANewHotkeyThatIsAlsoTakenShowsAgain() {
+        var alert = HotKeyClashAlert()
+        let first = HotKeyChoice.preferred, second = HotKeyChoice.candidates[1]
+        XCTAssertTrue(alert.shouldShow(summon: first, taken: [first], setupDone: true))
+        XCTAssertTrue(alert.shouldShow(summon: second, taken: [second], setupDone: true))
+    }
 }

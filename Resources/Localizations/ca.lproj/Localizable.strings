@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "No hi ha cap quadre de text. Les versions es copien";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "S'han revisat l'ortografia, la gramàtica, la puntuació i les majúscules, i s'han mantingut les teves abreviatures. Copia-ho tal com està o torna enrere i continua escrivint.";
 "To the clipboard" = "Al porta-retalls";
+"Your Takes shortcut is taken" = "La drecera de Takes està ocupada";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "ara també la fa servir %@, així que no obre Takes. Tria'n una de nova:";
+"%@ doesn't open Takes" = "%@ no obre Takes";
+"Open Settings…" = "Obre la configuració…";

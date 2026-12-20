@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Tiada kotak teks. Versi akan disalin";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Ejaan, tatabahasa, tanda baca dan huruf besar telah disemak, dan singkatan anda dikekalkan. Salin seperti sedia ada, atau kembali dan teruskan menulis.";
 "To the clipboard" = "Ke papan keratan";
+"Your Takes shortcut is taken" = "Pintasan Takes sudah digunakan";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "kini juga digunakan oleh %@, jadi ia tidak membuka Takes. Pilih yang baharu:";
+"%@ doesn't open Takes" = "%@ tidak membuka Takes";
+"Open Settings…" = "Buka Seting…";

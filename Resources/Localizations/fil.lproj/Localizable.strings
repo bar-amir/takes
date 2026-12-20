@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Walang text box. Kinokopya ang mga bersyon";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Sinuri ang spelling, grammar, bantas at malalaking titik, at pinanatili ang shorthand mo. Kopyahin ito nang ganito, o bumalik at magpatuloy sa pagsulat.";
 "To the clipboard" = "Sa clipboard";
+"Your Takes shortcut is taken" = "May gumagamit na ng shortcut ng Takes";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "ay ginagamit na rin ng %@, kaya hindi nito binubuksan ang Takes. Pumili ng bago:";
+"%@ doesn't open Takes" = "Hindi binubuksan ng %@ ang Takes";
+"Open Settings…" = "Buksan ang Settings…";

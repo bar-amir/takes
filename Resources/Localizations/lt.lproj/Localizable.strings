@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Nėra teksto laukelio. Variantai nukopijuojami";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Patikrinta rašyba, gramatika, skyryba ir didžiosios raidės, jūsų santrumpos paliktos. Nukopijuokite kaip yra arba grįžkite ir rašykite toliau.";
 "To the clipboard" = "Į iškarpinę";
+"Your Takes shortcut is taken" = "Takes spartusis klavišas užimtas";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "dabar naudoja ir %@, todėl jis neatidaro Takes. Pasirinkite naują:";
+"%@ doesn't open Takes" = "%@ neatidaro Takes";
+"Open Settings…" = "Atidaryti nustatymus…";

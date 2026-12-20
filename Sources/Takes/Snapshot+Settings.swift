@@ -42,6 +42,10 @@ extension Snapshot {
                 renderSettingsTab(.presets, dark: dark, to: url.appendingPathComponent("5-settings-presets-hotkey-\(suffix).png"))
                 store.presets[0].hotKey = hotKey
             }
+            // A macOS shortcut on the hotkey that opens Takes: the warning under the hotkey row.
+            SetupMonitor.shared.takenHotKeys = [store.settings.summonHotKey]
+            renderSettingsTab(.general, dark: dark, to: url.appendingPathComponent("5-settings-general-hotkey-taken-\(suffix).png"))
+            SetupMonitor.shared.takenHotKeys = []
             // A presets file that couldn't be read was set aside: the banner at the top of Presets.
             store.noteSetAside(SetAsideFile(name: "presets.json", copy: "presets.unreadable-20261110-101530.json", skipped: nil))
             renderSettingsTab(.presets, dark: dark, to: url.appendingPathComponent("5-settings-presets-set-aside-\(suffix).png"))

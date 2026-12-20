@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Geen tekstvak. Versies worden gekopieerd";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Spelling, grammatica, interpunctie en hoofdletters gecontroleerd, en je afkortingen behouden. Kopieer het zoals het is, of ga terug en schrijf verder.";
 "To the clipboard" = "Naar het klembord";
+"Your Takes shortcut is taken" = "Je Takes-sneltoets is bezet";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "wordt nu ook gebruikt door %@ en opent Takes dus niet. Kies een nieuwe:";
+"%@ doesn't open Takes" = "%@ opent Takes niet";
+"Open Settings…" = "Open instellingen…";

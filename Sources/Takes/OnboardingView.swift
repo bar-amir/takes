@@ -323,12 +323,14 @@ struct MoveToApplicationsNote: View {
 /// Free hotkeys offered as keycap chips; one click picks it.
 struct HotKeySuggestionChips: View {
     let suggestions: [KeyCombo]
+    /// Off where the sentence above already asks to pick one.
+    var showsLabel = true
     let pick: (KeyCombo) -> Void
 
     var body: some View {
         if !suggestions.isEmpty {
             HStack(spacing: Spacing.item) {
-                Text("Free right now:").font(.system(size: 12)).foregroundStyle(Theme.secondaryText).fixedSize()
+                if showsLabel { Text("Free right now:").font(.system(size: 12)).foregroundStyle(Theme.secondaryText).fixedSize() }
                 ForEach(suggestions, id: \.self) { combo in
                     Button { pick(combo) } label: {
                         HStack(spacing: 3) { ForEach(Array(BigKeys.parts(combo.display).enumerated()), id: \.offset) { Kbd($0.element) } }

@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Intet tekstfelt. Versionerne kopieres";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Tjekkede stavning, grammatik, tegnsætning og store bogstaver og beholdt dine forkortelser. Kopier teksten, som den er, eller gå tilbage og skriv videre.";
 "To the clipboard" = "Til udklipsholderen";
+"Your Takes shortcut is taken" = "Genvejen til Takes er optaget";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "bruges nu også af %@, så den åbner ikke Takes. Vælg en ny:";
+"%@ doesn't open Takes" = "%@ åbner ikke Takes";
+"Open Settings…" = "Åbn indstillinger…";
