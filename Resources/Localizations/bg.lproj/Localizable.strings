@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Няма текстово поле. Вариантите се копират";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Проверени са правописът, граматиката, пунктуацията и главните букви, а съкращенията ви са запазени. Копирайте го както е или се върнете и продължете да пишете.";
 "To the clipboard" = "В клипборда";
+"Your Takes shortcut is taken" = "Клавишната комбинация на Takes е заета";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "вече се използва и от %@, затова не отваря Takes. Изберете нова:";
+"%@ doesn't open Takes" = "%@ не отваря Takes";
+"Open Settings…" = "Отвори настройките…";

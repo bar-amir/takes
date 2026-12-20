@@ -1166,3 +1166,7 @@
 "No text box. Takes are copied" = "কোনো টেক্সট বক্স নেই। রূপগুলো কপি করা হবে";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "বানান, ব্যাকরণ, যতিচিহ্ন ও বড় হাতের অক্ষর যাচাই করা হয়েছে, আর আপনার সংক্ষেপগুলো রাখা হয়েছে। যেমন আছে কপি করুন, অথবা ফিরে গিয়ে লিখতে থাকুন।";
 "To the clipboard" = "ক্লিপবোর্ডে";
+"Your Takes shortcut is taken" = "Takes-এর শর্টকাট অন্য কেউ নিয়েছে";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "এখন %@-ও ব্যবহার করছে, তাই এটি Takes খোলে না। নতুন একটি বেছে নিন:";
+"%@ doesn't open Takes" = "%@ Takes খোলে না";
+"Open Settings…" = "সেটিংস খুলুন…";

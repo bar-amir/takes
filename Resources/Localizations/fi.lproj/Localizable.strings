@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Ei tekstikenttää. Versiot kopioidaan";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Oikeinkirjoitus, kielioppi, välimerkit ja isot kirjaimet tarkistettu, lyhenteesi säilytetty. Kopioi se sellaisenaan tai palaa kirjoittamaan.";
 "To the clipboard" = "Leikepöydälle";
+"Your Takes shortcut is taken" = "Takesin pikanäppäin on varattu";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "on nyt myös kohteen %@ käytössä, joten se ei avaa Takesia. Valitse uusi:";
+"%@ doesn't open Takes" = "%@ ei avaa Takesia";
+"Open Settings…" = "Avaa asetukset…";

@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Nema tekstnog okvira. Varijante se kopiraju";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Provjereni su pravopis, gramatika, interpunkcija i velika slova, a vaše kratice zadržane. Kopirajte tekst ovakav kakav jest ili se vratite i nastavite pisati.";
 "To the clipboard" = "U međuspremnik";
+"Your Takes shortcut is taken" = "Prečac za Takes je zauzet";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "sada koristi i %@, pa ne otvara Takes. Odaberite novi:";
+"%@ doesn't open Takes" = "%@ ne otvara Takes";
+"Open Settings…" = "Otvori postavke…";

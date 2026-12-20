@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "कोई टेक्स्ट बॉक्स नहीं। विकल्प कॉपी किए जाते हैं";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "वर्तनी, व्याकरण, विराम-चिह्न और कैपिटल अक्षर जाँचे, और आपके संक्षिप्त रूप वैसे ही रखे। इसे जैसा है वैसा कॉपी करें, या वापस जाकर लिखते रहें।";
 "To the clipboard" = "क्लिपबोर्ड पर";
+"Your Takes shortcut is taken" = "Takes का शॉर्टकट किसी और ने ले लिया";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "अब %@ भी इसका उपयोग करता है, इसलिए यह Takes नहीं खोलता। नया चुनें:";
+"%@ doesn't open Takes" = "%@ Takes नहीं खोलता";
+"Open Settings…" = "सेटिंग्स खोलें…";

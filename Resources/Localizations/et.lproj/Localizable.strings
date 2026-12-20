@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Tekstivälja pole. Variandid kopeeritakse";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Õigekiri, grammatika, kirjavahemärgid ja suurtähed on kontrollitud, teie lühendid jäid alles. Kopeerige see nii või minge tagasi ja kirjutage edasi.";
 "To the clipboard" = "Lõikelauale";
+"Your Takes shortcut is taken" = "Takes'i otsetee on hõivatud";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "kasutab nüüd ka %@, seega see ei ava Takes'i. Vali uus:";
+"%@ doesn't open Takes" = "%@ ei ava Takes'i";
+"Open Settings…" = "Ava seaded…";

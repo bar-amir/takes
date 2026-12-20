@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Nenhuma caixa de texto. As versões são copiadas";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Verificámos ortografia, gramática, pontuação e maiúsculas, e mantivemos as suas abreviaturas. Copie tal como está ou volte e continue a escrever.";
 "To the clipboard" = "Para a área de transferência";
+"Your Takes shortcut is taken" = "O atalho do Takes está ocupado";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "é agora também usado por %@, por isso não abre o Takes. Escolha um novo:";
+"%@ doesn't open Takes" = "%@ não abre o Takes";
+"Open Settings…" = "Abrir definições…";

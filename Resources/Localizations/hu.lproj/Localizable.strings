@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Nincs szövegmező. A változatok másolásra kerülnek";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Ellenőrizte a helyesírást, nyelvtant, írásjeleket és nagybetűket, és megtartotta a rövidítéseit. Másolja így, vagy menjen vissza, és írjon tovább.";
 "To the clipboard" = "A vágólapra";
+"Your Takes shortcut is taken" = "A Takes billentyűparancsa foglalt";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "most már %@ is használja, ezért nem nyitja meg a Takest. Válassz újat:";
+"%@ doesn't open Takes" = "A(z) %@ nem nyitja meg a Takest";
+"Open Settings…" = "Beállítások megnyitása…";

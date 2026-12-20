@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "没有文本框。版本会被拷贝";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "已检查拼写、语法、标点和大小写，并保留了你的缩写。可以直接拷贝，也可以返回继续写。";
 "To the clipboard" = "到剪贴板";
+"Your Takes shortcut is taken" = "Takes 的快捷键已被占用";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "现在也被 %@ 使用，因此无法打开 Takes。请选一个新的：";
+"%@ doesn't open Takes" = "%@ 无法打开 Takes";
+"Open Settings…" = "打开设置…";

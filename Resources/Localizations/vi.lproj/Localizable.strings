@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Không có ô văn bản. Các phương án sẽ được sao chép";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Đã kiểm tra chính tả, ngữ pháp, dấu câu và chữ hoa, giữ nguyên cách viết tắt của bạn. Sao chép nguyên như vậy, hoặc quay lại viết tiếp.";
 "To the clipboard" = "Vào bảng nhớ tạm";
+"Your Takes shortcut is taken" = "Phím tắt của Takes đã bị dùng";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "giờ cũng được %@ dùng, nên không mở Takes. Chọn phím tắt mới:";
+"%@ doesn't open Takes" = "%@ không mở Takes";
+"Open Settings…" = "Mở Cài đặt…";

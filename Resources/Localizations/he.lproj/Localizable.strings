@@ -1168,3 +1168,7 @@
 "No text box. Takes are copied" = "אין תיבת טקסט. הגרסאות מועתקות";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "נבדקו איות, דקדוק, פיסוק ואותיות גדולות, והקיצורים שלך נשמרו. העתק כמו שזה, או חזור והמשך לכתוב.";
 "To the clipboard" = "ללוח";
+"Your Takes shortcut is taken" = "קיצור המקשים של Takes תפוס";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "משמש עכשיו גם את %@, ולכן הוא לא פותח את Takes. בחר קיצור חדש:";
+"%@ doesn't open Takes" = "%@ לא פותח את Takes";
+"Open Settings…" = "פתח הגדרות…";

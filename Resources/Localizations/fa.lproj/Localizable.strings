@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "کادر متنی نیست. نسخه‌ها کپی می‌شوند";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "املا، دستور، نشانه‌گذاری و حروف بزرگ بررسی شد و اختصارهای شما حفظ شد. همین‌طور کپی‌اش کنید، یا برگردید و به نوشتن ادامه دهید.";
 "To the clipboard" = "به کلیپ‌بورد";
+"Your Takes shortcut is taken" = "میان‌بر Takes گرفته شده است";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "اکنون %@ هم از آن استفاده می‌کند، پس Takes را باز نمی‌کند. یک میان‌بر تازه انتخاب کنید:";
+"%@ doesn't open Takes" = "%@ Takes را باز نمی‌کند";
+"Open Settings…" = "باز کردن تنظیمات…";

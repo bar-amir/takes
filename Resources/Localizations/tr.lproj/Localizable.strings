@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Metin kutusu yok. Öneriler kopyalanır";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Yazım, dil bilgisi, noktalama ve büyük harfler kontrol edildi; kısaltmalarınız korundu. Olduğu gibi kopyalayın ya da geri dönüp yazmaya devam edin.";
 "To the clipboard" = "Panoya";
+"Your Takes shortcut is taken" = "Takes kısayolu kullanılıyor";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "artık %@ tarafından da kullanılıyor, bu yüzden Takes'i açmıyor. Yeni bir tane seçin:";
+"%@ doesn't open Takes" = "%@ Takes'i açmıyor";
+"Open Settings…" = "Ayarları Aç…";

@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "ไม่มีช่องข้อความ ระบบจะคัดลอกแต่ละแบบ";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "ตรวจการสะกด ไวยากรณ์ เครื่องหมายวรรคตอน และตัวพิมพ์ใหญ่แล้ว โดยคงคำย่อของคุณไว้ คัดลอกได้เลย หรือกลับไปเขียนต่อ";
 "To the clipboard" = "ไปยังคลิปบอร์ด";
+"Your Takes shortcut is taken" = "ปุ่มลัดของ Takes ถูกใช้แล้ว";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "ตอนนี้ %@ ใช้อยู่ด้วย จึงไม่เปิด Takes เลือกปุ่มลัดใหม่:";
+"%@ doesn't open Takes" = "%@ ไม่เปิด Takes";
+"Open Settings…" = "เปิดการตั้งค่า…";

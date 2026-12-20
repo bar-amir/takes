@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "لا يوجد مربع نص. تُنسخ الصيغ";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "تم فحص الإملاء والقواعد وعلامات الترقيم والأحرف الكبيرة، مع الإبقاء على اختصاراتك. انسخها كما هي، أو ارجع وتابع الكتابة.";
 "To the clipboard" = "إلى الحافظة";
+"Your Takes shortcut is taken" = "اختصار Takes مستخدَم";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "مستخدَم الآن أيضًا من قِبل %@، لذا لا يفتح Takes. اختر اختصارًا جديدًا:";
+"%@ doesn't open Takes" = "%@ لا يفتح Takes";
+"Open Settings…" = "افتح الإعدادات…";

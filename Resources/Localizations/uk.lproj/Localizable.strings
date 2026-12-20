@@ -1164,3 +1164,7 @@
 "No text box. Takes are copied" = "Немає текстового поля. Варіанти копіюються";
 "Checked spelling, grammar, punctuation and capitals, and kept your shorthand. Copy it as it is, or go back and keep writing." = "Перевірено правопис, граматику, пунктуацію й великі літери, ваші скорочення збережено. Скопіюйте як є або поверніться до тексту.";
 "To the clipboard" = "У буфер обміну";
+"Your Takes shortcut is taken" = "Сполучення клавіш Takes зайняте";
+"is now also used by %@, so it doesn't open Takes. Pick a new one:" = "тепер використовує і %@, тому воно не відкриває Takes. Виберіть нове:";
+"%@ doesn't open Takes" = "%@ не відкриває Takes";
+"Open Settings…" = "Відкрити параметри…";
