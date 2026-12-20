@@ -13,7 +13,8 @@ final class SetupMonitor: ObservableObject {
     @Published var takenHotKeys: [KeyCombo] = [] {
         didSet { updateHotKeyRecheck() }
     }
-    /// Re-registers the hotkeys once a taken one is free, so a shortcut freed in System Settings is picked up.
+    /// Re-registers the hotkeys once a taken one is free, or once a macOS shortcut is put on one Takes holds, so a
+    /// change in System Settings is picked up either way.
     var recheckHotKeys: (() -> Void)?
 
     enum EngineStatus: Equatable {
@@ -198,7 +199,7 @@ final class SetupMonitor: ObservableObject {
     /// The once-a-second look while a setup window is open.
     func tick(now: Date = Date()) {
         refreshAccessibility()
-        if !takenHotKeys.isEmpty { recheckHotKeys?() }
+        recheckHotKeys?()
         // The model is checked less often, and less often again while it keeps failing: it can run a process. Never
         // while a check is still under way.
         if inFlight == nil, polling.engineDue(ready: engine.isReady, now: now) { startCheck() }
@@ -214,7 +215,7 @@ final class SetupMonitor: ObservableObject {
     /// One look at everything, for when the menu opens: nothing polls while no setup window is open.
     func checkOnce() {
         refreshAccessibility()
-        if !takenHotKeys.isEmpty { recheckHotKeys?() }
+        recheckHotKeys?()
         if !engine.isReady, Date().timeIntervalSince(polling.lastCheck) > SetupPolling.recentCheck { startCheck() }
     }
 

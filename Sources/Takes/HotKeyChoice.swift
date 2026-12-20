@@ -85,6 +85,16 @@ enum HotKeyChoice {
         return knownApp(using: combo, installed: installed) ?? String(localized: "another app")
     }
 
+    /// Whether the hotkeys need registering again: a taken one has come free, or a macOS shortcut now also uses one
+    /// that Takes holds (set in System Settings while Takes was running, when both would fire).
+    static func needsRegistering(_ combos: [KeyCombo], taken: [KeyCombo],
+                                 systemOwner: (KeyCombo) -> String? = SystemShortcuts.owner(of:),
+                                 isFree: (KeyCombo) -> Bool = { HotKeyCenter.shared.isFree($0) }) -> Bool {
+        let freed = taken.contains { systemOwner($0) == nil && isFree($0) }
+        let newClash = combos.contains { !taken.contains($0) && systemOwner($0) != nil }
+        return freed || newClash
+    }
+
     // MARK: Free ones
 
     /// Whether Takes could use `combo` now: no macOS shortcut on it, not one of Takes's own in `taken`, and macOS
