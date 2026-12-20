@@ -273,8 +273,9 @@ enum Paster {
     }
 
     /// Sends ⌘+key to the frontmost app. `command: false` sends the key alone (→, to let go of a selection).
+    /// ⌘A ⌘C ⌘V go to the key that types that letter on the user's keyboard layout (see `ShortcutKeys`).
     static func press(_ key: CGKeyCode, command: Bool = true) {
-        (command ? commandKeyEvents(key) : plainKeyEvents(key)).forEach { $0.post(tap: .cghidEventTap) }
+        (command ? commandKeyEvents(ShortcutKeys.code(for: key)) : plainKeyEvents(key)).forEach { $0.post(tap: .cghidEventTap) }
     }
 
     /// Blocks (briefly) until the user has let go of ⇧ ⌃ ⌥, for keys sent while the hotkey may still be held.

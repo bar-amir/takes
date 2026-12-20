@@ -9,6 +9,7 @@ All notable changes to Takes. Versions follow [semantic versioning](https://semv
 - **New installs start with five presets** that fit the apps on the Mac. The rest are in + › Browse presets.
 - Settings always shows which tab is open.
 - **Clearer setup for people new to Claude Code.** Connect a model lists what's already on the Mac first, explains what Claude Code is, and installs it with one button and no red flash. Try it starts with the cursor in the practice box and types the sample draft for you. The last step shows the apps on this Mac that Takes works in.
+- **Works with French, Dvorak and other keyboard layouts.** Takes sends ⌘A, ⌘C and ⌘V by letter, not key position, so replacing all the text no longer quits the app on a French AZERTY keyboard.
 - During setup, Takes has a Dock icon, closes System Settings once Accessibility is allowed, and keeps Settings closed until setup is done.
 
 ## 0.11.0 · 2026-11-30
