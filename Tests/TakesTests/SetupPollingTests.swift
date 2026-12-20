@@ -223,6 +223,17 @@ final class SetupPollingTests: XCTestCase {
     }
 
     @MainActor
+    func testTheMenuAndTheWindowLookForNewClashesWithNothingTaken() {
+        let monitor = SetupMonitor(accessibility: true) { _ in (.ready("ok"), nil) }
+        var looks = 0
+        monitor.recheckHotKeys = { looks += 1 }
+        monitor.tick()
+        monitor.checkOnce()
+        XCTAssertEqual(looks, 2, "A macOS shortcut may have been put on a working hotkey")
+        XCTAssertFalse(monitor.isRecheckingHotKeys, "Still nothing polls while no window is open")
+    }
+
+    @MainActor
     func testAMonitorWithFixedStateChecksNothing() async {
         let monitor = SetupMonitor(accessibility: true, engine: .problem("Claude Code isn't signed in"),
                                    claudeCode: .init(found: true, version: "2.1.310"))

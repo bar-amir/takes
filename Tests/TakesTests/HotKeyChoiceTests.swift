@@ -92,4 +92,27 @@ final class HotKeyChoiceTests: XCTestCase {
             XCTAssertNotNil(combo.menuKeyEquivalent, combo.display)
         }
     }
+
+    // MARK: Looking again while Takes runs
+
+    func testAMacOSShortcutPutOnAHeldHotkeyMeansRegisteringAgain() {
+        let held = HotKeyChoice.preferred
+        let spotlightOnIt: (KeyCombo) -> String? = { $0 == held ? "Show Spotlight search" : nil }
+        XCTAssertTrue(HotKeyChoice.needsRegistering([held], taken: [], systemOwner: spotlightOnIt, isFree: { _ in true }),
+                      "Set in System Settings while Takes was running: both would fire")
+        // Already counted as taken: nothing new, so the working hotkeys aren't dropped every second.
+        XCTAssertFalse(HotKeyChoice.needsRegistering([held], taken: [held], systemOwner: spotlightOnIt, isFree: { _ in true }))
+    }
+
+    func testNothingChangedMeansNoRegistering() {
+        let held = HotKeyChoice.preferred
+        XCTAssertFalse(HotKeyChoice.needsRegistering([held], taken: [], systemOwner: { _ in nil }, isFree: { _ in true }))
+        // Another app still has a taken one.
+        XCTAssertFalse(HotKeyChoice.needsRegistering([held], taken: [held], systemOwner: { _ in nil }, isFree: { _ in false }))
+    }
+
+    func testAFreedHotkeyMeansRegisteringAgain() {
+        let held = HotKeyChoice.preferred
+        XCTAssertTrue(HotKeyChoice.needsRegistering([held], taken: [held], systemOwner: { _ in nil }, isFree: { _ in true }))
+    }
 }

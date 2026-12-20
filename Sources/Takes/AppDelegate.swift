@@ -37,6 +37,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             .store(in: &subscriptions)
         registerHotKeys()
         SetupMonitor.shared.recheckHotKeys = { [weak self] in self?.recheckTakenHotKeys() }
+        // A macOS shortcut changed in System Settings while Takes was running: look again when Takes comes forward.
+        NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
+            .sink { [weak self] _ in self?.recheckTakenHotKeys() }
+            .store(in: &subscriptions)
 
         // Build Electron apps' accessibility trees as they come forward, so the hotkey can read their fields.
         // Each process is asked once (`FocusReader.prepare`), until it quits.
@@ -210,10 +214,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if SetupMonitor.shared.takenHotKeys != failed { SetupMonitor.shared.takenHotKeys = failed }
     }
 
-    /// Registers the hotkeys again once a taken one has come free, without dropping the working ones every second.
+    /// Registers the hotkeys again once a taken one has come free, or once a macOS shortcut has been put on one of
+    /// them, without dropping the working ones every second.
     private func recheckTakenHotKeys() {
-        let freed = SetupMonitor.shared.takenHotKeys.contains { SystemShortcuts.owner(of: $0) == nil && HotKeyCenter.shared.isFree($0) }
-        if freed { registerHotKeys() }
+        let store = Store.shared
+        let combos = [store.settings.summonHotKey] + store.presets.compactMap(\.hotKey)
+        if HotKeyChoice.needsRegistering(combos, taken: SetupMonitor.shared.takenHotKeys) { registerHotKeys() }
     }
 
     /// The status menu: Open Takes and Presets first, then what Takes is set to, then Settings and the app items.
