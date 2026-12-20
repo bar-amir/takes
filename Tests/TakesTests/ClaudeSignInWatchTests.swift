@@ -114,6 +114,30 @@ final class ClaudeSignInWatchTests: XCTestCase {
         XCTAssertEqual(launches, 0)
     }
 
+    func testQuickInstallGoesOnWhenClaudeIsAlreadyInstalled() async {
+        // Installed in Terminal meanwhile, and signed out: sign-in opens instead of the installer.
+        let model = makeModel { _ in .signedOut }
+        model.claudeState = .notInstalled
+        model.runClaude(.install)
+        await waitUntil { self.launches == 1 }
+        XCTAssertEqual(launches, 1)
+        XCTAssertTrue(model.claudeInstalled)
+        XCTAssertEqual(model.installer.state.isBusy, false)
+    }
+
+    func testComingBackRereadsClaudeWhileAnotherEngineIsSaved() async {
+        let model = makeModel { _ in .ready }
+        model.engineChosen = false
+        model.savedEngineChanged(.apiKey, needsChoice: false, status: .problem("No API key saved yet"))
+        model.choose(.claudeCode)
+        await waitUntil { model.claudeState == .ready }
+        model.claudeState = .signedOut
+        model.appBecameActive()
+        await waitUntil { model.claudeState == .ready }
+        XCTAssertEqual(model.claudeState, .ready)
+        XCTAssertEqual(launches, 0)
+    }
+
     // MARK: Sparkle
 
     func testTheUpdateQuestionWaitsForOnboarding() {

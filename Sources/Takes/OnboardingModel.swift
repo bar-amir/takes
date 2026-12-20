@@ -189,15 +189,18 @@ final class OnboardingModel: ObservableObject {
         highlight(kind)
         // Claude Code is watched only while it's the saved engine, so its state may be from before a sign-in that
         // finished meanwhile: read it again, so the button doesn't offer a sign-in that's already done.
-        if kind == .claudeCode, claudeState != nil, !pickedIsSaved { recheckClaude() }
+        // (The other options can't go stale this way: keys are read from the keychain, the ChatGPT sign-in is
+        // Takes' own, and a local model is checked before its button acts.)
+        if kind == .claudeCode, !pickedIsSaved { Task { await recheckClaude() } }
     }
 
-    /// Reads Claude Code's state again. Only a definite answer replaces the one shown.
-    private func recheckClaude() {
-        Task { [weak self] in
-            guard let self, let state = await checkClaude() else { return }
-            if state != claudeState { claudeState = state }
-        }
+    /// Reads Claude Code's state again, and returns it. Only a definite answer replaces the one shown.
+    @discardableResult
+    private func recheckClaude() async -> ClaudeCodeEngine.Status.State? {
+        guard let state = await checkClaude() else { return nil }
+        if state != claudeState { claudeState = state }
+        if state != .notInstalled, state != .stillLooking, !claudeInstalled { claudeInstalled = true }
+        return state
     }
 
     private func highlight(_ kind: EngineKind) {
@@ -628,7 +631,14 @@ final class OnboardingModel: ObservableObject {
     /// Claude Code's button: install, update, sign in, or check again.
     func runClaude(_ action: ClaudeCodeAction) {
         switch action {
-        case .install: installClaudeCode()
+        case .install:
+            // Installed meanwhile (in Terminal, by hand): go on from what's there rather than install again.
+            Task { [weak self] in
+                guard let self else { return }
+                let state = await recheckClaude()
+                if state == nil || state == .notInstalled { installClaudeCode(); return }
+                if state == .signedOut { openSignIn() } else { await refreshEngine() }
+            }
         case .update: ClaudeCodeEngine.openUpdate()
         case .signIn: openSignIn()
         case .checkAgain: Task { await refreshEngine() }
@@ -681,7 +691,11 @@ final class OnboardingModel: ObservableObject {
 
     /// Takes came back to the front (the person clicked it after signing in): ask now rather than at the next poll.
     func appBecameActive() {
-        guard signInOpened else { return }
+        guard signInOpened else {
+            // Back from somewhere Claude Code may have been installed or signed in to, while it isn't the saved engine.
+            if step == .engine, engineChosen, engineKind == .claudeCode, !pickedIsSaved { Task { await recheckClaude() } }
+            return
+        }
         Task { [weak self] in
             guard let self, signInOpened, await checkClaude() == .ready else { return }
             signInWatch?.cancel()
