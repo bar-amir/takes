@@ -82,6 +82,25 @@ struct ModelTab: View {
         }
         // Snapshots never run `claude`.
         .task { if fixedStatus == nil, !Store.readOnly { status = await ClaudeCodeEngine.status() } }
+        // Back from Terminal or the browser: Claude Code may have been installed or signed in meanwhile.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            guard fixedStatus == nil, !Store.readOnly, !installer.state.isBusy else { return }
+            Task { await recheckClaude() }
+        }
+    }
+
+    /// Asks Claude Code again; setup and the menu-bar icon follow the new answer too.
+    private func recheckClaude() async {
+        status = await ClaudeCodeEngine.status()
+        if store.settings.engine == .claudeCode { await SetupMonitor.shared.refreshEngine() }
+    }
+
+    /// Sign in, unless Claude Code says it's signed in already (the badge was from before a sign-in elsewhere).
+    private func signIn() {
+        Task {
+            await recheckClaude()
+            if status?.state == .signedOut { ClaudeCodeEngine.openSignIn() }
+        }
     }
 
     /// Where the draft goes with the chosen engine, in one sentence.
@@ -159,7 +178,7 @@ struct ModelTab: View {
                             .buttonStyle(PrimaryButtonStyle(height: 28))
                             .fixedSize()
                     case .signIn:
-                        Button(ClaudeCodeAction.signIn.title, action: ClaudeCodeEngine.openSignIn)
+                        Button(ClaudeCodeAction.signIn.title, action: signIn)
                             .buttonStyle(PrimaryButtonStyle(height: 28))
                             .fixedSize()
                     default:
@@ -177,9 +196,7 @@ struct ModelTab: View {
         Button("Check again") {
             Task {
                 status = nil
-                status = await ClaudeCodeEngine.status()
-                // Setup and the menu-bar icon follow the new answer too.
-                if store.settings.engine == .claudeCode { await SetupMonitor.shared.refreshEngine() }
+                await recheckClaude()
             }
         }
             .buttonStyle(SecondaryButtonStyle(height: 26))

@@ -85,6 +85,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if Onboarding.shouldShow(Store.shared.settings) {
             OnboardingWindowController.shared.show()
         }
+        // Sparkle's "Check for updates automatically?" waits until onboarding is finished or closed.
+        Updater.shared.startIfReady()
         Task { [weak self] in
             await monitor.refreshEngine()
             if !Onboarding.shouldShow(Store.shared.settings), !monitor.allSet {

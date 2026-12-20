@@ -14,6 +14,8 @@ final class OpeningWindowController: NSObject {
     private var window: NSWindow?
     private let state = OpeningState()
 
+    var isVisible: Bool { window?.isVisible == true }
+
     func show(on screen: NSScreen, onStart: @escaping () -> Void) {
         state.leaving = false
         state.pressed = false
@@ -33,6 +35,8 @@ final class OpeningWindowController: NSObject {
     private func hide() {
         window?.orderOut(nil)
         DockIcon.shared.hide(for: "opening")
+        // Closed without going on to the steps: the update question can come now.
+        Updater.shared.startIfReady(after: Updater.delayAfterOnboarding)
     }
 
     private func start(_ onStart: @escaping () -> Void) {
