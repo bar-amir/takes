@@ -79,6 +79,19 @@ final class OnboardingModel: ObservableObject {
     @Published var providerKeyNotSaved = false
     /// Terminal was opened to sign in to Claude; the page says what to do there.
     @Published var signInOpened = false
+    /// Asks Claude Code itself whether it's signed in, whatever engine is saved (the app: `ClaudeCodeEngine.status`).
+    /// Nothing leaves the Mac: it reads the sign-in Claude Code keeps here.
+    var checkClaude: () async -> ClaudeCodeEngine.Status.State? = { nil }
+    /// Opens Terminal running Claude Code's sign-in (the app: `ClaudeCodeEngine.openSignIn`).
+    var launchSignIn: () -> Void = {}
+    /// Brings the onboarding window back in front of the browser.
+    var bringForward: () -> Void = {}
+    /// While the sign-in is open, Claude Code is asked this often whether it's done, for at most `signInWaitLimit`.
+    var signInPollInterval: TimeInterval = 2
+    var signInWaitLimit: TimeInterval = 15 * 60
+    private var signInWatch: Task<Void, Never>?
+    /// Sign in was pressed and Claude Code is being asked first; a second press waits for that answer.
+    private var checkingBeforeSignIn = false
     /// Installs Claude Code when it's missing. Its progress shows on the page and in the button.
     var installer = ClaudeInstaller.shared {
         didSet { observeInstaller() }
@@ -174,6 +187,17 @@ final class OnboardingModel: ObservableObject {
         apiKeySave = nil
         providerKeyNotSaved = false
         highlight(kind)
+        // Claude Code is watched only while it's the saved engine, so its state may be from before a sign-in that
+        // finished meanwhile: read it again, so the button doesn't offer a sign-in that's already done.
+        if kind == .claudeCode, claudeState != nil, !pickedIsSaved { recheckClaude() }
+    }
+
+    /// Reads Claude Code's state again. Only a definite answer replaces the one shown.
+    private func recheckClaude() {
+        Task { [weak self] in
+            guard let self, let state = await checkClaude() else { return }
+            if state != claudeState { claudeState = state }
+        }
     }
 
     private func highlight(_ kind: EngineKind) {
@@ -237,6 +261,12 @@ final class OnboardingModel: ObservableObject {
         refreshProvider = { await ProviderModels.shared.refresh(force: $0) }
         readProviderKey = { ProviderModels.shared.readKey() }
         refreshLocal = { await LocalModels.shared.refresh() }
+        checkClaude = { await ClaudeCodeEngine.status().state }
+        launchSignIn = { ClaudeCodeEngine.openSignIn() }
+        NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.appBecameActive() }
+            .store(in: &subscriptions)
         launchAtLogin = LaunchAtLogin.isEnabled
         recognizedApps = Onboarding.recognizedAppsInstalled { AppGlyph.url(forBundleID: $0) != nil }
         needsMove = AppLocation.needsMove
@@ -254,7 +284,8 @@ final class OnboardingModel: ObservableObject {
         }
 
         func read(_ accessibility: Bool, _ engine: SetupMonitor.EngineStatus, _ taken: [KeyCombo], _ settings: AppSettings) -> OnboardingConditions {
-            if let state = monitor.claudeCode?.state { claudeState = state }
+            // The monitor asks Claude Code only while it's the saved engine; otherwise its answer may be old.
+            if settings.engine == .claudeCode, let state = monitor.claudeCode?.state { claudeState = state }
             savedEngineChanged(settings.engine, needsChoice: settings.engineNeedsChoice, status: engine)
             hotKey = settings.summonHotKey
             let clash = taken.contains(settings.summonHotKey)
@@ -605,10 +636,67 @@ final class OnboardingModel: ObservableObject {
     }
 
     /// Opens Terminal running Claude Code's own sign-in. Nothing to type or paste; the page moves on once
-    /// `claude auth status` says signed in.
+    /// `claude auth status` says signed in. Claude Code is asked first: the state on screen can be from before a
+    /// sign-in finished elsewhere, and a second sign-in would only open the browser again.
     func openSignIn() {
-        ClaudeCodeEngine.openSignIn()
-        signInOpened = true
+        guard !checkingBeforeSignIn else { return }
+        checkingBeforeSignIn = true
+        Task { [weak self] in
+            guard let self else { return }
+            let state = await checkClaude()
+            checkingBeforeSignIn = false
+            if state == .ready {
+                claudeState = .ready
+                await refreshEngine()
+                return
+            }
+            launchSignIn()
+            signInOpened = true
+            watchSignIn()
+        }
+    }
+
+    /// While the sign-in is open in Terminal and the browser, asks Claude Code every `signInPollInterval` whether
+    /// it's done, so onboarding notices without a click and comes back in front. Stops after `signInWaitLimit`.
+    private func watchSignIn() {
+        signInWatch?.cancel()
+        let interval = UInt64(signInPollInterval * 1_000_000_000)
+        let deadline = Date().addingTimeInterval(signInWaitLimit)
+        signInWatch = Task { [weak self] in
+            while Date() < deadline {
+                try? await Task.sleep(nanoseconds: interval)
+                guard !Task.isCancelled, let self, signInOpened else { return }
+                // The saved engine's own check may have seen it first.
+                var signedIn = claudeState == .ready
+                if !signedIn { signedIn = await checkClaude() == .ready }
+                guard !Task.isCancelled, signInOpened else { return }
+                if signedIn {
+                    signInWatch = nil
+                    await signInFinished()
+                    return
+                }
+            }
+        }
+    }
+
+    /// Takes came back to the front (the person clicked it after signing in): ask now rather than at the next poll.
+    func appBecameActive() {
+        guard signInOpened else { return }
+        Task { [weak self] in
+            guard let self, signInOpened, await checkClaude() == .ready else { return }
+            signInWatch?.cancel()
+            signInWatch = nil
+            await signInFinished()
+        }
+    }
+
+    /// Claude Code says signed in: onboarding comes back in front and the saved engine is checked, which moves on.
+    private func signInFinished() async {
+        guard signInOpened else { return }
+        signInOpened = false
+        claudeState = .ready
+        bringForward()
+        await refreshEngine()
     }
 
     /// Installs Claude Code after the person confirms, then goes straight on to sign-in.
@@ -755,12 +843,19 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
         SetupMonitor.shared.window("onboarding", visible: false)
         DockIcon.shared.hide(for: "onboarding")
+        // Finished or closed: Sparkle may ask about automatic update checks now, after the welcome popover.
+        Task { @MainActor in Updater.shared.startIfReady(after: Updater.delayAfterOnboarding) }
     }
 
     private func makeModel() -> OnboardingModel {
         let model = OnboardingModel(progress: Store.shared.settings.onboarding)
         model.bindLive()
         model.onClose = { [weak self] in self?.window?.performClose(nil) }
+        model.bringForward = { [weak self] in
+            guard let window = self?.window, window.isVisible else { return }
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+        }
         model.onFinish = { [weak self] in
             self?.window?.close()
             // Anything still missing (a skipped hotkey) is in the setup window from here on.
