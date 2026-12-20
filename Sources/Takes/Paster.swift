@@ -273,8 +273,10 @@ enum Paster {
     }
 
     /// Sends ⌘+key to the frontmost app. `command: false` sends the key alone (→, to let go of a selection).
+    /// `key` is a US key position; with ⌘ it's moved to wherever the user's layout types that letter, so ⌘A
+    /// on French AZERTY doesn't arrive as ⌘Q.
     static func press(_ key: CGKeyCode, command: Bool = true) {
-        (command ? commandKeyEvents(key) : plainKeyEvents(key)).forEach { $0.post(tap: .cghidEventTap) }
+        (command ? commandKeyEvents(ShortcutKey.current(key)) : plainKeyEvents(key)).forEach { $0.post(tap: .cghidEventTap) }
     }
 
     /// Blocks (briefly) until the user has let go of ⇧ ⌃ ⌥, for keys sent while the hotkey may still be held.
