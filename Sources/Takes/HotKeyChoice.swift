@@ -120,3 +120,19 @@ enum HotKeyChoice {
         candidates.first { isAvailable($0, taken: taken, systemOwner: systemOwner, isFree: isFree) } ?? preferred
     }
 }
+
+/// When to point at the menu-bar icon about a taken hotkey: once each time the hotkey that opens Takes becomes
+/// taken, only after onboarding (which shows its own note), and not again while it stays taken.
+struct HotKeyClashAlert {
+    private(set) var shownFor: KeyCombo?
+
+    mutating func shouldShow(summon: KeyCombo, taken: [KeyCombo], setupDone: Bool) -> Bool {
+        guard taken.contains(summon) else {
+            shownFor = nil
+            return false
+        }
+        guard setupDone, shownFor != summon else { return false }
+        shownFor = summon
+        return true
+    }
+}

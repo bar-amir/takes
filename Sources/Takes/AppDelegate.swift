@@ -48,7 +48,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSWorkspace.shared.notificationCenter
             .publisher(for: NSWorkspace.didActivateApplicationNotification)
             .compactMap { $0.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication }
-            .sink { FocusReader.prepare($0) }
+            .sink { [weak self] in
+                FocusReader.prepare($0)
+                // Back from another app, maybe System Settings: a macOS shortcut may be on a Takes hotkey now.
+                self?.recheckTakenHotKeys()
+            }
             .store(in: &subscriptions)
         NSWorkspace.shared.notificationCenter
             .publisher(for: NSWorkspace.didTerminateApplicationNotification)
@@ -82,6 +86,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
         popover.openSettings = { [weak self] in self?.openPresets() }
+        popover.openGeneral = { SettingsWindowController.shared.show(tab: .general) }
         popover.finishSetup = { [weak self] in self?.showSetup() }
         // New users get onboarding right away: the engine check can take a few seconds (a login shell, then
         // `claude auth status`), and a first launch that shows nothing for that long looks broken. People who had
@@ -212,6 +217,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let failed = HotKeyCenter.shared.replaceAll(with: bindings.filter { SystemShortcuts.owner(of: $0.0) == nil })
             + clashing.map(\.0)
         if SetupMonitor.shared.takenHotKeys != failed { SetupMonitor.shared.takenHotKeys = failed }
+        if clashAlert.shouldShow(summon: store.settings.summonHotKey, taken: failed, setupDone: !Onboarding.shouldShow(store.settings)) {
+            // Found while the menu was opening: wait for it to close, or the popover would sit under it.
+            if menuIsOpen { clashPending = true } else { Task { @MainActor [weak self] in self?.showHotKeyClash() } }
+        }
+    }
+
+    private var clashAlert = HotKeyClashAlert()
+    private var menuIsOpen = false
+    private var clashPending = false
+
+    /// Points at the menu-bar icon: the hotkey that opens Takes now belongs to someone else, with free ones to pick.
+    private func showHotKeyClash() {
+        let combo = Store.shared.settings.summonHotKey
+        guard SetupMonitor.shared.takenHotKeys.contains(combo) else { return }
+        showStatusPopover(.hotKeyTaken(owner: HotKeyChoice.owner(of: combo)))
     }
 
     /// Registers the hotkeys again once a taken one has come free, or once a macOS shortcut has been put on one of
@@ -320,9 +340,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
+        menuIsOpen = true
         updateStatusRows()
         // Nothing polls while no setup window is open; opening the menu is a moment to look.
         SetupMonitor.shared.checkOnce()
+    }
+
+    func menuDidClose(_ menu: NSMenu) {
+        menuIsOpen = false
+        if clashPending {
+            clashPending = false
+            Task { @MainActor [weak self] in self?.showHotKeyClash() }
+        }
     }
 
     /// Lessons the coach has put together that haven't been opened yet.

@@ -204,9 +204,12 @@ extension Snapshot {
                 ("reopen", .reopen(missing: nil)),
                 ("reopen-setup", .reopen(missing: SetupMonitor.missingSummary(accessibility: false, engine: .ready(""), privacyAccepted: true, hotKeyFree: true))),
                 ("reopen-setup-several", .reopen(missing: SetupMonitor.missingSummary(accessibility: false, engine: .problem(""), privacyAccepted: true, hotKeyFree: true))),
+                ("hotkey-taken", .hotKeyTaken(owner: String(localized: "macOS: \(String(localized: "Select next source in Input menu"))"))),
+                ("hotkey-taken-app", .hotKeyTaken(owner: String(localized: "another app"))),
             ]
             for (name, kind) in popovers {
-                let view = StatusPopoverView(kind: kind, hotKey: hotKey)
+                let free = Array(HotKeyChoice.candidates[2...4])
+                let view = StatusPopoverView(kind: kind, hotKey: hotKey, suggestions: free)
                     .background(Theme.chrome)
                     .fixedSize(horizontal: false, vertical: true)
                 try? bitmap(of: view, size: CGSize(width: StatusPopoverView.width, height: NSHostingView(rootView: view).fittingSize.height), scheme: scheme)?

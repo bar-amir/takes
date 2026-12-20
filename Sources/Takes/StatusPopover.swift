@@ -14,12 +14,17 @@ final class StatusPopoverController: NSObject, NSPopoverDelegate {
         case welcome
         /// Opened again: "Takes is already up here", Settings… / Open the panel, and what's missing, if anything.
         case reopen(missing: String?)
+        /// The hotkey that opens Takes now belongs to `owner` ("macOS: Select next source in Input menu"):
+        /// free ones to pick, Not now / Open Settings….
+        case hotKeyTaken(owner: String)
     }
 
     /// Wired by the app delegate.
     var tryIt: () -> Void = {}
     var openPanel: () -> Void = {}
     var openSettings: () -> Void = {}
+    /// Settings › General, where the hotkey is.
+    var openGeneral: () -> Void = {}
     var finishSetup: () -> Void = {}
 
     private var popover: NSPopover?
@@ -30,18 +35,33 @@ final class StatusPopoverController: NSObject, NSPopoverDelegate {
         let popover = NSPopover()
         // The welcome after onboarding stays until it's answered: onboarding's window closing (and its Dock icon
         // going) makes Takes inactive, which closed a transient popover before it could be read.
-        popover.behavior = kind == .welcome ? .applicationDefined : .transient
+        // So does a taken hotkey: Takes usually isn't the active app when it notices.
+        popover.behavior = isReopen(kind) ? .transient : .applicationDefined
         popover.animates = true
         popover.delegate = self
         let close = { [weak popover] in popover?.performClose(nil) }
-        let view = StatusPopoverView(kind: kind, hotKey: Store.shared.settings.summonHotKey,
+        let store = Store.shared
+        var suggestions: [KeyCombo] = []
+        if case .hotKeyTaken = kind {
+            suggestions = HotKeyChoice.suggestions(current: store.settings.summonHotKey,
+                                                   taken: SetupMonitor.shared.takenHotKeys + store.presets.compactMap(\.hotKey))
+        }
+        let view = StatusPopoverView(kind: kind, hotKey: store.settings.summonHotKey, suggestions: suggestions,
                                      primary: { [weak self] in
                                          close()
-                                         if kind == .welcome { self?.tryIt() } else { self?.openPanel() }
+                                         switch kind {
+                                         case .welcome: self?.tryIt()
+                                         case .reopen: self?.openPanel()
+                                         case .hotKeyTaken: self?.openGeneral()
+                                         }
                                      },
                                      secondary: { [weak self] in
                                          close()
-                                         if kind != .welcome { self?.openSettings() }
+                                         if case .reopen = kind { self?.openSettings() }
+                                     },
+                                     pick: { combo in
+                                         close()
+                                         store.settings.summonHotKey = combo
                                      },
                                      finishSetup: { [weak self] in
                                          close()
@@ -108,6 +128,11 @@ final class StatusPopoverController: NSObject, NSPopoverDelegate {
 
     func close() { popover?.performClose(nil) }
 
+    private func isReopen(_ kind: Kind) -> Bool {
+        if case .reopen = kind { return true }
+        return false
+    }
+
     func popoverDidClose(_ notification: Notification) {
         if (notification.object as? NSPopover) === popover { popover = nil }
     }
@@ -116,8 +141,11 @@ final class StatusPopoverController: NSObject, NSPopoverDelegate {
 struct StatusPopoverView: View {
     let kind: StatusPopoverController.Kind
     let hotKey: KeyCombo
+    /// Free hotkeys, for a taken one.
+    var suggestions: [KeyCombo] = []
     var primary: () -> Void = {}
     var secondary: () -> Void = {}
+    var pick: (KeyCombo) -> Void = { _ in }
     var finishSetup: () -> Void = {}
 
     static let width: CGFloat = 340
@@ -125,6 +153,54 @@ struct StatusPopoverView: View {
     private var isWelcome: Bool { kind == .welcome }
 
     var body: some View {
+        if case .hotKeyTaken(let owner) = kind {
+            taken(owner)
+        } else {
+            pointer
+        }
+    }
+
+    /// The hotkey that opens Takes is someone else's now: say whose, and offer free ones in one click.
+    private func taken(_ owner: String) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.system(size: 20))
+                    .foregroundStyle(Theme.avoidText)
+                    .frame(width: 28, height: 28)
+                    .accessibilityHidden(true)
+                Text("Your Takes shortcut is taken")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(Theme.text)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            (Text(verbatim: hotKey.inline).fontWeight(.semibold)
+                + Text(verbatim: " ")
+                + Text("is now also used by \(owner), so it doesn't open Takes. Pick a new one:"))
+                .font(.system(size: 13.5))
+                .foregroundStyle(Theme.controlText)
+                .fixedSize(horizontal: false, vertical: true)
+            // Two fit on one line at this width; Settings has the rest.
+            HotKeySuggestionChips(suggestions: Array(suggestions.prefix(2)), showsLabel: false, pick: pick).fixedSize()
+            HStack(spacing: Spacing.item) {
+                Spacer(minLength: 0)
+                Button("Not now", action: secondary)
+                    .buttonStyle(SecondaryButtonStyle(height: 28))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .keyboardShortcut(.cancelAction)
+                Button("Open Settings…", action: primary)
+                    .buttonStyle(PrimaryButtonStyle(height: 28))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(20)
+        .frame(width: Self.width, alignment: .leading)
+    }
+
+    private var pointer: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 10) {
                 BrandMarkShape().fill(Theme.text).frame(width: 28, height: 28).accessibilityHidden(true)
@@ -192,7 +268,7 @@ struct StatusPopoverView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(missing) Finish setup")
-        case .reopen(nil):
+        case .reopen(nil), .hotKeyTaken:
             EmptyView()
         }
     }
