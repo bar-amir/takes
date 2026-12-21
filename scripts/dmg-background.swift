@@ -13,7 +13,6 @@ let size = NSSize(width: 1200, height: 800)
 let ink = NSColor(srgbRed: 0x17 / 255, green: 0x17 / 255, blue: 0x14 / 255, alpha: 1)
 let paper = NSColor(srgbRed: 0xF3 / 255, green: 0xEB / 255, blue: 0xDD / 255, alpha: 1)
 let muted = NSColor(srgbRed: 0x5C / 255, green: 0x57 / 255, blue: 0x4D / 255, alpha: 1)
-let rule = NSColor(srgbRed: 0xD8 / 255, green: 0xCF / 255, blue: 0xBF / 255, alpha: 1)
 
 let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width) * scale, pixelsHigh: Int(size.height) * scale,
                            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
@@ -64,11 +63,6 @@ head.lineWidth = 7
 head.lineCapStyle = .round
 head.lineJoinStyle = .round
 head.stroke()
-
-rule.setFill()
-NSRect(x: 48, y: 362, width: window - 96, height: 1).fill()
-draw("ONE DRAFT. A FEW TAKES. YOUR CHOICE.", font: NSFont(name: "Courier New", size: 11) ?? .monospacedSystemFont(ofSize: 11, weight: .regular),
-     color: muted, centerY: 392, kern: 1.5)
 
 NSGraphicsContext.restoreGraphicsState()
 try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: args[1]))
