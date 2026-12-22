@@ -28,9 +28,13 @@
 brew install --cask bar-amir/tap/takes
 ```
 
-<!-- TODO: replace with a ~10-second demo GIF of real use: a chat field → ⌥⇧Space → 3 takes stream in → paste. -->
 <p align="center">
-  <a href="https://takes.rocks/"><img src="site/img/layers/takes.webp" alt="The Takes panel as floating layers: a rough Slack draft at the top, three rewritten takes below it with the middle one lifted to the front, and a Paste button" width="820"></a>
+  <a href="https://takes.rocks/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/img/readme/takes-dark.webp">
+      <img src="docs/img/readme/takes-light.webp" alt="The Takes panel: a rough draft at the top, three rewritten takes side by side with the first one selected, and a Paste take 1 button" width="820">
+    </picture>
+  </a>
 </p>
 
 ## How it works
@@ -38,6 +42,43 @@ brew install --cask bar-amir/tap/takes
 1. **Draft.** In any text field, in any app, press **⌥⇧Space**. Takes opens with what you've written so far.
 2. **Choose.** Pick a preset (Proofread, Friendlier, Shorter, Slack message, your own…) and press ↵. A few takes stream in side by side in about 3 seconds. See what changed, refine one, or ask for more like it.
 3. **Paste.** Press ↵ and the take you chose replaces your draft in the original field. Your clipboard is put back. You decide when to send.
+
+## A closer look
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/img/readme/compose-dark.webp">
+        <img src="docs/img/readme/compose-light.webp" alt="The compose screen: the draft read from the text field, preset buttons and a Write 3 takes button" width="400">
+      </picture>
+      <br><b>Compose.</b> Your draft, read from the field you were typing in, and the preset to use.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/img/readme/proofread-dark.webp">
+        <img src="docs/img/readme/proofread-light.webp" alt="A Proofread take with each fix marked: struck-out words in red, corrections in green" width="400">
+      </picture>
+      <br><b>Proofread.</b> One take with every fix marked, so you see exactly what changed.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/img/readme/presets-dark.webp">
+        <img src="docs/img/readme/presets-light.webp" alt="Settings, Presets tab: a preset's name, color, the apps it's picked in, its instruction, and its Do and Avoid rules" width="400">
+      </picture>
+      <br><b>Presets.</b> Instructions, Do and Avoid rules, and the apps where each one is picked.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/img/readme/coach-dark.webp">
+        <img src="docs/img/readme/coach-light.webp" alt="The takes screen with the English coach open: each mistake in the draft with its fix, and a one-line rule for the selected one" width="400">
+      </picture>
+      <br><b>English coach.</b> The mistakes in your draft, each with its fix and a one-line rule.
+    </td>
+  </tr>
+</table>
 
 ## Features
 
