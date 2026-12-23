@@ -22,6 +22,8 @@
   <a href="https://takes.rocks/">Website</a>
   &nbsp;·&nbsp;
   <a href="PRIVACY.md">Privacy</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/bar-amir/takes/issues/new/choose">Report a bug</a>
 </p>
 
 ```
@@ -125,7 +127,7 @@ To read the text box you're typing in and to paste the take back. It reads only 
 <details>
 <summary><b>The hotkey opens something else, or nothing.</b></summary>
 
-Another app or a macOS shortcut has it. Takes names who (macOS, Raycast, 1Password, Rectangle…), offers free hotkeys to pick from, and you can record any other one in Settings › General. The default is ⌥⇧Space, which stock macOS leaves free; on a Mac where it isn't, a new install picks the first free one from Takes's list.
+Another app or a macOS shortcut has it. Takes names who (macOS, Raycast, 1Password, Rectangle…), offers free hotkeys to pick from, and you can record any other one in Settings › General. If one takes it while Takes is running, Takes points it out from the menu bar icon right away. The default is ⌥⇧Space, which stock macOS leaves free; on a Mac where it isn't, a new install picks the first free one from Takes's list.
 </details>
 
 <details>
