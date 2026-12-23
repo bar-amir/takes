@@ -2,6 +2,13 @@
 
 All notable changes to Takes. Versions follow [semantic versioning](https://semver.org).
 
+## 0.12.1 · 2026-12-23
+
+- **Your hotkey stays yours.** If macOS or another app takes the Takes shortcut while Takes is running, Takes notices right away. A note points at the menu bar icon, names who took it and offers free shortcuts to switch to in one click. Settings › General shows the clash in a red box.
+- **Signing in to Claude during setup works the first time.** Setup notices when the Claude sign-in in your browser is done, so it no longer opens sign-in a second time, also after trying another engine.
+- **No update question during setup.** Takes asks whether to check for updates only after setup is done.
+- The disk image window is simpler: just Takes and the Applications folder.
+
 ## 0.12.0 · 2026-12-06
 
 - **Formatting kept in more places.** In Notion, inline code stays in its line. In Slack, a draft with an emoji keeps its formatting (the emoji reaches the model as its code, like :tada:). In GitHub Desktop and on github.com, takes paste as Markdown, so links and styles survive in commit messages, issues and comments.
